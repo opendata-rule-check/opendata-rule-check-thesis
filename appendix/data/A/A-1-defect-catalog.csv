@@ -13,7 +13,7 @@ V-NONNUM-IN-NUMCOL,値,数値列に紛れる文字列 (「-」「該当なし」
 V-LATLON-MISSING,値,座標列を申告しながら値が空,欠陥,yes,15,1304,通る,地図,不可逆,akiruno_aed.csv bunkyo_hinanjo.csv
 V-LATLON-NONNUM,値,座標列に数値でない値,欠陥,yes,1,6,通る,地図,一部可逆,kyoto_pref_aed.csv
 M-NO-LATLON-COL,形式,緯度経度列そのものが存在しない,欠陥,yes,11,11,落ちる,地図,一部可逆,adachi_daiichiji_hinanjo.csv akishima_aed.xlsx
-M-LATLON-COLNAME,形式,座標列名が非標準 (X/Y・世界_10進_X 等),欠陥,yes,2,2,落ちる,地図/機械で読む,可逆,akiruno_aed.csv bunkyo_aed.csv
+M-LATLON-COLNAME,形式,座標列名が非標準 (X/Y・世界_10進_X 等),欠陥,yes,2,2,落ちる,地図/機械で読む,可逆,okayama_okayama_aed.csv sasebo_nagasaki_aed.csv
 V-MULTI-IN-CELL,値,1セルに複数データ,欠陥,yes,12,2005,通る,集計/名寄せ,一部可逆,bunkyo_aed.csv bunkyo_hinanjo.csv
 V-POSTAL-HYPHEN-MIX,値,郵便番号のハイフン有無が同一列内で混在,欠陥,yes,2,93,通る,名寄せ,可逆,koto_aed.csv kyoto_pref_aed.csv
 S-FIELD-NEWLINE,構造,フィールド内改行,欠陥,yes,16,657,通る,機械で読む,可逆,adachi_daiichiji_hinanjo.csv bunkyo_aed.csv
