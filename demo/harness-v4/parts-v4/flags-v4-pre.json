@@ -1,0 +1,56 @@
+{
+ "Rm": {
+  "on": true,
+  "codes": [
+   "F-NUMBER-TEXT"
+  ],
+  "prefixes": [
+   "約",
+   "およそ"
+  ],
+  "suffixes": [
+   "程度",
+   "前後",
+   "頃"
+  ],
+  "units": [
+   "人",
+   "名",
+   "件",
+   "台",
+   "か所",
+   "箇所",
+   "ヶ所",
+   "カ所",
+   "円",
+   "戸",
+   "世帯",
+   "基",
+   "個"
+  ],
+  "require_approx_word": true
+ },
+ "Rn": {
+  "on": true,
+  "codes": [
+   "F-LGCODE-UNKNOWN"
+  ],
+  "min_share": 0.8
+ },
+ "Ro": {
+  "on": true,
+  "codes": [
+   "R2-SUSPECT-LATLON"
+  ],
+  "min_dev_deg": 0.5,
+  "margin_deg": 0.05,
+  "min_n": 4
+ },
+ "Rx2": {
+  "on": true,
+  "codes": [
+   "R2-SUSPECT-ADDR-HYPHEN"
+  ],
+  "dashes": "－‐‑‒–—−"
+ }
+}

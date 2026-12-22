@@ -1,0 +1,322 @@
+{
+ "schema": "rx249-x-arms/1",
+ "main_seed_hex": "20ad-35cf-fd11-b9b5",
+ "python": "python3",
+ "python_version_frozen": "3.13.18",
+ "mc": {
+  "dest": "code/harness-v4/machine-check/map/mc-v1-frozen",
+  "dest_frozen": "code/harness-v4/machine-check/map/mc-v1-frozen",
+  "manifest_md5": "24459bcfb7c9d8418a0c44c94bb7c3af",
+  "manifest_sha256": "b1f047d329297af28a935986f13e9131ef34452cd3caca1d202ec8ced58b2333",
+  "rewrites_md5": "10a2b6b3235ae3e21000603d0f2990f3"
+ },
+ "versions": {
+  "x": "rx261-x/0.3"
+ },
+ "closure": {
+  "file": "code/harness-v4/arms/CLOSURE-fin1-s-s5-r1-host-b.tsv",
+  "md5": "3afe-a7ba-e367-9b39-6066-7ad9-55c5-7dd8"
+ },
+ "made_by": "sn1-mk-arms-fin1-s/5-tl1（元: s3 6a97-5585・val4s 7507-018d・vo 8714-82da・vs 56b0-2cd6） → s5-mk-run5/1 案 a → shvf-mk-shvf/1（SH-vF の 1 腕・host-b）",
+ "mode": "fin1-s-b",
+ "production": true,
+ "arms": [
+  {
+   "name": "F1_S_ALL4",
+   "stage": "F1S-ALL4",
+   "set": "Ein",
+   "machine": "sonnet",
+   "max_sec": 1800,
+   "syn": {
+    "model": "claude-sonnet-5-5",
+    "arm": "ALL-v4",
+    "prompt": "L3P-r4-full",
+    "think": "default",
+    "lora": "-"
+   },
+   "exec": {
+    "type": "cmd",
+    "self_retry": true,
+    "argv": [
+     "{py}",
+     "-B",
+     "code/harness-v4/runner-sonnet-fin/c/x_exec_sonnet_fin1.py",
+     "--kind",
+     "e5",
+     "--chunk",
+     "{chunk}",
+     "--workdir",
+     "{workdir}",
+     "--store",
+     "{setdir}/store-F1_S_ALL4",
+     "--plan-name",
+     "fin1-F1-S-ALL4",
+     "--go-master",
+     "code/harness-v4/arms/go-fin-sonnet-shvf-shvf.env",
+     "--account-file",
+     "code/harness-v4/arms/fin-s-account-shvf.txt",
+     "--usage-cache",
+     "code/harness-v4/not-bundled/usage-cache.json",
+     "--stop-at",
+     "2026-12-22T12:00:00+09:00",
+     "--py",
+     "python3",
+     "--prompt",
+     "L3P-r4-full",
+     "--system-prompt-file",
+     "code/harness-v4/not-bundled/system-empty.txt",
+     "--max-output-tokens",
+     "17000",
+     "--runner",
+     "real",
+     "--claude-bin",
+     "code/harness-v4/not-bundled/cli-2.1.319",
+     "--r-out",
+     "{setdir}/R4.rule_out.jsonl"
+    ],
+    "stop_rcs": [
+     2,
+     4,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     23
+    ],
+    "rc_map": {
+     "12": 12,
+     "23": 23
+    },
+    "tools": [
+     "code/harness-v4/parts-v2/bin/rf229_smoke.py",
+     "code/harness-v4/parts-v2/full_v2.py",
+     "code/harness-v4/parts-v2/l3p-rules-v2.csv",
+     "code/harness-v4/parts-v2/syn_plan_v2.py",
+     "code/harness-v4/runner/x_eout_patch.py",
+     "code/harness-v4/runner/x_exec_sonnet.py",
+     "code/harness-v4/runner/x_gx_wrap.py",
+     "code/harness-v4/runner/x_sonnet_wrap.py",
+     "code/harness-v4/runner/send/send_e5.py",
+     "code/harness-v4/runner-sonnet-v4/x_exec_sonnet_v4.py",
+     "code/harness-v4/runner-sonnet-v4/x_sonnet_wrap_v4.py",
+     "code/harness-v4/runner-sonnet-v4/send/send_e5.py",
+     "code/harness-v4/parts-v4/full_v4.py",
+     "code/harness-v4/parts-v4/l3p-rules-v4.csv",
+     "code/harness-v4/parts-v4/rf229_smoke_v4.py",
+     "code/harness-v4/parts-v4/syn_plan_v4.py",
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/syn_plan.py",
+     "code/harness-v4/runner-sonnet-fin/c/x_exec_sonnet_fin1.py",
+     "code/harness-v4/runner-sonnet-fin/c/x_sonnet_wrap_fin1.py",
+     "code/harness-v4/runner-sonnet-fin/c/x_gx_wrap_fin1.py",
+     "code/harness-v4/research/code/impl/src/selforg/ingestor/parser.py",
+     "code/harness-v4/research/experiments/2026-09-13-address-n100/scripts/common.py",
+     "code/harness-v4/research/experiments/2026-09-13-address-n100/scripts/prompts.py",
+     "code/harness-v4/research/experiments/2026-10-02-variance-cause-design/scripts/classify.py",
+     "code/harness-v4/research/experiments/2026-10-02-variance-cause-design/scripts/client.py",
+     "code/harness-v4/research/experiments/2026-10-02-variance-cause-design/scripts/gate.py",
+     "code/harness-v4/research/experiments/2026-10-02-variance-cause-design/scripts/ollama_log.py",
+     "code/harness-v4/research/experiments/2026-10-02-variance-cause-design/scripts/plans.py",
+     "code/harness-v4/research/experiments/2026-10-02-variance-cause-design/scripts/run.py",
+     "code/harness-v4/research/investigations/2026-08-20-defect-catalog/scan.py",
+     "code/harness-v4/research/investigations/2026-10-05-llm-eval-design/scripts/check_month_name_cells.py",
+     "code/harness-v4/research/investigations/2026-10-05-llm-eval-design/scripts/h0_probe.py",
+     "code/harness-v4/research/investigations/2026-10-05-llm-eval-design/scripts/hb_trial.py",
+     "code/harness-v4/research/investigations/2026-10-16-ll1-llm-plan/scripts/cell_plan.py",
+     "code/harness-v4/research/investigations/2026-10-16-ll1-llm-plan/scripts/g19_sample.py",
+     "code/harness-v4/research/investigations/2026-10-16-ll1-llm-plan/scripts/llm_plan.py",
+     "code/harness-v4/research/investigations/2026-10-16-ll1-llm-plan/scripts/lx3-tools/g23_tool.py",
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/data/l3p-rules.csv",
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/rule_fix.py",
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/schema.py",
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/score.py",
+     "code/harness-v4/research/opendata-survey/catalog/municipalities.csv",
+     "code/harness-v4/research/opendata-survey/catalog/special_bodies.csv",
+     "code/harness-v4/research/opendata-survey/catalog/wards.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/rules.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/01_public_facility.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/02_cultural_property.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/03_evacuation_space.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/04_population.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/05_preschool.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/06_open_data_list.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/07_public_wireless_lan.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/08_aed.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/09_care_service.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/10_hospital.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/11_tourism.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/12_event.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/13_public_toilet.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/14_fire_hydrant.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/15_food_business.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/16-1_school_lunch_metadata.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/16-2_school_lunch.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/17-1_school_district_metadata.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/17-2_school_district.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/22_support_system.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/23_emergency_radio.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/24_educational_institution.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/25_car_park.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/26_bicycle_parking.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/27_polling_place.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/28_garbage_separation.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/29_baby_station.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/30_garbage_collection_place.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/31_tourist_attraction.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-01_emergency_radio.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-02_educational_institution.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-03_car_park.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-04_bicycle_parking.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-05_polling_place.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-06_garbage_separation.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-07_baby_station.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-08_garbage_collection_place.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-09_tourist_attraction.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-GIF_accessibility.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-GIF_address.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-GIF_childcare_support.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-GIF_contact_point.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-GIF_equipment.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-GIF_facility.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/D-GIF_feature_point.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/_datasets.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/_vocabularies.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/_vocabularies_b.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/01_aed.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/02_care_service.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/03_hospital.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/04_cultural_property.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/05_tourism.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/06_event.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/07_public_wireless_lan.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/08_public_toilet.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/09_fire_hydrant.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/10_evacuation_space.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/11_population.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/12_public_facility.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/13_preschool.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/14_open_data_list.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-1_food_business_all.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-2-1_school_lunch_metadata.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-2-2_school_lunch.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-3-1_school_district_metadata.csv",
+     "code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-3-2_school_district.csv",
+     "code/harness-v4/research/opendata-survey/tools/conformance/__init__.py",
+     "code/harness-v4/research/opendata-survey/tools/conformance/checks.py",
+     "code/harness-v4/research/opendata-survey/tools/conformance/profile_files.py",
+     "code/harness-v4/research/opendata-survey/tools/conformance/readers.py",
+     "code/harness-v4/research/opendata-survey/tools/conformance/schema_index.py"
+    ]
+   },
+   "c0": {
+    "kind": "allin",
+    "suspect_rule": "answered",
+    "unreadable_rule": "llm_zero",
+    "s53_files": {
+     "answered": "{setdir}/VL4_S_ALL4.s53v4.jsonl",
+     "all": "{setdir}/VL4_S_ALL4.s53v4.sens-all.jsonl",
+     "noterr": "{setdir}/VL4_S_ALL4.s53v4.sens-noterr.jsonl"
+    },
+    "r_rule_out": "{setdir}/R4.rule_out.jsonl",
+    "suspects": "{setdir}/R4.rule_out.suspect.jsonl"
+   },
+   "load_gate": false,
+   "mem_guard": true,
+   "c0_variants": [
+    {
+     "name": "VL4_S_ALL4_NOTERR",
+     "suspect_rule": "noterr"
+    },
+    {
+     "name": "VL4_S_ALL4_ALLSUS",
+     "suspect_rule": "all"
+    },
+    {
+     "name": "VL4_S_ALL4_ARMZERO",
+     "unreadable_rule": "arm_zero"
+    }
+   ],
+   "canary": true,
+   "versions": {},
+   "fin1s": {
+    "reg": "SH-vF",
+    "from_table": "arms-val4s.json",
+    "from_arm": "VL4_S_ALL4",
+    "made_by": "sn1-mk-arms-fin1-s/5-tl1",
+    "exec_now": "tl1 の口 x_exec_sonnet_fin1.py 04ba-d49f x_sonnet_wrap_fin1.py 753d-38b3 x_gx_wrap_fin1.py bb96-48c6",
+    "needs_r": true,
+    "cut_hanji1": "判じ 1 で切る見込み（RG6 DECIDE-ACCOUNT 案 (i)・登録は 137 r7・表から外すかは r7 の字の後）",
+    "shvf_sv1": {
+     "by": "shvf-mk-shvf/1",
+     "dec": "（登録の決まり f52ee113・足し 1 ca5c8a59）",
+     "argv_changed": {
+      "--go-master": {
+       "from": "code/harness-v4/not-bundled/go-fin-sonnet.env",
+       "to": "code/harness-v4/arms/go-fin-sonnet-shvf-shvf.env"
+      },
+      "--account-file": {
+       "from": "code/harness-v4/not-bundled/fin-s-account.txt",
+       "to": "code/harness-v4/arms/fin-s-account-shvf.txt"
+      },
+      "--stop-at": {
+       "from": "2026-12-16T14:24:00+09:00",
+       "to": "2026-12-22T12:00:00+09:00"
+      }
+     }
+    }
+   }
+  }
+ ],
+ "schedule": [
+  {
+   "stage": "F1S-ALL4",
+   "set": "Ein",
+   "block": null,
+   "mode": "chunk-major",
+   "shuffle": false,
+   "shuffle_chunks": false
+  }
+ ],
+ "fin1s": {
+  "by": "sn1-mk-arms-fin1-s/5-tl1",
+  "kind": "b",
+  "capture": "CAPTURE-tl1-r3.json 9a8b-e395-fa78-5c8b-4c59-ed5f-4efc-1cb2",
+  "cut": "SX-L0W・SX-ROW-vF（自作の Web の道具が無い＝回せなかった・判断 M6）・E11（登録が無い＝回さない・M7）",
+  "run5_sn2": {
+   "by": "s5-mk-run5/1",
+   "mode": "a",
+   "from": "arms-fin1-s-b-tl1-r3.json",
+   "dropped": [
+    "F1_S_ALL4",
+    "F1_S_RO1",
+    "F1_S_ALL2",
+    "F1_S_ALL1"
+   ],
+   "kept": [
+    "F1_S_L0",
+    "F1_S_SELF",
+    "F1_S_RO4",
+    "F1_S_H3A4",
+    "F1_S_SELF4"
+   ]
+  },
+  "shvf_sv1": {
+   "by": "shvf-mk-shvf/1",
+   "machine": "host-b",
+   "from_run": "arms-fin1-s-run5a-r2.json e9122a25",
+   "from_b4": "arms-fin1-s-b-s5-r4.json 3c44cbc0",
+   "closure": "code/harness-v4/arms/CLOSURE-fin1-s-s5-r1-host-b.tsv",
+   "closure_from": "code/harness-v4/arms/CLOSURE-fin1-s-s5-r1.tsv",
+   "kept": [
+    "F1_S_ALL4"
+   ],
+   "argv_changed": [
+    "--go-master",
+    "--account-file",
+    "--stop-at"
+   ]
+  }
+ }
+}

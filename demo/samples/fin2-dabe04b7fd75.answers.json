@@ -1,0 +1,67 @@
+{
+ "_note": "確証用の組（FIN-in）の問題 S-dabe04b7fd75-00 の正解（事前登録で封をした正解の行を、公開の束 eval-data/answers/fin-in-A.jsonl から写した・誤り 5・おとり 1）。元の表: みやま市（福岡県）「みやま市指定緊急避難場所データ」・Creative Commons Attribution 4.0 International・https://data.bodik.jp/dataset/402290_evacuation_space。行と列を選び誤りを差し込む加工をした（元の公開元が作った表ではない）。",
+ "chunk_id": "S-dabe04b7fd75-00",
+ "cells": [
+  {
+   "row": 1,
+   "column": "所在地_連結表記",
+   "what": "全角の英数字",
+   "type_id": "F-FULLWIDTH-ALNUM",
+   "level": "L1",
+   "fix": "福岡県みやま市瀬高町本郷1314",
+   "allowed": [
+    "福岡県みやま市瀬高町本郷1314"
+   ]
+  },
+  {
+   "row": 6,
+   "column": "名称",
+   "what": "末尾の空白",
+   "type_id": "V-TRAILING-SPACE",
+   "level": "L2",
+   "fix": "水上小学校",
+   "allowed": [
+    "水上小学校"
+   ]
+  },
+  {
+   "row": 8,
+   "column": "想定収容人数",
+   "what": "全角の英数字",
+   "type_id": "F-FULLWIDTH-ALNUM",
+   "level": "L1",
+   "fix": "120人（2平方メートルあたり1人）",
+   "allowed": [
+    "120人（2平方メートルあたり1人）"
+   ]
+  },
+  {
+   "row": 14,
+   "column": "ID",
+   "what": "ID の空欄",
+   "type_id": "F-ID-BLANK",
+   "level": "L3",
+   "fix": "14",
+   "allowed": [
+    "14"
+   ]
+  },
+  {
+   "row": 20,
+   "column": "緯度",
+   "what": "緯度・経度の外れ値",
+   "type_id": "SYN-LATLON-OUTLIER",
+   "level": "L3",
+   "fix": "33.122129",
+   "allowed": [
+    "33.122129"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "row": 4,
+   "column": "経度"
+  }
+ ]
+}

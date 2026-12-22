@@ -1,0 +1,101 @@
+{
+ "schema": "rx249-x-arms/1",
+ "main_seed_hex": "20ad-35cf-fd11-b9b5",
+ "python": "python3",
+ "python_version_frozen": "3.13.18",
+ "mc": {
+  "dest": "code/harness-v4/machine-check/map/mc-v1-frozen",
+  "dest_frozen": "code/harness-v4/machine-check/map/mc-v1-frozen",
+  "manifest_md5": "24459bcfb7c9d8418a0c44c94bb7c3af",
+  "manifest_sha256": "b1f047d329297af28a935986f13e9131ef34452cd3caca1d202ec8ced58b2333",
+  "rewrites_md5": "10a2b6b3235ae3e21000603d0f2990f3"
+ },
+ "versions": {
+  "x": "rx261-x/0.3"
+ },
+ "made_by": "fc1-mk-fin1/2（arms-val4g 8974-1dc5 の計算の段・VL4_G_RO4/ALL4 と arms-s3-os5047e-g2 6a97-5585 の G_L0 から、名・段・モデル・包み・store・計画の名だけ替えた・Q・l0）",
+ "mode": "fin1-ql0",
+ "production": true,
+ "schedule": [
+  {
+   "stage": "F1",
+   "set": "Ein",
+   "block": null,
+   "mode": "chunk-major",
+   "shuffle": false,
+   "shuffle_chunks": false
+  }
+ ],
+ "closure": {
+  "file": "code/harness-v4/not-bundled/CLOSURE-all-arms-v2-os5047e-g2.tsv",
+  "md5": "660f-f541-c48f-5a57-4d22-42a4-9352-a193"
+ },
+ "arms": [
+  {
+   "name": "F1_Q_L0",
+   "stage": "F1",
+   "set": "Ein",
+   "machine": "local",
+   "max_sec": 1800,
+   "syn": {
+    "model": "qwen4:35b-a3b-q4_K_M",
+    "arm": "L",
+    "prompt": "L0",
+    "think": "on",
+    "lora": "-"
+   },
+   "exec": {
+    "type": "cmd",
+    "self_retry": true,
+    "argv": [
+     "{py}",
+     "-B",
+     "code/harness-v4/runner/x_exec_syn.py",
+     "--wrapper",
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/syn_qwen4_run.py",
+     "--chunk",
+     "{chunk}",
+     "--workdir",
+     "{workdir}",
+     "--store",
+     "{setdir}/store-F1_Q_L0",
+     "--plan-name",
+     "fin1-F1-Q-L0",
+     "--model",
+     "qwen4:35b-a3b-q4_K_M",
+     "--prompt",
+     "L0",
+     "--think",
+     "on",
+     "--py",
+     "python3",
+     "--runner",
+     "real"
+    ],
+    "env": {},
+    "tools": [
+     "code/harness-v4/runner/x_eout_patch.py",
+     "code/harness-v4/runner/x_exec_syn.py",
+     "code/harness-v4/runner/x_fake_syn.py",
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/syn_plan.py",
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/syn_qwen4_run.py"
+    ]
+   },
+   "c0": {
+    "kind": "llm"
+   },
+   "versions": {},
+   "mem_guard": true
+  }
+ ],
+ "fin1": {
+  "by": "fc1-mk-fin1/2",
+  "fake": false,
+  "model_tag": "Q",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "kind": "l0",
+  "src_val4g_md5": "8974-1dc5-5542-4d62",
+  "src_s3_md5": "6a97-5585-22b9-0b7b",
+  "order": "段0（H だけ）→ F1: Ein（塊の id の昇順）・1 塊ごとに腕は表の順・区画は入力の写しで分ける（README §3）"
+ }
+}

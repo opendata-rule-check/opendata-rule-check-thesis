@@ -1,0 +1,37 @@
+照合の道具の番号,置き換えの名,拠る決まり（rule_id ほか）,置き換えの出どころ
+F-FULLWIDTH-ALNUM,fx_fullwidth_alnum,DA-MSODS-COM-01,rules.csv DA-MSODS-COM-01
+V-WIDTH-MIX,fx_width_mix,DA-MSODS-COM-01,rules.csv DA-MSODS-COM-01
+F-HALFWIDTH-KANA,fx_halfwidth_kana,DA-MSODS-COM-02,rules.csv DA-MSODS-COM-02
+F-ENV-CHAR,fx_env_char,DA-MSODS-COM-03,rules.csv DA-MSODS-COM-03＋Unicode UAX #15（NFKC）
+V-TRAILING-SPACE,fx_trailing_space,MIC-STAT-1-5,rules.csv MIC-STAT-1-5（準用）
+V-FULLWIDTH-BLANK,fx_fullwidth_blank,MIC-STAT-1-5,rules.csv MIC-STAT-1-5（準用）
+S-FIELD-NEWLINE,fx_newline,DA-MSODS-COM-04,rules.csv DA-MSODS-COM-04
+F-DATE,fx_date,DA-MSODS-COM-DATE・DA-GIF-441-01,rules.csv DA-GIF-441-01・DA-MSODS-COM-DATE
+F-DATE-SLASH,fx_date,DA-GIF-441-01・DECISIONS-25,No.3          rules.csv DA-GIF-441-01・DECISIONS-25 No.3
+F-DATE-HYPHEN-CHAR,fx_date_hyphen_char,DA-GIF-441-01・DECISIONS-25,No.4          DECISIONS-25 No.4（U+002D）
+F-DATE-WAREKI,fx_wareki,DA-GIF-441-05・DA-GIF-441-01,rules.csv DA-GIF-441-05
+V-WAREKI-ONLY,fx_wareki,DA-GIF-441-05・DA-GIF-441-01,rules.csv DA-GIF-441-05
+V-ERA-MIX,fx_wareki,DA-GIF-441-05・DA-GIF-441-01,rules.csv DA-GIF-441-05
+V-DATE-SERIAL,fx_date_serial,DA-GIF-441-01・DA-GIF-441-03,rules.csv DA-GIF-441-01・441-03＋表計算ソフトの 1900 年の系
+F-TIME,fx_time,DA-MSODS-COM-TIME・DA-GIF-441-03・DA-GIF-441-05,rules.csv DA-GIF-441-03・441-05
+V-TIME-FORMAT-MIX,fx_time,DA-GIF-441-03,rules.csv DA-GIF-441-03
+F-DOW,fx_dow,DA-MSODS-COM-DOW・DA-GIF-441-02,rules.csv DA-GIF-441-02
+F-TEL-CHAR,fx_tel_char,DA-GIF-445-01,rules.csv DA-GIF-445-01
+F-TEL-ANNOT,fx_tel_annot,DA-GIF-445-02,rules.csv DA-GIF-445-02
+F-TEL-MULTI-SEP,fx_tel_multi,DA-MSODS-COM-TEL・DA-GIF-445-02,rules.csv DA-MSODS-COM-TEL
+F-EXT,fx_ext,DA-MSODS-COM-EXT,rules.csv DA-MSODS-COM-EXT
+F-NUMBER,fx_number,MIC-STAT-1-3,定義書の形式欄（数値）・rules.csv MIC-STAT-1-3（準用）
+V-THOUSAND-SEP,fx_number,MIC-STAT-1-3,rules.csv MIC-STAT-1-3（準用）
+V-UNIT-IN-NUM,fx_number,MIC-STAT-1-3,rules.csv MIC-STAT-1-3（準用）
+F-KANA,fx_kana,DA-MSODS-COM-KANA・DA-MSODS-COM-02,rules.csv DA-MSODS-COM-KANA
+F-LGCODE-FORMAT,fx_lgcode_format,DA-MSODS-COM-ID-CODE,rules.csv DA-MSODS-COM-ID-CODE
+F-LGCODE-5DIGIT,fx_lgcode_5digit,MIC-LGCODE-04・DECISIONS-25,No.24         DECISIONS-25 No.24・rules.csv MIC-LGCODE-04
+F-LGCODE-LEADING-ZERO,fx_lgcode_zero,DA-MSODS-COM-ID-CODE,rules.csv DA-MSODS-COM-ID-CODE
+F-ID-CHARSET,fx_id_charset,DA-MSODS-COM-ID,rules.csv DA-MSODS-COM-ID
+F-ID-UPPER-NEW,fx_id_upper_new,DECISIONS-25,No.8                        定義書A 第3.07版 D21〜D27・DECISIONS-25 No.8
+F-MACHIAZA-HYPHEN,fx_machiaza_hyphen,DA-ABR-01・DECISIONS-25,No.5              DECISIONS-25 No.5
+F-POSTAL-HYPHEN,fx_postal,DA-GIF-443-01,rules.csv DA-GIF-443-01
+V-POSTAL-HYPHEN-MIX,fx_postal,DA-GIF-443-01,rules.csv DA-GIF-443-01
+F-LATLON-NONDEC,fx_latlon_nondec,DA-GIF-444-01,rules.csv DA-GIF-444-01
+V-LATLON-SWAPPED,fx_swap,DA-GIF-444-01,rules.csv DA-GIF-444-01
+F-VOCAB,fx_vocab,DA-MSODS-COM-YESNO・DA-MSODS-COM-OKNG,定義書の統制語彙（guidelines/schemas/_vocabularies.csv）・照合の道具の YES_MAP

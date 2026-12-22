@@ -1,0 +1,245 @@
+{
+ "schema": "rx249-x-arms/1",
+ "main_seed_hex": "20ad-35cf-fd11-b9b5",
+ "python": "python3",
+ "python_version_frozen": "3.13.18",
+ "mc": {
+  "dest": "code/harness-v4/machine-check/map/mc-v1-frozen",
+  "dest_frozen": "code/harness-v4/machine-check/map/mc-v1-frozen",
+  "manifest_md5": "24459bcfb7c9d8418a0c44c94bb7c3af",
+  "manifest_sha256": "b1f047d329297af28a935986f13e9131ef34452cd3caca1d202ec8ced58b2333",
+  "rewrites_md5": "10a2b6b3235ae3e21000603d0f2990f3"
+ },
+ "versions": {
+  "x": "rx261-x/0.3"
+ },
+ "made_by": "fc1-mk-fin1/2（arms-val4g 8974-1dc5 の計算の段・VL4_G_RO4/ALL4 と arms-s3-os5047e-g2 6a97-5585 の G_L0 から、名・段・モデル・包み・store・計画の名だけ替えた・Q・h4）",
+ "mode": "fin1-qh4",
+ "production": true,
+ "schedule": [
+  {
+   "stage": "段0",
+   "set": "Ein",
+   "block": null,
+   "mode": "arm-major",
+   "shuffle": false,
+   "shuffle_chunks": false
+  },
+  {
+   "stage": "F1",
+   "set": "Ein",
+   "block": null,
+   "mode": "chunk-major",
+   "shuffle": false,
+   "shuffle_chunks": false
+  }
+ ],
+ "closure": {
+  "file": "code/harness-v4/not-bundled/CLOSURE-all-arms-v2-os5047e-g2.tsv",
+  "md5": "660f-f541-c48f-5a57-4d22-42a4-9352-a193"
+ },
+ "arms": [
+  {
+   "name": "R2",
+   "stage": "段0",
+   "set": "Ein",
+   "gran": "set",
+   "machine": "calc",
+   "max_sec": 1800,
+   "exec": {
+    "type": "cmd",
+    "result": "rc-only",
+    "argv": [
+     "{py}",
+     "-B",
+     "code/harness-v4/parts-v2/rule_fix_v2.py",
+     "run",
+     "--chunks",
+     "{chunks_all}",
+     "--out",
+     "{setdir}/R2.rule_out.jsonl"
+    ],
+    "tools": [
+     "code/harness-v4/parts-v2/rule_fix_v2.py"
+    ]
+   },
+   "c0": {
+    "kind": "ruleout",
+    "model": "-",
+    "arm": "R",
+    "prompt": "R-v2",
+    "rule_out": "{setdir}/R2.rule_out.jsonl",
+    "r_rule_out": "{setdir}/R2.rule_out.jsonl"
+   },
+   "versions": {}
+  },
+  {
+   "name": "R4",
+   "stage": "段0",
+   "set": "Ein",
+   "gran": "set",
+   "machine": "calc",
+   "max_sec": 1800,
+   "needs": [
+    "R2"
+   ],
+   "exec": {
+    "type": "cmd",
+    "result": "rc-only",
+    "argv": [
+     "{py}",
+     "-I",
+     "-B",
+     "code/harness-v4/parts-v4/r4_pre.py",
+     "run",
+     "--rule-out",
+     "{setdir}/R2.rule_out.jsonl",
+     "--chunks",
+     "{chunks_all}",
+     "--flags",
+     "code/harness-v4/parts-v4/flags-v4-pre.json",
+     "--out",
+     "{setdir}/R4.rule_out.jsonl"
+    ],
+    "tools": [
+     "code/harness-v4/parts-v4/r4_pre.py",
+     "code/harness-v4/parts-v4/flags-v4-pre.json",
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/loop/v3/v3_post.py"
+    ]
+   },
+   "c0": {
+    "kind": "ruleout",
+    "model": "-",
+    "arm": "R",
+    "prompt": "R-v4",
+    "rule_out": "{setdir}/R4.rule_out.jsonl",
+    "r_rule_out": "{setdir}/R4.rule_out.jsonl"
+   },
+   "versions": {}
+  },
+  {
+   "name": "F1_Q_ALL4",
+   "stage": "F1",
+   "set": "Ein",
+   "machine": "local",
+   "max_sec": 1800,
+   "syn": {
+    "model": "qwen4:35b-a3b-q4_K_M",
+    "arm": "ALL-v4",
+    "prompt": "L3P-r4-full",
+    "think": "on",
+    "lora": "-"
+   },
+   "exec": {
+    "type": "cmd",
+    "self_retry": true,
+    "argv": [
+     "{py}",
+     "-B",
+     "code/harness-v4/runner/x_exec_syn.py",
+     "--wrapper",
+     "code/harness-v4/runner-local/syn_qwen4_v4.py",
+     "--chunk",
+     "{chunk}",
+     "--workdir",
+     "{workdir}",
+     "--store",
+     "{setdir}/store-F1_Q_ALL4",
+     "--plan-name",
+     "fin1-F1-Q-ALL4",
+     "--model",
+     "qwen4:35b-a3b-q4_K_M",
+     "--prompt",
+     "L3P-r4-full",
+     "--think",
+     "on",
+     "--py",
+     "python3",
+     "--runner",
+     "real"
+    ],
+    "env": {
+     "RF229_R_OUT": "{setdir}/R4.rule_out.jsonl"
+    },
+    "tools": [
+     "code/harness-v4/parts-v4/rf229_smoke_v4.py",
+     "code/harness-v4/parts-v4/syn_plan_v4.py",
+     "code/harness-v4/parts-v4/full_v4.py",
+     "code/harness-v4/parts-v4/l3p-rules-v4.csv",
+     "code/harness-v4/parts-v2/full_v2.py",
+     "code/harness-v4/parts-v2/l3p-rules-v2.csv",
+     "code/harness-v4/parts-v2/syn_plan_v2.py",
+     "code/harness-v4/runner/x_eout_patch.py",
+     "code/harness-v4/runner/x_exec_syn.py",
+     "code/harness-v4/runner/x_fake_syn.py",
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/syn_plan.py",
+     "code/harness-v4/runner-local/syn_qwen4_v4.py",
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/syn_qwen4_run.py"
+    ]
+   },
+   "c0": {
+    "kind": "allin",
+    "suspect_rule": "answered",
+    "unreadable_rule": "llm_zero",
+    "s53_files": {
+     "answered": "{setdir}/F1_Q_ALL4.s53v4.jsonl",
+     "all": "{setdir}/F1_Q_ALL4.s53v4.sens-all.jsonl",
+     "noterr": "{setdir}/F1_Q_ALL4.s53v4.sens-noterr.jsonl"
+    },
+    "r_rule_out": "{setdir}/R4.rule_out.jsonl",
+    "suspects": "{setdir}/R4.rule_out.suspect.jsonl"
+   },
+   "needs": [
+    "R4"
+   ],
+   "post": {
+    "argv": [
+     "{py}",
+     "-I",
+     "-B",
+     "code/harness-v4/parts-v4/post_v4.py",
+     "--chunks",
+     "{chunks_all}",
+     "--rule-out",
+     "{setdir}/R4.rule_out.jsonl",
+     "--l-runs",
+     "{final}",
+     "--out-stem",
+     "{setdir}/F1_Q_ALL4"
+    ],
+    "tools": [
+     "code/harness-v4/parts-v4/post_v4.py",
+     "code/harness-v4/post/rf229_full.py",
+     "code/harness-v4/gate/flags-v3.json",
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/loop/v3/v3_post.py"
+    ]
+   },
+   "c0_variants": [
+    {
+     "name": "F1_Q_ALL4_NOTERR",
+     "suspect_rule": "noterr"
+    },
+    {
+     "name": "F1_Q_ALL4_ALLSUS",
+     "suspect_rule": "all"
+    },
+    {
+     "name": "F1_Q_ALL4_ARMZERO",
+     "unreadable_rule": "arm_zero"
+    }
+   ],
+   "versions": {},
+   "mem_guard": true
+  }
+ ],
+ "fin1": {
+  "by": "fc1-mk-fin1/2",
+  "fake": false,
+  "model_tag": "Q",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "kind": "h4",
+  "src_val4g_md5": "8974-1dc5-5542-4d62",
+  "src_s3_md5": "6a97-5585-22b9-0b7b",
+  "order": "段0（H だけ）→ F1: Ein（塊の id の昇順）・1 塊ごとに腕は表の順・区画は入力の写しで分ける（README §3）"
+ }
+}

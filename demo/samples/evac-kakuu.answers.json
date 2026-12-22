@@ -1,4 +1,4 @@
-{"_note": "架空の見本（v1 の samples/evac-kakuu.csv・12 行）に入れた誤り 5 つ。出どころは v1 の README の「見本の表に入れた誤り」の表。評価の組（S・T′・G19）は使っていない。数を精度として出さない。",
+{"_note": "架空の見本（v1 の samples/evac-kakuu.csv・12 行）に入れた誤り 5 つ。数を精度として出さない。",
  "cells": [
   {"row": 3, "column": "名称_カナ", "what": "半角カナ"},
   {"row": 5, "column": "名称", "what": "末尾の空白"},

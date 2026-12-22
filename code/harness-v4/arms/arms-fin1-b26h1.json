@@ -1,0 +1,194 @@
+{
+ "schema": "rx249-x-arms/1",
+ "main_seed_hex": "20ad-35cf-fd11-b9b5",
+ "python": "python3",
+ "python_version_frozen": "3.13.18",
+ "mc": {
+  "dest": "code/harness-v4/machine-check/map/mc-v1-frozen",
+  "dest_frozen": "code/harness-v4/machine-check/map/mc-v1-frozen",
+  "manifest_md5": "24459bcfb7c9d8418a0c44c94bb7c3af",
+  "manifest_sha256": "b1f047d329297af28a935986f13e9131ef34452cd3caca1d202ec8ced58b2333",
+  "rewrites_md5": "10a2b6b3235ae3e21000603d0f2990f3"
+ },
+ "versions": {
+  "x": "rx261-x/0.3"
+ },
+ "made_by": "sb2-mk-sec/1（arms-ch977-b26h1.json 8403-e54a の腕から、名・段・モデル・包み・store・計画の名だけ替え、Eout の腕は gh4 454b-7758 の替えで足した・頭と段の並びは gh4 の字・B26・h1）",
+ "mode": "fin1-b26h1",
+ "production": true,
+ "schedule": [
+  {
+   "stage": "段0",
+   "set": "Ein",
+   "block": null,
+   "mode": "arm-major",
+   "shuffle": false,
+   "shuffle_chunks": false
+  },
+  {
+   "stage": "F1",
+   "set": "Ein",
+   "block": null,
+   "mode": "chunk-major",
+   "shuffle": false,
+   "shuffle_chunks": false
+  }
+ ],
+ "closure": {
+  "file": "code/harness-v4/not-bundled/CLOSURE-all-arms-v2-os5047e-g2.tsv",
+  "md5": "660f-f541-c48f-5a57-4d22-42a4-9352-a193"
+ },
+ "arms": [
+  {
+   "name": "R1",
+   "stage": "段0",
+   "set": "Ein",
+   "gran": "set",
+   "machine": "calc",
+   "max_sec": 1800,
+   "exec": {
+    "type": "cmd",
+    "result": "rc-only",
+    "argv": [
+     "{py}",
+     "-B",
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/rule_fix.py",
+     "run",
+     "--chunks",
+     "{chunks_all}",
+     "--out",
+     "{setdir}/R1.rule_out.jsonl"
+    ],
+    "tools": [
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/rule_fix.py"
+    ]
+   },
+   "c0": {
+    "kind": "ruleout",
+    "model": "-",
+    "arm": "R",
+    "prompt": "R-v1",
+    "rule_out": "{setdir}/R1.rule_out.jsonl",
+    "r_rule_out": "{setdir}/R1.rule_out.jsonl"
+   },
+   "versions": {}
+  },
+  {
+   "name": "F1_B26_ALL1",
+   "stage": "F1",
+   "set": "Ein",
+   "machine": "local",
+   "max_sec": 1800,
+   "syn": {
+    "model": "gemma4:26b-a4b-it-qat",
+    "arm": "ALL-v1",
+    "prompt": "L3P-full",
+    "think": "on",
+    "lora": "-"
+   },
+   "exec": {
+    "type": "cmd",
+    "self_retry": true,
+    "argv": [
+     "{py}",
+     "-B",
+     "code/harness-v4/runner/x_exec_syn.py",
+     "--wrapper",
+     "code/harness-v4/parts-v1/bin/rf253_smoke.py",
+     "--chunk",
+     "{chunk}",
+     "--workdir",
+     "{workdir}",
+     "--store",
+     "{setdir}/store-F1_B26_ALL1",
+     "--plan-name",
+     "fin1-F1-B26-ALL1",
+     "--model",
+     "gemma4:26b-a4b-it-qat",
+     "--prompt",
+     "L3P-full",
+     "--think",
+     "on",
+     "--py",
+     "python3",
+     "--runner",
+     "real"
+    ],
+    "env": {
+     "RF229_R_OUT": "{setdir}/R1.rule_out.jsonl"
+    },
+    "tools": [
+     "code/harness-v4/parts-v1/bin/rf253_smoke.py",
+     "code/harness-v4/parts-v1/full_v1.py",
+     "code/harness-v4/runner/x_eout_patch.py",
+     "code/harness-v4/runner/x_exec_syn.py",
+     "code/harness-v4/runner/x_fake_syn.py",
+     "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/syn_plan.py"
+    ]
+   },
+   "c0": {
+    "kind": "allin",
+    "suspect_rule": "answered",
+    "unreadable_rule": "llm_zero",
+    "s53_files": {
+     "answered": "{setdir}/F1_B26_ALL1.s53.jsonl",
+     "all": "{setdir}/F1_B26_ALL1.s53.sens-all.jsonl",
+     "noterr": "{setdir}/F1_B26_ALL1.s53.sens-noterr.jsonl"
+    },
+    "r_rule_out": "{setdir}/R1.rule_out.jsonl"
+   },
+   "needs": [
+    "R1"
+   ],
+   "post": {
+    "argv": [
+     "{py}",
+     "-B",
+     "code/harness-v4/parts-v1/bin/rf253_full_v1.py",
+     "s53",
+     "--chunks",
+     "{chunks_all}",
+     "--rule-out",
+     "{setdir}/R1.rule_out.jsonl",
+     "--l-runs",
+     "{final}",
+     "--out",
+     "{setdir}/F1_B26_ALL1.s53.jsonl",
+     "--r-version",
+     "v1"
+    ],
+    "tools": [
+     "code/harness-v4/parts-v1/bin/rf253_full_v1.py"
+    ]
+   },
+   "c0_variants": [
+    {
+     "name": "F1_B26_ALL1_NOTERR",
+     "suspect_rule": "noterr"
+    },
+    {
+     "name": "F1_B26_ALL1_ALLSUS",
+     "suspect_rule": "all"
+    },
+    {
+     "name": "F1_B26_ALL1_ARMZERO",
+     "unreadable_rule": "arm_zero"
+    }
+   ],
+   "versions": {},
+   "mem_guard": true
+  }
+ ],
+ "fin1": {
+  "by": "sb2-mk-sec/1",
+  "fake": false,
+  "model_tag": "B26",
+  "model": "gemma4:26b-a4b-it-qat",
+  "kind": "h1",
+  "role": "B26-Hv1",
+  "src": "arms-ch977-b26h1.json",
+  "src_md5": "8403-e54a-f07a-16a5",
+  "src_fin_md5": "454b-7758-382b-9eed",
+  "order": "段0（H だけ）→ F1: Ein（塊の id の昇順）・1 塊ごとに腕は表の順・区画は入力の写しで分ける（README §3）"
+ }
+}

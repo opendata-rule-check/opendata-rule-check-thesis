@@ -1,0 +1,24 @@
+{
+ "v1": {},
+ "v2": {
+  "S-FIELD-NEWLINE": [
+   "COM-04"
+  ],
+  "R2-LG-CODE-NAME": [],
+  "R2-TIME-12H": [],
+  "R2-TOTAL": [],
+  "R2-ADDR-PREFIX": [
+   "X02"
+  ],
+  "R2-QMARK": [
+   "X03"
+  ],
+  "R2-SUSPECT-LATLON": [
+   "SYN-LATLON-OUTLIER"
+  ],
+  "R2-SUSPECT-KANA": [],
+  "R2-SUSPECT-ADDR-HYPHEN": [
+   "X04"
+  ]
+ }
+}

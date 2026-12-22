@@ -1,0 +1,51 @@
+{
+ "_note": "確証用の組（FIN-in）の問題 S-caf5a2bb9632-00 の正解（事前登録で封をした正解の行を、公開の束 eval-data/answers/fin-in-A.jsonl から写した・誤り 4・おとり 0）。元の表: 川崎町（福岡県）「川崎町指定緊急避難場所一覧」・Creative Commons Attribution 4.0 International・https://data.bodik.jp/dataset/406058_hinan。行と列を選び誤りを差し込む加工をした（元の公開元が作った表ではない）。",
+ "chunk_id": "S-caf5a2bb9632-00",
+ "cells": [
+  {
+   "row": 5,
+   "column": "経度",
+   "what": "緯度・経度の外れ値",
+   "type_id": "SYN-LATLON-OUTLIER",
+   "level": "L3",
+   "fix": "130.821177",
+   "allowed": [
+    "130.821177"
+   ]
+  },
+  {
+   "row": 7,
+   "column": "想定収容人数",
+   "what": "全角の英数字",
+   "type_id": "F-FULLWIDTH-ALNUM",
+   "level": "L1",
+   "fix": "3400",
+   "allowed": [
+    "3400"
+   ]
+  },
+  {
+   "row": 18,
+   "column": "名称_カナ",
+   "what": "半角カナ",
+   "type_id": "F-HALFWIDTH-KANA",
+   "level": "L2",
+   "fix": "カワサキチョウリツタカミネチュウガッコウタイイクカン",
+   "allowed": [
+    "カワサキチョウリツタカミネチュウガッコウタイイクカン"
+   ]
+  },
+  {
+   "row": 19,
+   "column": "想定収容人数",
+   "what": "全角の英数字",
+   "type_id": "F-FULLWIDTH-ALNUM",
+   "level": "L2",
+   "fix": "2250",
+   "allowed": [
+    "2250"
+   ]
+  }
+ ],
+ "decoys": []
+}

@@ -1,0 +1,270 @@
+public_path	md5_frozen_or_original	md5_public_copy	change
+code/harness-v4/arms/arms-fin1-b26h1.json	14cb-37d7-f709-9c16	f45c-5409-56f0-fb45	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-b26h4.json	cb49-f64f-d1e6-f71d	08db-a8e9-301d-150b	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-ch1.json	c2c1-ee4d-ed4e-f59e	d0d6-9ecd-1c10-7364	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-ch4.json	9068-9a77-4c5e-e70e	c4db-049b-fba2-21c4	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-cl0.json	faa5-5ccc-ac25-bba7	e259-d799-d7fc-2c4d	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-cro4.json	6b6a-b9a0-4080-025d	3efd-aec8-8049-6089	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-gh1.json	50ad-4f3c-6f0d-b1a9	5bd6-0d4e-5ba9-073f	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-gh2.json	6a0d-631d-a87d-c570	9a73-c3c6-cc03-8f7a	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-gh4.json	454b-7758-382b-9eed	2826-2b2f-afb8-89fe	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-gl0.json	4147-9245-4181-0bda	02d2-530d-10ed-aed2	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-gro4.json	d621-5b51-efd6-d5ab	3810-2383-fdee-d00f	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-q36h1.json	fd62-3320-9083-a90e	abc6-7183-a33e-7911	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-q36h4.json	e333-d935-3b0c-0f65	09a9-15f7-e717-d29f	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-qh1.json	c351-6ebb-7c34-ba87	13fd-2025-6925-c3a2	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-qh4.json	2aaa-549a-577e-fb0d	19b3-d778-7abf-6f8c	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-ql0.json	e9a7-2ea7-63bc-ed56	d5d7-f933-87e8-f476	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-qro4.json	3b1f-5747-145d-f4a1	7b73-8443-bf30-6435	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-s-run5a-r2.json	e912-2a25-0bab-4a17	c0b5-5c01-5164-7b71	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/arms/arms-fin1-shvf-r1.json	5b63-e429-ae94-ac40	927f-6a42-4ddf-cd6b	この組で使わない腕を外した・_note の鍵を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/gate/flags-v3.json	40aa-4731-06b0-5055	40aa-4731-06b0-5055	_note の鍵を外した
+code/harness-v4/gate/post_v4.py	0010-5036-5ffc-73dd	82fa-e734-56d5-00da	注と docstring を外した・家の path を repo の根からの相対に替えた・md5 の照らしの値を公開の写しの値に替えた
+code/harness-v4/gate/v3_post.py	a06a-604f-62e4-8f9d	8568-f446-ebc6-8831	注と docstring を外した
+code/harness-v4/machine-check/machine_check.py	1b01-1d59-33d9-83f4	0f8c-eee5-1dfb-984b	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/machine-check/map/p1-map-v2-draft.json	93c4-fdaa-7c93-32bd	5300-7234-8219-9d39	_note の鍵を外した
+code/harness-v4/machine-check/map/p1-map-v2-sens-draft.json	ff8b-3714-6bb4-5297	20dd-32c0-e79d-942b	_note の鍵を外した
+code/harness-v4/machine-check/research/code/impl/src/selforg/ingestor/parser.py	dfaa-61dc-e836-b1c0	f0ad-6857-923e-bdee	注と docstring を外した
+code/harness-v4/machine-check/research/experiments/2026-09-13-address-n100/scripts/common.py	c52f-b0b4-4e29-d73b	ac86-0353-37aa-f890	注と docstring を外した
+code/harness-v4/machine-check/research/experiments/2026-09-13-address-n100/scripts/prompts.py	f668-ff3d-576e-97a7	368c-1ae2-fcf6-bdb8	注と docstring を外した
+code/harness-v4/machine-check/research/experiments/2026-10-02-variance-cause-design/scripts/classify.py	52a7-c5d1-491d-93b1	b055-4859-7dd1-5f7b	注と docstring を外した
+code/harness-v4/machine-check/research/experiments/2026-10-02-variance-cause-design/scripts/client.py	b895-9898-d453-bc59	89f3-c6f1-75e1-4f87	注と docstring を外した
+code/harness-v4/machine-check/research/experiments/2026-10-02-variance-cause-design/scripts/gate.py	7b21-39f5-483c-1163	f076-2118-369b-48ba	注と docstring を外した
+code/harness-v4/machine-check/research/experiments/2026-10-02-variance-cause-design/scripts/ollama_log.py	395e-b554-122c-75fa	0d30-1af7-d768-2f5f	注と docstring を外した
+code/harness-v4/machine-check/research/experiments/2026-10-02-variance-cause-design/scripts/plans.py	f3d7-8fe8-2de5-5e11	afab-8552-9514-b186	注と docstring を外した
+code/harness-v4/machine-check/research/experiments/2026-10-02-variance-cause-design/scripts/run.py	d4e3-2350-042e-ec69	8e18-e1a3-0153-73a4	注と docstring を外した
+code/harness-v4/machine-check/research/investigations/2026-08-20-defect-catalog/scan.py	d68e-d746-7cbd-dd12	9d81-9650-e46c-c14a	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/machine-check/research/investigations/2026-10-05-llm-eval-design/scripts/check_month_name_cells.py	501a-940a-58ec-de84	9584-4992-bf27-2d3e	注と docstring を外した
+code/harness-v4/machine-check/research/investigations/2026-10-05-llm-eval-design/scripts/h0_probe.py	b407-c2ca-83bc-c38c	64ef-1879-96a7-8eff	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/machine-check/research/investigations/2026-10-05-llm-eval-design/scripts/hb_trial.py	ab3b-7a97-13aa-baf9	b165-fde0-0b7b-1398	注と docstring を外した
+code/harness-v4/machine-check/research/investigations/2026-10-16-ll1-llm-plan/scripts/cell_plan.py	e2be-aba6-1981-21cb	a729-931c-b4a6-ce5e	注と docstring を外した
+code/harness-v4/machine-check/research/investigations/2026-10-16-ll1-llm-plan/scripts/g19_sample.py	90fa-0e8d-60cd-ca62	1164-bce4-7760-4793	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/machine-check/research/investigations/2026-10-16-ll1-llm-plan/scripts/llm_plan.py	452e-9862-f021-e499	dc79-ae0a-9a97-065b	注と docstring を外した
+code/harness-v4/machine-check/research/investigations/2026-10-16-ll1-llm-plan/scripts/lx3-tools/g23_tool.py	b2a8-3eb8-56c4-d059	8542-78b5-8608-0f22	注と docstring を外した
+code/harness-v4/machine-check/research/investigations/2026-10-19-model-selection/scripts/lora_train_data.py	38dc-1b40-02f4-ddb1	619c-2d26-9aee-a297	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/machine-check/research/investigations/2026-10-21-synthetic-eval-design/scripts/inject.py	4623-ee99-1871-87b3	f158-cea9-c2d4-f152	注と docstring を外した
+code/harness-v4/machine-check/research/investigations/2026-10-21-synthetic-eval-design/scripts/schema.py	7b7d-64bd-f518-cf56	974f-a6ef-cefa-9386	注と docstring を外した
+code/harness-v4/machine-check/research/investigations/2026-10-21-synthetic-eval-design/scripts/tool_checks.py	40bf-8e9b-5a95-57b2	c089-ada4-543e-2cfd	注と docstring を外した
+code/harness-v4/machine-check/research/opendata-survey/catalog/municipalities.csv	5390-6379-ee91-a15a	5390-6379-ee91-a15a	替えていない
+code/harness-v4/machine-check/research/opendata-survey/catalog/special_bodies.csv	b80d-ae1a-e178-8d73	b80d-ae1a-e178-8d73	替えていない
+code/harness-v4/machine-check/research/opendata-survey/catalog/wards.csv	e474-e285-d47b-0701	e474-e285-d47b-0701	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/01_public_facility.csv	e48a-b4b8-5a60-3350	e48a-b4b8-5a60-3350	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/02_cultural_property.csv	6600-5927-4640-5980	6600-5927-4640-5980	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/03_evacuation_space.csv	8f3a-23b7-138f-f140	8f3a-23b7-138f-f140	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/04_population.csv	4d6c-b6d0-1b58-9afb	4d6c-b6d0-1b58-9afb	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/05_preschool.csv	897e-58c7-01cd-913d	897e-58c7-01cd-913d	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/06_open_data_list.csv	58e0-7754-c6cf-cf61	58e0-7754-c6cf-cf61	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/07_public_wireless_lan.csv	48b4-0b69-3e8d-e77d	48b4-0b69-3e8d-e77d	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/08_aed.csv	b454-b460-fbc6-3578	b454-b460-fbc6-3578	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/09_care_service.csv	75a6-330d-f59e-0912	75a6-330d-f59e-0912	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/10_hospital.csv	7fd2-a231-d17a-a5b4	7fd2-a231-d17a-a5b4	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/11_tourism.csv	5b69-a68c-29db-d59e	5b69-a68c-29db-d59e	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/12_event.csv	d8bc-a490-06ef-d339	d8bc-a490-06ef-d339	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/13_public_toilet.csv	5136-0a51-482a-21e5	5136-0a51-482a-21e5	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/14_fire_hydrant.csv	3385-4819-318b-fd29	3385-4819-318b-fd29	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/15_food_business.csv	8cc8-b8d6-66bb-bc30	8cc8-b8d6-66bb-bc30	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/16-1_school_lunch_metadata.csv	d0b8-fbaa-d530-af3a	d0b8-fbaa-d530-af3a	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/16-2_school_lunch.csv	eadf-321f-4928-10fb	eadf-321f-4928-10fb	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/17-1_school_district_metadata.csv	7b9e-65bd-d9ce-7da8	7b9e-65bd-d9ce-7da8	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/17-2_school_district.csv	582d-8c3a-29ba-f6aa	582d-8c3a-29ba-f6aa	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/22_support_system.csv	b0c0-a7dd-a1a4-379b	b0c0-a7dd-a1a4-379b	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/23_emergency_radio.csv	6988-6a6f-8f33-b7f9	6988-6a6f-8f33-b7f9	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/24_educational_institution.csv	574d-3cfb-ac50-8487	574d-3cfb-ac50-8487	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/25_car_park.csv	dda8-cc4e-f478-a927	dda8-cc4e-f478-a927	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/26_bicycle_parking.csv	12ee-8995-cdd0-c84a	12ee-8995-cdd0-c84a	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/27_polling_place.csv	8f32-c39a-83f3-8522	8f32-c39a-83f3-8522	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/28_garbage_separation.csv	8673-95bb-4d88-4d98	8673-95bb-4d88-4d98	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/29_baby_station.csv	8309-feee-6d11-dbfd	8309-feee-6d11-dbfd	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/30_garbage_collection_place.csv	551b-3d57-d0e0-0e18	551b-3d57-d0e0-0e18	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/31_tourist_attraction.csv	93ba-8a3f-8dbb-c933	93ba-8a3f-8dbb-c933	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-01_emergency_radio.csv	3e6d-54a2-f46d-a014	3e6d-54a2-f46d-a014	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-02_educational_institution.csv	1b2f-4d06-700f-ae95	1b2f-4d06-700f-ae95	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-03_car_park.csv	b9cf-e013-4b85-3c8b	b9cf-e013-4b85-3c8b	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-04_bicycle_parking.csv	a7d0-d555-e0ff-2643	a7d0-d555-e0ff-2643	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-05_polling_place.csv	82f3-84d7-e7cb-8c49	82f3-84d7-e7cb-8c49	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-06_garbage_separation.csv	6b5e-da08-bfc6-0302	6b5e-da08-bfc6-0302	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-07_baby_station.csv	d8c4-51a7-346b-8e50	d8c4-51a7-346b-8e50	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-08_garbage_collection_place.csv	a22c-0e12-d269-4277	a22c-0e12-d269-4277	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-09_tourist_attraction.csv	3d98-5487-9e35-13c3	3d98-5487-9e35-13c3	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-GIF_accessibility.csv	2f82-c7e5-b670-6617	2f82-c7e5-b670-6617	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-GIF_address.csv	4f15-cc5d-2e7c-313f	4f15-cc5d-2e7c-313f	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-GIF_childcare_support.csv	fba4-d5ff-ea14-0946	fba4-d5ff-ea14-0946	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-GIF_contact_point.csv	490d-4854-2d31-baa6	490d-4854-2d31-baa6	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-GIF_equipment.csv	aacb-2b5a-6367-0322	aacb-2b5a-6367-0322	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-GIF_facility.csv	0176-e2ae-b858-bb16	0176-e2ae-b858-bb16	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/D-GIF_feature_point.csv	345c-2d23-797b-a675	345c-2d23-797b-a675	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/_datasets.csv	f6f4-f638-9f74-a950	f6f4-f638-9f74-a950	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/_vocabularies.csv	dc6b-4d90-1a14-4b37	dc6b-4d90-1a14-4b37	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/_vocabularies_b.csv	99f4-c195-21c3-3ed8	99f4-c195-21c3-3ed8	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/01_aed.csv	79fb-0d75-f0db-b3a9	79fb-0d75-f0db-b3a9	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/02_care_service.csv	2ff2-fb64-fca0-417b	2ff2-fb64-fca0-417b	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/03_hospital.csv	2b10-1145-4aa6-f07f	2b10-1145-4aa6-f07f	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/04_cultural_property.csv	a77e-ce64-0eca-ad9e	a77e-ce64-0eca-ad9e	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/05_tourism.csv	b6e4-e8c6-27e1-65e8	b6e4-e8c6-27e1-65e8	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/06_event.csv	22f7-e873-0401-bdcc	22f7-e873-0401-bdcc	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/07_public_wireless_lan.csv	6e88-e79d-0429-306c	6e88-e79d-0429-306c	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/08_public_toilet.csv	bba7-8bbf-1ce1-3449	bba7-8bbf-1ce1-3449	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/09_fire_hydrant.csv	c38b-b38e-cbdf-c3e8	c38b-b38e-cbdf-c3e8	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/10_evacuation_space.csv	65bb-abe6-23cb-4064	65bb-abe6-23cb-4064	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/11_population.csv	f563-97f1-e022-3cb6	f563-97f1-e022-3cb6	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/12_public_facility.csv	53b5-a645-cb18-006a	53b5-a645-cb18-006a	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/13_preschool.csv	0cdb-c2bd-6ba3-d626	0cdb-c2bd-6ba3-d626	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/14_open_data_list.csv	34f4-354e-94b7-5d43	34f4-354e-94b7-5d43	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-1_food_business_all.csv	e680-1b40-0571-9134	e680-1b40-0571-9134	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-2-1_school_lunch_metadata.csv	d614-d595-d0f5-c752	d614-d595-d0f5-c752	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-2-2_school_lunch.csv	499b-3089-810c-c791	499b-3089-810c-c791	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-3-1_school_district_metadata.csv	7b92-5e6f-f4eb-36ce	7b92-5e6f-f4eb-36ce	替えていない
+code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-3-2_school_district.csv	bed1-f9d7-6ce2-3539	bed1-f9d7-6ce2-3539	替えていない
+code/harness-v4/machine-check/research/opendata-survey/tools/conformance/__init__.py	a285-1558-ea27-2cc8	8181-43aa-8af7-c942	注と docstring を外した
+code/harness-v4/machine-check/research/opendata-survey/tools/conformance/checks.py	68fa-00c2-fcbd-11b5	cc64-35c2-1702-3af9	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/machine-check/research/opendata-survey/tools/conformance/profile_files.py	d473-b862-19df-ee37	cc1a-d5c6-1c95-5fd1	注と docstring を外した
+code/harness-v4/machine-check/research/opendata-survey/tools/conformance/readers.py	30a7-69fd-6d00-7d1f	454f-ed85-1237-4009	注と docstring を外した
+code/harness-v4/machine-check/research/opendata-survey/tools/conformance/schema_index.py	fcb3-73ed-4f65-7d7b	0dc1-a8a4-a5fb-24c0	注と docstring を外した
+code/harness-v4/parts-v1/bin/rf253_full_v1.py	8503-0f4d-2361-4c40	ddea-2fe6-9b2a-1893	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/parts-v1/bin/rf253_smoke.py	c604-7896-0529-b1ae	997c-f4ec-230f-be7b	注と docstring を外した
+code/harness-v4/parts-v1/full_v1.py	7932-d924-4c78-338d	0eab-e315-bca7-35e2	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/parts-v2/bin/rf229_smoke.py	3309-8d7d-ecf6-2a42	f7ec-4b36-4764-59e2	注と docstring を外した
+code/harness-v4/parts-v2/combine_rk.py	4e61-cc43-df17-b3d5	613b-58ab-7d2d-6262	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/parts-v2/full_v2.py	4190-8d73-b16e-f9a1	0429-2455-4d33-aaa5	注と docstring を外した
+code/harness-v4/parts-v2/l3p-rules-v2.csv	30cf-c90f-7600-f5ee	30cf-c90f-7600-f5ee	替えていない
+code/harness-v4/parts-v2/rule_fix_v2.py	7930-12c5-7bd6-3770	7ead-6e85-40c9-d814	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/parts-v2/syn_plan_v2.py	63d8-3753-3114-4614	3a30-9d75-cab5-ff2a	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/parts-v4/flags-v4-pre.json	020a-7726-d191-b596	2afb-c1b3-b7e2-2431	_note の鍵を外した
+code/harness-v4/parts-v4/full_v4.py	415b-c802-e310-1f68	9bf9-adc5-4aca-dcf1	注と docstring を外した
+code/harness-v4/parts-v4/l3p-rules-v4.csv	c4bb-6440-876b-9213	c4bb-6440-876b-9213	替えていない
+code/harness-v4/parts-v4/r4_pre.py	b1fa-5545-e0d4-3c5a	3096-9cd3-4056-8acf	注と docstring を外した・家の path を repo の根からの相対に替えた・md5 の照らしの値を公開の写しの値に替えた
+code/harness-v4/parts-v4/rf229_smoke_v4.py	92a9-59f8-8540-2a10	57b9-a47c-4448-efab	注と docstring を外した
+code/harness-v4/parts-v4/syn_plan_v4.py	4913-6883-e328-d910	947d-236b-2036-ca71	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/post/rf229_full.py	1aea-efac-7877-7792	5b8d-a93b-78ad-38b1	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/research/code/impl/src/selforg/ingestor/parser.py	dfaa-61dc-e836-b1c0	f0ad-6857-923e-bdee	注と docstring を外した
+code/harness-v4/research/experiments/2026-09-13-address-n100/scripts/common.py	c52f-b0b4-4e29-d73b	ac86-0353-37aa-f890	注と docstring を外した
+code/harness-v4/research/experiments/2026-09-13-address-n100/scripts/prompts.py	f668-ff3d-576e-97a7	368c-1ae2-fcf6-bdb8	注と docstring を外した
+code/harness-v4/research/experiments/2026-10-02-variance-cause-design/scripts/classify.py	52a7-c5d1-491d-93b1	b055-4859-7dd1-5f7b	注と docstring を外した
+code/harness-v4/research/experiments/2026-10-02-variance-cause-design/scripts/client.py	b895-9898-d453-bc59	89f3-c6f1-75e1-4f87	注と docstring を外した
+code/harness-v4/research/experiments/2026-10-02-variance-cause-design/scripts/gate.py	c78f-ba4f-61e7-8396	d325-5671-85e2-b4a7	注と docstring を外した
+code/harness-v4/research/experiments/2026-10-02-variance-cause-design/scripts/ollama_log.py	395e-b554-122c-75fa	0d30-1af7-d768-2f5f	注と docstring を外した
+code/harness-v4/research/experiments/2026-10-02-variance-cause-design/scripts/plans.py	f3d7-8fe8-2de5-5e11	afab-8552-9514-b186	注と docstring を外した
+code/harness-v4/research/experiments/2026-10-02-variance-cause-design/scripts/run.py	d4e3-2350-042e-ec69	8e18-e1a3-0153-73a4	注と docstring を外した
+code/harness-v4/research/investigations/2026-08-20-defect-catalog/scan.py	d68e-d746-7cbd-dd12	9d81-9650-e46c-c14a	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/research/investigations/2026-10-05-llm-eval-design/scripts/check_month_name_cells.py	501a-940a-58ec-de84	9584-4992-bf27-2d3e	注と docstring を外した
+code/harness-v4/research/investigations/2026-10-05-llm-eval-design/scripts/h0_probe.py	b407-c2ca-83bc-c38c	64ef-1879-96a7-8eff	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/research/investigations/2026-10-05-llm-eval-design/scripts/hb_trial.py	ab3b-7a97-13aa-baf9	b165-fde0-0b7b-1398	注と docstring を外した
+code/harness-v4/research/investigations/2026-10-16-ll1-llm-plan/scripts/cell_plan.py	e2be-aba6-1981-21cb	a729-931c-b4a6-ce5e	注と docstring を外した
+code/harness-v4/research/investigations/2026-10-16-ll1-llm-plan/scripts/g19_sample.py	90fa-0e8d-60cd-ca62	1164-bce4-7760-4793	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/research/investigations/2026-10-16-ll1-llm-plan/scripts/llm_plan.py	452e-9862-f021-e499	dc79-ae0a-9a97-065b	注と docstring を外した
+code/harness-v4/research/investigations/2026-10-16-ll1-llm-plan/scripts/lx3-tools/g23_tool.py	b2a8-3eb8-56c4-d059	8542-78b5-8608-0f22	注と docstring を外した
+code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/data/l3p-rules.csv	624a-c0ea-030e-8e57	624a-c0ea-030e-8e57	替えていない
+code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/loop/v3/v3_post.py	a06a-604f-62e4-8f9d	8568-f446-ebc6-8831	注と docstring を外した
+code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/rule_fix.py	e84d-75d8-0e42-ccd1	4dbe-e985-07b2-f185	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/schema.py	7b7d-64bd-f518-cf56	974f-a6ef-cefa-9386	注と docstring を外した
+code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/score.py	090b-3be3-e85c-207b	348b-b874-dded-efb6	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/syn_cell.py	a3f0-e576-0ee7-d429	a97f-97e4-b269-d3e0	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/syn_plan.py	4d25-a40d-7814-3568	2cf8-39d4-c4d2-9f64	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts/syn_qwen4_run.py	56f2-881b-6151-3ec8	0b01-4b59-c3f3-43a5	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/research/opendata-survey/catalog/municipalities.csv	5390-6379-ee91-a15a	5390-6379-ee91-a15a	替えていない
+code/harness-v4/research/opendata-survey/catalog/special_bodies.csv	b80d-ae1a-e178-8d73	b80d-ae1a-e178-8d73	替えていない
+code/harness-v4/research/opendata-survey/catalog/wards.csv	e474-e285-d47b-0701	e474-e285-d47b-0701	替えていない
+code/harness-v4/research/opendata-survey/guidelines/rules.csv	821a-378c-f706-e6cb	7a70-2b44-1c96-5751	家の path を repo の根からの相対に替えた
+code/harness-v4/research/opendata-survey/guidelines/schemas/01_public_facility.csv	e48a-b4b8-5a60-3350	e48a-b4b8-5a60-3350	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/02_cultural_property.csv	6600-5927-4640-5980	6600-5927-4640-5980	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/03_evacuation_space.csv	8f3a-23b7-138f-f140	8f3a-23b7-138f-f140	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/04_population.csv	4d6c-b6d0-1b58-9afb	4d6c-b6d0-1b58-9afb	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/05_preschool.csv	897e-58c7-01cd-913d	897e-58c7-01cd-913d	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/06_open_data_list.csv	58e0-7754-c6cf-cf61	58e0-7754-c6cf-cf61	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/07_public_wireless_lan.csv	48b4-0b69-3e8d-e77d	48b4-0b69-3e8d-e77d	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/08_aed.csv	b454-b460-fbc6-3578	b454-b460-fbc6-3578	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/09_care_service.csv	75a6-330d-f59e-0912	75a6-330d-f59e-0912	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/10_hospital.csv	7fd2-a231-d17a-a5b4	7fd2-a231-d17a-a5b4	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/11_tourism.csv	5b69-a68c-29db-d59e	5b69-a68c-29db-d59e	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/12_event.csv	d8bc-a490-06ef-d339	d8bc-a490-06ef-d339	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/13_public_toilet.csv	5136-0a51-482a-21e5	5136-0a51-482a-21e5	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/14_fire_hydrant.csv	3385-4819-318b-fd29	3385-4819-318b-fd29	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/15_food_business.csv	8cc8-b8d6-66bb-bc30	8cc8-b8d6-66bb-bc30	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/16-1_school_lunch_metadata.csv	d0b8-fbaa-d530-af3a	d0b8-fbaa-d530-af3a	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/16-2_school_lunch.csv	eadf-321f-4928-10fb	eadf-321f-4928-10fb	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/17-1_school_district_metadata.csv	7b9e-65bd-d9ce-7da8	7b9e-65bd-d9ce-7da8	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/17-2_school_district.csv	582d-8c3a-29ba-f6aa	582d-8c3a-29ba-f6aa	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/22_support_system.csv	b0c0-a7dd-a1a4-379b	b0c0-a7dd-a1a4-379b	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/23_emergency_radio.csv	6988-6a6f-8f33-b7f9	6988-6a6f-8f33-b7f9	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/24_educational_institution.csv	574d-3cfb-ac50-8487	574d-3cfb-ac50-8487	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/25_car_park.csv	dda8-cc4e-f478-a927	dda8-cc4e-f478-a927	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/26_bicycle_parking.csv	12ee-8995-cdd0-c84a	12ee-8995-cdd0-c84a	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/27_polling_place.csv	8f32-c39a-83f3-8522	8f32-c39a-83f3-8522	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/28_garbage_separation.csv	8673-95bb-4d88-4d98	8673-95bb-4d88-4d98	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/29_baby_station.csv	8309-feee-6d11-dbfd	8309-feee-6d11-dbfd	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/30_garbage_collection_place.csv	551b-3d57-d0e0-0e18	551b-3d57-d0e0-0e18	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/31_tourist_attraction.csv	93ba-8a3f-8dbb-c933	93ba-8a3f-8dbb-c933	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-01_emergency_radio.csv	3e6d-54a2-f46d-a014	3e6d-54a2-f46d-a014	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-02_educational_institution.csv	1b2f-4d06-700f-ae95	1b2f-4d06-700f-ae95	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-03_car_park.csv	b9cf-e013-4b85-3c8b	b9cf-e013-4b85-3c8b	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-04_bicycle_parking.csv	a7d0-d555-e0ff-2643	a7d0-d555-e0ff-2643	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-05_polling_place.csv	82f3-84d7-e7cb-8c49	82f3-84d7-e7cb-8c49	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-06_garbage_separation.csv	6b5e-da08-bfc6-0302	6b5e-da08-bfc6-0302	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-07_baby_station.csv	d8c4-51a7-346b-8e50	d8c4-51a7-346b-8e50	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-08_garbage_collection_place.csv	a22c-0e12-d269-4277	a22c-0e12-d269-4277	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-09_tourist_attraction.csv	3d98-5487-9e35-13c3	3d98-5487-9e35-13c3	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-GIF_accessibility.csv	2f82-c7e5-b670-6617	2f82-c7e5-b670-6617	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-GIF_address.csv	4f15-cc5d-2e7c-313f	4f15-cc5d-2e7c-313f	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-GIF_childcare_support.csv	fba4-d5ff-ea14-0946	fba4-d5ff-ea14-0946	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-GIF_contact_point.csv	490d-4854-2d31-baa6	490d-4854-2d31-baa6	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-GIF_equipment.csv	aacb-2b5a-6367-0322	aacb-2b5a-6367-0322	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-GIF_facility.csv	0176-e2ae-b858-bb16	0176-e2ae-b858-bb16	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/D-GIF_feature_point.csv	345c-2d23-797b-a675	345c-2d23-797b-a675	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/_datasets.csv	f6f4-f638-9f74-a950	f6f4-f638-9f74-a950	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/_vocabularies.csv	dc6b-4d90-1a14-4b37	dc6b-4d90-1a14-4b37	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/_vocabularies_b.csv	99f4-c195-21c3-3ed8	99f4-c195-21c3-3ed8	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/01_aed.csv	79fb-0d75-f0db-b3a9	79fb-0d75-f0db-b3a9	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/02_care_service.csv	2ff2-fb64-fca0-417b	2ff2-fb64-fca0-417b	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/03_hospital.csv	2b10-1145-4aa6-f07f	2b10-1145-4aa6-f07f	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/04_cultural_property.csv	a77e-ce64-0eca-ad9e	a77e-ce64-0eca-ad9e	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/05_tourism.csv	b6e4-e8c6-27e1-65e8	b6e4-e8c6-27e1-65e8	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/06_event.csv	22f7-e873-0401-bdcc	22f7-e873-0401-bdcc	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/07_public_wireless_lan.csv	6e88-e79d-0429-306c	6e88-e79d-0429-306c	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/08_public_toilet.csv	bba7-8bbf-1ce1-3449	bba7-8bbf-1ce1-3449	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/09_fire_hydrant.csv	c38b-b38e-cbdf-c3e8	c38b-b38e-cbdf-c3e8	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/10_evacuation_space.csv	65bb-abe6-23cb-4064	65bb-abe6-23cb-4064	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/11_population.csv	f563-97f1-e022-3cb6	f563-97f1-e022-3cb6	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/12_public_facility.csv	53b5-a645-cb18-006a	53b5-a645-cb18-006a	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/13_preschool.csv	0cdb-c2bd-6ba3-d626	0cdb-c2bd-6ba3-d626	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/14_open_data_list.csv	34f4-354e-94b7-5d43	34f4-354e-94b7-5d43	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-1_food_business_all.csv	e680-1b40-0571-9134	e680-1b40-0571-9134	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-2-1_school_lunch_metadata.csv	d614-d595-d0f5-c752	d614-d595-d0f5-c752	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-2-2_school_lunch.csv	499b-3089-810c-c791	499b-3089-810c-c791	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-3-1_school_district_metadata.csv	7b92-5e6f-f4eb-36ce	7b92-5e6f-f4eb-36ce	替えていない
+code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-3-2_school_district.csv	bed1-f9d7-6ce2-3539	bed1-f9d7-6ce2-3539	替えていない
+code/harness-v4/research/opendata-survey/tools/conformance/__init__.py	a285-1558-ea27-2cc8	8181-43aa-8af7-c942	注と docstring を外した
+code/harness-v4/research/opendata-survey/tools/conformance/checks.py	68fa-00c2-fcbd-11b5	cc64-35c2-1702-3af9	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/research/opendata-survey/tools/conformance/profile_files.py	d473-b862-19df-ee37	cc1a-d5c6-1c95-5fd1	注と docstring を外した
+code/harness-v4/research/opendata-survey/tools/conformance/readers.py	30a7-69fd-6d00-7d1f	454f-ed85-1237-4009	注と docstring を外した
+code/harness-v4/research/opendata-survey/tools/conformance/schema_index.py	fcb3-73ed-4f65-7d7b	0dc1-a8a4-a5fb-24c0	注と docstring を外した
+code/harness-v4/runner-local/syn_qwen4_v1.py	e6e6-01f5-d7ff-17e6	2ef5-1d47-c9e1-e0ca	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner-local/syn_qwen4_v4.py	05ba-5481-681f-1495	1d45-6641-d7fb-15b2	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner-sonnet-fin/a/x_exec_sonnet_eout.py	d383-8328-83dd-121e	6d06-fd90-1e08-1c67	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner-sonnet-fin/a/x_gx_eout.py	8f69-c756-ba96-3d3d	0067-9595-58eb-e3d0	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner-sonnet-fin/b/x_exec_sonnet_calc4.py	856b-10e0-3ac7-ecac	047d-3a2f-fc01-322f	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner-sonnet-fin/b/x_gx_wrap_v4.py	37c4-7b8e-ea83-2fb3	2f96-e4af-7963-2462	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner-sonnet-fin/c/x_exec_sonnet_fin1.py	04ba-d49f-a849-c8ea	9a6d-0af9-1f08-b9d8	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner-sonnet-fin/c/x_gx_wrap_fin1.py	bb96-48c6-9a2b-6a48	1efb-58ce-e3ed-b644	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner-sonnet-fin/c/x_sonnet_wrap_fin1.py	753d-38b3-cd9d-572e	f820-a68b-c0dd-665e	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner-sonnet-v4/send/send_e5.py	e4cd-8226-e799-4693	47b1-b2f7-cc41-99e8	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner-sonnet-v4/x_exec_sonnet_v4.py	070e-9aa9-c2e6-46a7	d951-508f-c717-c5b9	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner-sonnet-v4/x_sonnet_wrap_v4.py	f7f0-1a20-bbed-069e	d7ef-2ad5-eb64-0f12	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner/agent/blocklist/hosts-eval240.txt	8a4e-40cc-4a09-00f2	8a4e-40cc-4a09-00f2	替えていない
+code/harness-v4/runner/agent/blocklist/websearch-blocked-domains.txt	cc93-f566-8194-e013	cc93-f566-8194-e013	替えていない
+code/harness-v4/runner/agent/gx_batch.py	0675-8ee9-6ec0-67bb	8e50-7ac0-7296-2ea1	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner/agent/gx_run.py	38ad-e1f7-cb87-ae59	498f-5f57-c63f-4bf0	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner/send/send_e5.py	e4cd-8226-e799-4693	47b1-b2f7-cc41-99e8	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner/x_eout_patch.py	93b2-264d-b370-c7e3	79b7-10cd-4ae6-fe02	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner/x_exec_cell.py	17ab-8339-4658-d1fa	6666-8fad-d1b2-9bca	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner/x_exec_sonnet.py	5d19-0c9b-a10b-f21d	825b-d24b-d261-d660	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner/x_exec_syn.py	db2a-50cd-bf8b-0206	37ce-8507-9e44-4de4	注と docstring を外した
+code/harness-v4/runner/x_fake_cell.py	801e-9747-9495-fc46	e1ce-6754-e380-07fe	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner/x_fake_syn.py	5ead-8933-ea9b-ab38	33b0-1af0-70f7-69ab	注と docstring を外した
+code/harness-v4/runner/x_fmt_probe.py	4f7a-8e49-2c94-7d6e	5ce0-0e47-fbc3-c772	注と docstring を外した
+code/harness-v4/runner/x_gx_wrap.py	7034-0ab5-5bb4-62d0	24d9-f5d4-7acf-f07e	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner/x_rl_post.py	e458-deaa-ae3b-9e45	5b9c-2133-7fb0-70d6	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner/x_run.py	8673-4aa3-5038-3d91	a021-7e8c-1c33-1e52	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/runner/x_sonnet_wrap.py	8633-ed9a-2de8-1e19	e745-d2aa-5f1b-b50b	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/score/c0_score.py	e8c0-6700-4429-ad30	36d4-5601-53b2-e45a	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/score/shim/val_c0wrap.py	26d0-5870-bf7f-763e	31b4-93cb-99bf-960a	注と docstring を外した・家の path を repo の根からの相対に替えた
+code/harness-v4/score/v1/score.py	090b-3be3-e85c-207b	348b-b874-dded-efb6	注と docstring を外した・家の path を repo の根からの相対に替えた

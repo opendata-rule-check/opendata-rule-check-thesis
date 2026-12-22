@@ -1,0 +1,14 @@
+{
+ "R": "-|R|-|-|-",
+ "R+": "-|R+|-|-|-",
+ "combo-best": "gemma4-e4b-lora-p3:q8_0|R→L|L3P|on|-",
+ "e4b-base-L3P": "gemma4-e4b-base:q8_0|L|L3P|on|-",
+ "e4b-lora-L3P": "gemma4-e4b-lora-p3:q8_0|L|L3P|on|-",
+ "sonnet-L3P": "claude-sonnet-5-5|L|L3P|default|-",
+ "top1-L0": "gemma4-e4b-lora-p3:q8_0|L|L0|on|-",
+ "top1-L3P": "gemma4-e4b-lora-p3:q8_0|L|L3P|on|-",
+ "top2-L0": "gemma4-e4b-base:q8_0|L|L0|on|-",
+ "top2-L3P": "gemma4-e4b-base:q8_0|L|L3P|on|-",
+ "top3-L0": "gemma4:e4b-it-qat|L|L0|on|-",
+ "top3-L3P": "gemma4:e4b-it-qat|L|L3P|on|-"
+}

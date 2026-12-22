@@ -1,0 +1,65 @@
+dataset_id,dataset_name,book,book_version,book_date,items,required,recommended,conditional,optional,sample_columns,header_mismatches,source,path
+01_public_facility,公共施設一覧,A,第3.09版,2026-08-01,56,2,21,0,33,56,4,digital_msods-table-a_20260801.xlsx#01.公共施設一覧,01_public_facility.csv
+02_cultural_property,文化財一覧,A,第3.09版,2026-08-01,45,2,11,13,19,45,0,digital_msods-table-a_20260801.xlsx#02.文化財一覧,02_cultural_property.csv
+03_evacuation_space,指定緊急避難場所一覧,A,第3.09版,2026-08-01,39,2,27,0,10,39,0,digital_msods-table-a_20260801.xlsx#03.指定緊急避難場所一覧,03_evacuation_space.csv
+04_population,地域・年齢別人口,A,第3.09版,2026-08-01,46,41,2,0,3,46,0,digital_msods-table-a_20260801.xlsx#04.地域・年齢別人口,04_population.csv
+05_preschool,子育て施設一覧,A,第3.09版,2026-08-01,53,2,27,0,24,53,0,digital_msods-table-a_20260801.xlsx#05.子育て施設一覧,05_preschool.csv
+06_open_data_list,オープンデータ一覧,A,第3.09版,2026-08-01,45,8,11,0,26,45,0,digital_msods-table-a_20260801.xlsx#06.オープンデータ一覧,06_open_data_list.csv
+07_public_wireless_lan,公衆無線LANアクセスポイント一覧,A,第3.09版,2026-08-01,28,2,13,0,13,28,0,digital_msods-table-a_20260801.xlsx#07.公衆無線LANアクセスポイント一覧,07_public_wireless_lan.csv
+08_aed,AED設置箇所一覧,A,第3.09版,2026-08-01,39,3,16,3,17,39,0,digital_msods-table-a_20260801.xlsx#08.AED設置箇所一覧,08_aed.csv
+09_care_service,介護サービス事業所一覧,A,第3.09版,2026-08-01,36,3,19,0,14,36,0,digital_msods-table-a_20260801.xlsx#09.介護サービス事業所一覧,09_care_service.csv
+10_hospital,医療機関一覧,A,第3.09版,2026-08-01,42,2,24,0,16,42,0,digital_msods-table-a_20260801.xlsx#10.医療機関一覧,10_hospital.csv
+11_tourism,観光施設一覧,A,第3.09版,2026-08-01,58,2,25,0,31,58,0,digital_msods-table-a_20260801.xlsx#11.観光施設一覧,11_tourism.csv
+12_event,イベント一覧,A,第3.09版,2026-08-01,79,7,26,0,46,79,0,digital_msods-table-a_20260801.xlsx#12.イベント一覧,12_event.csv
+13_public_toilet,公衆トイレ一覧,A,第3.09版,2026-08-01,39,3,22,0,14,39,0,digital_msods-table-a_20260801.xlsx#13.公衆トイレ一覧,13_public_toilet.csv
+14_fire_hydrant,消防水利施設一覧,A,第3.09版,2026-08-01,16,1,6,5,4,16,0,digital_msods-table-a_20260801.xlsx#14.消防水利施設一覧,14_fire_hydrant.csv
+15_food_business,食品等営業許可・届出一覧,A,第3.09版,2026-08-01,34,3,22,0,9,34,0,digital_msods-table-a_20260801.xlsx#15.食品等営業許可・届出一覧,15_food_business.csv
+16-1_school_lunch_metadata,学校給食献立情報メタデータ,A,第3.09版,2026-08-01,17,2,5,0,10,17,0,digital_msods-table-a_20260801.xlsx#16-1.学校給食献立情報メタデータ,16-1_school_lunch_metadata.csv
+16-2_school_lunch,学校給食献立情報,A,第3.09版,2026-08-01,47,6,10,0,31,47,0,digital_msods-table-a_20260801.xlsx#16-2.学校給食献立情報,16-2_school_lunch.csv
+17-1_school_district_metadata,小中学校通学区域情報メタデータ,A,第3.09版,2026-08-01,19,2,7,0,10,19,0,digital_msods-table-a_20260801.xlsx#17-1.小中学校通学区域情報メタデータ,17-1_school_district_metadata.csv
+17-2_school_district,小中学校通学区域情報,A,第3.09版,2026-08-01,16,3,9,0,4,16,0,digital_msods-table-a_20260801.xlsx#17-2.小中学校通学区域情報,17-2_school_district.csv
+23_emergency_radio,防災行政無線設置一覧,C,第1.00版,2025-05-01,30,2,13,0,15,30,0,digital_msods-table-c_20250501.xlsx#23.防災行政無線設置一覧,23_emergency_radio.csv
+24_educational_institution,教育機関一覧,C,第1.00版,2025-05-01,23,2,0,0,21,23,0,digital_msods-table-c_20250501.xlsx#24.教育機関一覧,24_educational_institution.csv
+25_car_park,公営駐車場一覧,C,第1.00版,2025-05-01,43,2,24,0,17,43,0,digital_msods-table-c_20250501.xlsx#25.公営駐車場一覧,25_car_park.csv
+26_bicycle_parking,公営駐輪場一覧,C,第1.00版,2025-05-01,40,2,22,0,16,40,0,digital_msods-table-c_20250501.xlsx#26.公営駐輪場一覧,26_bicycle_parking.csv
+27_polling_place,投票所一覧,C,第1.00版,2025-05-01,31,2,15,0,14,31,0,digital_msods-table-c_20250501.xlsx#27.投票所一覧,27_polling_place.csv
+28_garbage_separation,ゴミの分別方法一覧,C,第1.00版,2025-05-01,15,2,6,0,7,15,0,digital_msods-table-c_20250501.xlsx#28.ゴミの分別方法一覧,28_garbage_separation.csv
+29_baby_station,赤ちゃんの駅一覧,C,第1.00版,2025-05-01,40,2,16,0,22,40,0,digital_msods-table-c_20250501.xlsx#29.赤ちゃんの駅一覧,29_baby_station.csv
+30_garbage_collection_place,ゴミ集積場所一覧,C,第1.00版,2025-05-01,33,3,12,0,18,33,0,digital_msods-table-c_20250501.xlsx#30.ゴミ集積場所一覧,30_garbage_collection_place.csv
+31_tourist_attraction,観光ポイント一覧,C,第1.00版,2025-05-01,55,2,20,0,33,55,0,digital_msods-table-c_20250501.xlsx#31.観光ポイント一覧,31_tourist_attraction.csv
+D-GIF_facility,GIF_施設,D,第1.05版,2025-05-01,34,12,0,0,22,0,0,digital_msods-table-d_20250501.xlsx#GIF_施設,D-GIF_facility.csv
+D-GIF_equipment,GIF_設備,D,第1.05版,2025-05-01,18,0,0,0,18,0,0,digital_msods-table-d_20250501.xlsx#GIF_設備,D-GIF_equipment.csv
+D-GIF_address,GIF住所,D,第1.05版,2025-05-01,26,7,0,0,19,0,0,digital_msods-table-d_20250501.xlsx#GIF住所,D-GIF_address.csv
+D-GIF_contact_point,GIF_連絡先,D,第1.05版,2025-05-01,8,0,0,0,8,0,0,digital_msods-table-d_20250501.xlsx#GIF_連絡先,D-GIF_contact_point.csv
+D-GIF_accessibility,GIF_アクセシビリティ,D,第1.05版,2025-05-01,13,0,0,0,13,0,0,digital_msods-table-d_20250501.xlsx#GIF_アクセシビリティ,D-GIF_accessibility.csv
+D-GIF_childcare_support,GIF_子育て支援,D,第1.05版,2025-05-01,14,0,0,0,14,0,0,digital_msods-table-d_20250501.xlsx#GIF_子育て支援,D-GIF_childcare_support.csv
+D-GIF_feature_point,GIF_地物・地点,D,第1.05版,2025-05-01,12,3,0,0,9,0,0,digital_msods-table-d_20250501.xlsx#GIF_地物・地点,D-GIF_feature_point.csv
+D-01_emergency_radio,防災行政無線設置一覧,D,第1.05版,2025-05-01,14,2,3,0,9,0,0,digital_msods-table-d_20250501.xlsx#01.防災行政無線設置一覧,D-01_emergency_radio.csv
+D-02_educational_institution,教育機関一覧,D,第1.05版,2025-05-01,23,0,0,0,23,0,0,digital_msods-table-d_20250501.xlsx#02.教育機関一覧,D-02_educational_institution.csv
+D-03_car_park,公営駐車場一覧,D,第1.05版,2025-05-01,16,6,2,0,8,0,0,digital_msods-table-d_20250501.xlsx#03.公営駐車場一覧,D-03_car_park.csv
+D-04_bicycle_parking,公営駐輪場一覧,D,第1.05版,2025-05-01,13,2,2,0,9,0,0,digital_msods-table-d_20250501.xlsx#04.公営駐輪場一覧,D-04_bicycle_parking.csv
+D-05_polling_place,投票所一覧,D,第1.05版,2025-05-01,13,2,2,0,9,0,0,digital_msods-table-d_20250501.xlsx#05.投票所一覧,D-05_polling_place.csv
+D-06_garbage_separation,ゴミの分別方法一覧,D,第1.05版,2025-05-01,9,1,0,0,8,0,0,digital_msods-table-d_20250501.xlsx#06.ゴミの分別方法一覧,D-06_garbage_separation.csv
+D-07_baby_station,赤ちゃんの駅一覧,D,第1.05版,2025-05-01,13,2,2,0,9,0,0,digital_msods-table-d_20250501.xlsx#07.赤ちゃんの駅一覧,D-07_baby_station.csv
+D-08_garbage_collection_place,ゴミ集積場所一覧,D,第1.05版,2025-05-01,16,2,2,0,12,0,0,digital_msods-table-d_20250501.xlsx#08.ゴミ集積場所一覧,D-08_garbage_collection_place.csv
+D-09_tourist_attraction,観光ポイント一覧,D,第1.05版,2025-05-01,13,2,2,0,9,0,0,digital_msods-table-d_20250501.xlsx#09.観光ポイント一覧,D-09_tourist_attraction.csv
+01_aed,AED設置箇所一覧,LEGACY,推奨データセット 第2.1版,2021-03-03,22,4,2,3,13,22,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#01.AED設置箇所一覧,legacy-v2.1/01_aed.csv
+02_care_service,介護サービス事業所一覧,LEGACY,推奨データセット 第2.1版,2021-03-03,22,5,6,0,11,22,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#02.介護サービス事業所一覧,legacy-v2.1/02_care_service.csv
+03_hospital,医療機関一覧,LEGACY,推奨データセット 第2.1版,2021-03-03,26,11,3,0,12,26,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#03.医療機関一覧,legacy-v2.1/03_hospital.csv
+04_cultural_property,文化財一覧,LEGACY,推奨データセット 第2.1版,2021-03-03,34,3,4,8,19,34,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#04.文化財一覧,legacy-v2.1/04_cultural_property.csv
+05_tourism,観光施設一覧,LEGACY,推奨データセット 第2.1版,2021-03-03,30,4,10,0,16,30,2,digital_legacy-rds-definition_v2.1_20210303.xlsx#05.観光施設一覧,legacy-v2.1/05_tourism.csv
+06_event,イベント一覧,LEGACY,推奨データセット 第2.1版,2021-03-03,32,9,5,0,18,32,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#06.イベント一覧,legacy-v2.1/06_event.csv
+07_public_wireless_lan,公衆無線LANアクセスポイント一覧,LEGACY,推奨データセット 第2.1版,2021-03-03,18,3,2,0,13,18,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#07.公衆無線LANアクセスポイント一覧,legacy-v2.1/07_public_wireless_lan.csv
+08_public_toilet,公衆トイレ一覧,LEGACY,推奨データセット 第2.1版,2021-03-03,32,8,7,0,17,32,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#08.公衆トイレ一覧,legacy-v2.1/08_public_toilet.csv
+09_fire_hydrant,消防水利施設一覧,LEGACY,推奨データセット 第2.1版,2021-03-03,11,1,3,1,6,11,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#09.消防水利施設一覧,legacy-v2.1/09_fire_hydrant.csv
+10_evacuation_space,指定緊急避難場所一覧,LEGACY,推奨データセット 第2.1版,2021-03-03,26,15,4,0,7,26,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#10.指定緊急避難場所一覧,legacy-v2.1/10_evacuation_space.csv
+11_population,地域・年齢別人口,LEGACY,推奨データセット 第2.1版,2021-03-03,47,41,1,0,5,47,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#11.地域・年齢別人口,legacy-v2.1/11_population.csv
+12_public_facility,公共施設一覧,LEGACY,推奨データセット 第2.1版,2021-03-03,24,3,6,0,15,24,1,digital_legacy-rds-definition_v2.1_20210303.xlsx#12.公共施設一覧,legacy-v2.1/12_public_facility.csv
+13_preschool,子育て施設一覧,LEGACY,推奨データセット 第2.1版,2021-03-03,28,3,12,0,13,28,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#13.子育て施設一覧,legacy-v2.1/13_preschool.csv
+14_open_data_list,オープンデータ一覧,LEGACY,推奨データセット 第2.1版,2021-03-03,15,4,3,0,8,15,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#14.オープンデータ一覧,legacy-v2.1/14_open_data_list.csv
+A-1_food_business_all,食品等営業許可・届出一覧,LEGACY,推奨データセット 第2.1版,2021-03-03,24,6,10,0,8,24,2,digital_legacy-rds-definition_v2.1_20210303.xlsx#A-1.食品等営業許可・届出一覧,legacy-v2.1/A-1_food_business_all.csv
+A-2-1_school_lunch_metadata,学校給食献立情報メタデータ,LEGACY,推奨データセット 第2.1版,2021-03-03,14,6,1,0,7,0,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#A-2-1.学校給食献立情報メタデータ,legacy-v2.1/A-2-1_school_lunch_metadata.csv
+A-2-2_school_lunch,学校給食献立情報,LEGACY,推奨データセット 第2.1版,2021-03-03,45,11,3,0,31,0,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#A-2-2.学校給食献立情報,legacy-v2.1/A-2-2_school_lunch.csv
+A-3-1_school_district_metadata,小中学校通学区域情報メタデータ,LEGACY,推奨データセット 第2.1版,2021-03-03,16,6,3,0,7,0,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#A-3-1.小中学校通学区域情報メタデータ,legacy-v2.1/A-3-1_school_district_metadata.csv
+A-3-2_school_district,小中学校通学区域情報,LEGACY,推奨データセット 第2.1版,2021-03-03,14,6,4,0,4,0,0,digital_legacy-rds-definition_v2.1_20210303.xlsx#A-3-2.小中学校通学区域情報,legacy-v2.1/A-3-2_school_district.csv
+22_support_system,支援制度（給付金）情報,B,第1.04版,2026-08-01,80,5,0,8,67,0,0,digital_msods-table-b_20260801.xlsx#支援制度情報,22_support_system.csv

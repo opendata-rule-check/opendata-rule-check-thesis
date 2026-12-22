@@ -1,0 +1,7 @@
+# 公開の 21 問題（eval-data/problems/fin-in-A.jsonl）ごとの値。Sonnet と各ローカルのモデルの 12 腕の、1 問題ごとの数え。本論文の表の値（事前登録の数え）ではない
+# ○＝指して直す値も正しい・△＝指したが直す値が違う（または決められない）・×＝見逃した
+行	列	誤りの型	G_L0	G_RO4	G_H4	C_L0	C_RO4	C_H4	Q_L0	Q_RO4	Q_H4	SA_L0	SB_RO	SH_VF
+5	経度	SYN-LATLON-OUTLIER	○	×	×	×	×	×	×	×	○	○	△	○
+7	想定収容人数	F-FULLWIDTH-ALNUM	○	○	○	×	×	○	×	○	○	○	○	○
+18	名称_カナ	F-HALFWIDTH-KANA	×	×	○	×	×	○	×	○	○	○	○	○
+19	想定収容人数	F-FULLWIDTH-ALNUM	○	○	○	×	×	○	×	○	○	○	○	○

@@ -1,0 +1,11 @@
+{
+ "gemma4:e4b-it-qat": "Gemma 4 E4B（QAT・4bit）",
+ "gemma4:12b-it-q8_0": "Gemma 4 12B",
+ "gemma4:26b-a4b-it-qat": "Gemma 4 26B-A4B",
+ "qwen3.5:4b-q4_K_M": "Qwen3.5-4B",
+ "qwen3.6:35b-a3b-q8_0": "Qwen3.6-35B-A3B",
+ "gpt-oss:20b": "gpt-oss-20b",
+ "nemotron-3.5-lightning:30b-a3b-q4_K_M": "Nemotron 3.5 Lightning",
+ "gemma4-e4b-base:q8_0": "Gemma 4 E4B（8bit・LoRA なし）",
+ "gemma4-e4b-lora-p3:q8_0": "Gemma 4 E4B（8bit・LoRA あり）"
+}
