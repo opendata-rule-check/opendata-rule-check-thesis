@@ -1,6 +1,6 @@
 # Claude Sonnet 5.5 に道具を渡した 3 条件のプロンプト
 
-確証用の評価セット（FIN-in）で、Claude Sonnet 5.5 に道具を渡して回した 3 条件のプロンプトの例と、渡した道具・設定をまとめる。主の 3 条件（表のみ・表＋規則 v4・表＋ハーネス v4）のプロンプトは `rules/prompts/` にある。ここはその残りである。
+確証用データで、Claude Sonnet 5.5 に道具を渡して実行した 3 条件のプロンプトの例と、渡した道具・設定をまとめる。主の 3 条件（表のみ・表＋規則 v4・表＋ハーネス v4）のプロンプトは `rules/prompts/` にある。ここはその残りである。
 
 ## 1. プロンプトの組み方
 
@@ -8,9 +8,9 @@
 
 | 条件 | 組み方 | 出どころ |
 |---|---|---|
-| 表のみ・自分で調べる | 表のみのプロンプト（L0）＋空行＋SUFFIX_SELF＋SUFFIX_FILE | `code/harness-v4/runner/agent/gx_run.py` の `prompts()`（cond＝G-self） |
+| 表のみ＋Web 検索 | 表のみのプロンプト（L0）＋空行＋SUFFIX_SELF＋SUFFIX_FILE | `code/harness-v4/runner/agent/gx_run.py` の `prompts()`（cond＝G-self） |
 | 表＋規則 v4＋計算の道具 | 表＋規則 v4 のプロンプト（L3P-r4）＋空行＋SUFFIX_FILE | `code/harness-v4/runner-sonnet-fin/b/x_gx_wrap_v4.py` の `prompts()`（cond＝G-rule・規則 v4） |
-| 表＋規則 v4・自分で調べる | 表＋規則 v4＋計算の道具と同じ字（自分で調べる促しの文は付けない）。違いは渡す道具だけ | `code/harness-v4/runner-sonnet-fin/c/x_gx_wrap_fin1.py` の `patch_self_v4()` |
+| 表＋規則 v4＋Web 検索 | 表＋規則 v4＋計算の道具と同じ字（Web で調べてよいという文は付けない）。違いは渡す道具だけ | `code/harness-v4/runner-sonnet-fin/c/x_gx_wrap_fin1.py` の `patch_self_v4()` |
 
 付け足す 2 つの文（`gx_run.py` の定数を ast で読み、字のまま書き出した）:
 
@@ -23,9 +23,9 @@
 
 | file | 条件 | md5 の頭 |
 |---|---|---|
-| `example-table-only-self.txt` | 表のみ・自分で調べる | da0d-33c9 |
+| `example-table-only-self.txt` | 表のみ＋Web 検索 | da0d-33c9 |
 | `example-table-rules-v4-calc.txt` | 表＋規則 v4＋計算の道具 | c4da-2fc6 |
-| `example-table-rules-v4-self.txt` | 表＋規則 v4・自分で調べる（字は calc と同じ） | c4da-2fc6 |
+| `example-table-rules-v4-self.txt` | 表＋規則 v4＋Web 検索（字は calc と同じ） | c4da-2fc6 |
 
 ## 3. 渡した道具と制限（`gx_run.py` の `options()`・定数）
 
@@ -36,7 +36,7 @@
 | 考える設定 | adaptive（表示は要約） |
 | システムプロンプト | 空。設定の読み込み元なし・MCP サーバなし |
 | 道具（計算の道具の条件） | Read・Glob・Grep・Bash |
-| 道具（自分で調べる 2 条件） | Read・Glob・Grep・Bash・WebSearch・WebFetch |
+| 道具（Web 検索の 2 条件） | Read・Glob・Grep・Bash・WebSearch・WebFetch |
 | ファイルの範囲 | 1 問ごとの作業用フォルダの中だけ（外を読む Read・Glob・Grep は拒否） |
 | Bash | サンドボックスの中で実行し、ネットワークは許可しない |
 | Web の回数 | 1 問あたり WebSearch 10 回・WebFetch 10 回まで |
@@ -46,4 +46,4 @@
 | 出力の上限 | 1 応答 17,000 トークン（環境変数 CLAUDE_CODE_MAX_OUTPUT_TOKENS） |
 | 費用の上限 | 1 問の見積り額 5 米ドル |
 
-未確認: 確証用の評価セット（FIN-in）の 38 表の取得元の host が、上の禁止の一覧に入っていたか（一覧は段階1・2 の評価用の表から作った物）。
+未確認: 確証用データの 38 問題の元の表の取得元の host が、上の禁止の一覧に入っていたか（一覧は段階1・2 の評価用の表から作った物）。

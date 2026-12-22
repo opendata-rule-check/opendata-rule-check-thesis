@@ -195,7 +195,7 @@
      "{py}",
      "-I",
      "-B",
-     "code/harness-v4/parts-v4/post_v4.py",
+     "code/harness-v4/gate/post_v4.py",
      "--chunks",
      "{chunks_all}",
      "--rule-out",
@@ -206,7 +206,7 @@
      "{setdir}/F1_G_ALL4"
     ],
     "tools": [
-     "code/harness-v4/parts-v4/post_v4.py",
+     "code/harness-v4/gate/post_v4.py",
      "code/harness-v4/post/rf229_full.py",
      "code/harness-v4/gate/flags-v3.json",
      "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/loop/v3/v3_post.py"

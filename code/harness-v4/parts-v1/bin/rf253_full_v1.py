@@ -104,7 +104,7 @@ def _v2():
 
 SED = Path("code/harness-v4/research/investigations/"
            "2026-10-21-synthetic-eval-design/scripts")
-R1_MD5 = "e84d-75d8-0e42-ccd1-f15d-df21-b323-f3b9".replace("-", "")
+R1_MD5 = "4dbe-e985-07b2-f185-eefb-712b-fe14-9e78".replace("-", "")
 
 def _r1(rule_out: Path):
     ""

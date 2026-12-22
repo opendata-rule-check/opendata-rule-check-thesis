@@ -14,7 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 VERSION = "rx254-exec-sonnet/1"
-SEND_E5 = Path(__file__).resolve().parent.parent / "e5" / "send_e5.py"
+SEND_E5 = Path(__file__).resolve().parent / "send" / "send_e5.py"
 KEEP = ("seq", "spec", "started_at", "elapsed_sec", "http_status", "error", "finish_reason", "prompt_tokens",
         "completion_tokens", "thinking_chars", "contaminated", "raw_path", "content_cont", "content_last")
 KEEP_REF = ("claude_version", "plan_md5", "prompt_md5", "model_check_bad", "exceeded", "limit_sign", "result_subtype",

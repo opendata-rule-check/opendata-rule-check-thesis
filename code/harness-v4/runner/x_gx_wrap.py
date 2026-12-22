@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-GX = Path(__file__).resolve().parent.parent / "gx"
+GX = Path(__file__).resolve().parent / "agent"
 RF229_BIN = Path("code/harness-v4/parts-v2/bin")
 VERSION = "rx254-gx-wrap/1"
 sys.path.insert(0, str(GX))

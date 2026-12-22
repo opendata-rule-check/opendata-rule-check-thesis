@@ -1,0 +1,15 @@
+model,condition,overall_f1,ci95_low,ci95_high,overall_f1_6digits,comparison_id
+Gemma 4 E4B,表のみ,0.210,,,0.210046,HS5a-G
+Gemma 4 E4B,表＋規則,0.177,,,0.176678,HS5a-G
+Gemma 4 E4B,表＋ハーネス,0.864865,0.790419,0.931818,0.864865,HL-G.in
+Gemma 4 E4B（LoRA 版）,表のみ,0.136,,,0.136364,HS5a-C
+Gemma 4 E4B（LoRA 版）,表＋規則,0.159,,,0.158730,HS5a-C
+Gemma 4 E4B（LoRA 版）,表＋ハーネス,0.868966,0.791043,0.936508,0.868966,HL-C.in
+Qwen4-35B-A3B,表＋ハーネス,0.888889,0.818182,0.947368,0.888889,HL-Q.in
+Gemma 4 26B-A4B（探索）,表＋ハーネス,0.844156,0.753425,0.925373,0.844156,X9-B26.in
+Claude Sonnet 5.5,表のみ,0.864,,,0.863905,XLV-SA_L0
+Claude Sonnet 5.5,表のみ＋Web 検索,0.735,,,0.734694,XLV-SA_SELF
+Claude Sonnet 5.5,表＋規則,0.764,,,0.764331,XLV-SB_RO
+Claude Sonnet 5.5,表＋規則＋計算の道具,0.800,,,0.800000,XLV-SB_H3A
+Claude Sonnet 5.5,表＋規則＋Web 検索,0.807,,,0.807453,XLV-SB_SELF
+Claude Sonnet 5.5,表＋ハーネス,0.868,,,0.867925,XLV-SH_VF

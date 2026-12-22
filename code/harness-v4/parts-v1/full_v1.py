@@ -19,8 +19,8 @@ LABELS = ["直す", "決められない", "誤りではない"]
 OUT_TAIL = ' のどれか"}]}'
 _R: dict = {}
 
-FROZEN = {"syn_plan.py": "4d25-a40d-7814-3568-b35a-9317-04ba-534d", "llm_plan.py": "452e-9862-f021-e499-ce3e-fb2a-2b22-f5a8",
-          "l3p-rules.csv": "624a-c0ea-030e-8e57-4e9b-7566-7de3-9ed5", "rule_fix.py": "e84d-75d8-0e42-ccd1-f15d-df21-b323-f3b9"}
+FROZEN = {"syn_plan.py": "2cf8-39d4-c4d2-9f64-b05a-2f90-5f47-b944", "llm_plan.py": "dc79-ae0a-9a97-065b-dcbf-3e71-ad92-f001",
+          "l3p-rules.csv": "624a-c0ea-030e-8e57-4e9b-7566-7de3-9ed5", "rule_fix.py": "4dbe-e985-07b2-f185-eefb-712b-fe14-9e78"}
 RULES_V1 = sp.load_l3p(sp.DEFAULT_L3P)
 
 def frozen_ok() -> None:

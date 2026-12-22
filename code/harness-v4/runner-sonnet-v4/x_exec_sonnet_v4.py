@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path.cwd() / "code/harness-v4/runner"
 WRAP_V4 = Path(__file__).resolve().parent / "x_sonnet_wrap_v4.py"
 VERSION = "sn593-exec-sonnet-v4/1"
-SEND_E5 = Path(__file__).resolve().parent.parent / "e5" / "send_e5.py"
+SEND_E5 = Path(__file__).resolve().parent / "send" / "send_e5.py"
 KEEP = ("seq", "spec", "started_at", "elapsed_sec", "http_status", "error", "finish_reason", "prompt_tokens",
         "completion_tokens", "thinking_chars", "contaminated", "raw_path", "content_cont", "content_last")
 KEEP_REF = ("claude_version", "plan_md5", "prompt_md5", "model_check_bad", "exceeded", "limit_sign", "result_subtype",

@@ -174,6 +174,13 @@ def call(text: str, schema: dict, cfg: dict, prog=None, should_stop=None) -> dic
     if cfg.get("effort"):
         argv += ["--effort", str(cfg["effort"])]
     env = dict(os.environ)
+    if cfg.get("as_experiment"):
+        empty = COUNT.parent / "empty-system.txt"
+        empty.parent.mkdir(parents=True, exist_ok=True)
+        empty.write_text("", encoding="utf-8")
+        argv = [b, "-p", "--safe-mode", "--tools", "", "--strict-mcp-config", "--disallowedTools", "mcp__*", "--max-turns", "1",
+                "--no-session-persistence", "--model", cfg["model"], "--effort", str(cfg["effort"]), *fmt, "--system-prompt-file", str(empty)]
+        env["CLAUDE_CODE_MAX_OUTPUT_TOKENS"] = str(int(cfg["max_output_tokens"]))
     for k in cfg.get("env_drop", ["CLAUDECODE"]):
         env.pop(k, None)
     t0 = time.time()
@@ -210,6 +217,9 @@ def call(text: str, schema: dict, cfg: dict, prog=None, should_stop=None) -> dic
     out["usage"] = {k: u.get(k) for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
                     if isinstance(u.get(k), int)} if isinstance(u, dict) else {}
     out["model_ids"] = sorted(mu) if isinstance(mu, dict) else []
+    if res.get("is_error") and "output token maximum" in str(res.get("result") or ""):
+        out.update(status="length", why=f"途中で切れた（出力の上限 {int(cfg.get('max_output_tokens') or 0):,}）＝結果なし" if cfg.get("max_output_tokens") else "途中で切れた（出力の上限）＝結果なし")
+        return out
     if res.get("is_error") or rc != 0:
         out.update(why=f"Sonnet が失敗を返しました（{_clean(str(res.get('subtype') or ''), 60)}・rc {rc}）")
         return out
@@ -218,6 +228,6 @@ def call(text: str, schema: dict, cfg: dict, prog=None, should_stop=None) -> dic
         return out
     so = res.get("structured_output")
     out["content"] = so if isinstance(so, (dict, list)) else res.get("result")
-    out["done_reason"] = "stop"
+    out["done_reason"] = "length" if res.get("stop_reason") == "max_tokens" else "stop"
     out.update(ok=True, status="ok")
     return out

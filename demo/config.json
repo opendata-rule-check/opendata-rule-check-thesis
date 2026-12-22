@@ -121,13 +121,15 @@
    "csv": "samples/fin1-caf5a2bb9632.csv",
    "answers": "samples/fin1-caf5a2bb9632.answers.json",
    "record": "samples/fin1-caf5a2bb9632.record.json",
-   "source": "出典: 川崎町（福岡県）「川崎町指定緊急避難場所一覧」（CC BY 4.0）。行と列を選び誤りを差し込む加工をした（問題 S-caf5a2bb9632-00）"
+   "source": "出典: 川崎町（福岡県）「川崎町指定緊急避難場所一覧」（CC BY 4.0）。行と列を選び誤りを差し込む加工をした（問題 S-caf5a2bb9632-00）",
+   "exp_chunk_id": "S-caf5a2bb9632-00"
   },
   "evac2": {
    "name": "指定緊急避難場所（福岡県みやま市の公開の表から 20 行・誤り 5 つとおとり 1 つを入れた確証用の問題・その場で回す）",
    "csv": "samples/fin2-dabe04b7fd75.csv",
    "answers": "samples/fin2-dabe04b7fd75.answers.json",
-   "source": "出典: みやま市（福岡県）「みやま市指定緊急避難場所データ」（CC BY 4.0）。行と列を選び誤りを差し込む加工をした（問題 S-dabe04b7fd75-00）"
+   "source": "出典: みやま市（福岡県）「みやま市指定緊急避難場所データ」（CC BY 4.0）。行と列を選び誤りを差し込む加工をした（問題 S-dabe04b7fd75-00）",
+   "exp_chunk_id": "S-dabe04b7fd75-00"
   }
  },
  "fin_record_sec": 10,

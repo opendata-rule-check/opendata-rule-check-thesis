@@ -31,7 +31,8 @@ NUM_CTX = sp.DEFAULT_NUM_CTX
 SEED = sp.DEFAULT_SEED
 RULES = sp.load_l3p(sp.DEFAULT_L3P)
 PROMPTS = ("L0", "L3R", "L3P")
-MAX_ROWS, MAX_COLS = 100, 80
+MAX_ROWS, MAX_COLS = 300, 80
+MAX_ROWS_OLD = 100
 
 def num_predict() -> int:
     ""
@@ -54,9 +55,18 @@ def parse_csv(text: str) -> tuple[list[str], list[list[str]]]:
         raise ValueError(f"列が多すぎます（{len(hdr)} 列。上限 {MAX_COLS}）。")
     body = rows[1:]
     if len(body) > MAX_ROWS:
-        raise ValueError(f"行が多すぎます（{len(body)} 行。この試用版の上限は {MAX_ROWS} 行です）。")
+        raise ValueError(f"この表は {len(body)} 行あります。点検できるのは {MAX_ROWS} 行までです。")
     w = len(hdr)
     return hdr, [(r + [""] * w)[:w] for r in body]
+
+def wide_rows(text: str) -> list[list]:
+    ""
+    text = text.lstrip("\ufeff")
+    sample = text[:4096]
+    delim = "\t" if sample.count("\t") > sample.count(",") else ","
+    rows = [r for r in csv.reader(io.StringIO(text), delimiter=delim) if any(c.strip() for c in r)]
+    w = len(rows[0]) if rows else 0
+    return [[i, r[w:]] for i, r in enumerate(rows[1:], 1) if any(c.strip() for c in r[w:])]
 
 def families() -> list[dict]:
     return [{"id": f, "name": t.dataset_name} for f, t in sorted(rf.index().current.items())]
@@ -95,9 +105,21 @@ def make_chunk(csv_text: str, family: str | None) -> dict:
 def cell_of(d: dict, row: int, col: str) -> str:
     return d["rows"][d["row_nos"].index(row)][d["columns"].index(col)]
 
+RULE_JA = {
+    "R2-LG-CODE-NAME": "全国地方公共団体コードと、地方公共団体名が合わない",
+    "R2-TIME-12H": "時刻が 24 時間の書き方でない",
+    "R2-TOTAL": "総人口が、男性と女性を足した数と合わない",
+    "R2-ADDR-PREFIX": "所在地が、都道府県と市区町村の名から始まっていない",
+    "R2-QMARK": "字が「?」に化けている",
+    "R2-ADDR-HYPHEN": "番地の区切りの横線が、半角の「-」でない",
+    "R2-SUSPECT-ADDR-HYPHEN": "番地の区切りの横線が、1 つのマスの中でそろっていない",
+    "R2-SUSPECT-KANA": "同じ読み（カナ）に、違う名称が付いている",
+    "R2-SUSPECT-LATLON": "緯度・経度が、ほかの行の場所から大きく離れている",
+}
+
 def reg_text(code: str) -> str:
     r = checks.REG.get(code)
-    return r[4] if r else code
+    return r[4] if r else RULE_JA.get(code, code)
 
 def arm_r(d: dict) -> tuple[dict, list[dict], dict]:
     ""

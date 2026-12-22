@@ -18,7 +18,7 @@ def _guard(self, addr):
     return _real_connect(self, addr)
 
 socket.socket.connect = _guard
-SCRIPTS = Path.home() / ("code/harness-v4/research/investigations/"
+SCRIPTS = Path(__file__).resolve().parents[3] / ("code/harness-v4/research/investigations/"
                          "2026-10-21-synthetic-eval-design/scripts")
 
 def main(argv=None) -> int:

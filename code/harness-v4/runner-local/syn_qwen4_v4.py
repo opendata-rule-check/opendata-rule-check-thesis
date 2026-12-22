@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-_H = Path.home()
+_H = Path(__file__).resolve().parents[3]
 _V4 = _H / "code/harness-v4/parts-v4"
 _SCR = _H / "code/harness-v4/research/investigations/2026-10-21-synthetic-eval-design/scripts"
 sys.path[:0] = [str(_V4), str(_SCR)]

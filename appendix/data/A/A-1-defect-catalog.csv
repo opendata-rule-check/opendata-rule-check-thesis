@@ -19,7 +19,7 @@ V-POSTAL-HYPHEN-MIX,値,郵便番号のハイフン有無が同一列内で混�
 S-FIELD-NEWLINE,構造,フィールド内改行,欠陥,yes,16,657,通る,機械で読む,可逆,adachi_daiichiji_hinanjo.csv bunkyo_aed.csv
 V-WAREKI-ONLY,値,和暦のみで西暦併記が無い,欠陥,yes,3,5,通る,集計,可逆,bunkyo_aed.csv naha_okinawa_aed.csv
 V-WIDTH-MIX,値,全角数字と半角数字の混在,判定不能,yes,42,1642,通る,名寄せ,可逆,adachi_daiichiji_hinanjo.csv bunkyo_aed.csv
-S-HDR-MEANINGLESS,構造,意味を推測できない列名 (Column1 / ~ 等),判定不能,yes,22,24,落ちる,機械で読む/名寄せ,不可逆,akishima_aed.xlsx bunkyo_aed.csv
+S-HDR-MEANINGLESS,構造,意味を推測できない列名 (Column1 / ~ 等),判定不能,yes,22,24,落ちる,機械で読む/名寄せ,不可逆,nerima_aed.csv okayama_okayama_aed.csv
 S-DUP-ROW,構造,完全に重複したレコード,判定不能,yes,3,29,通る,集計/名寄せ,一部可逆,adachi_daiichiji_hinanjo.csv chuo_aed.csv
 V-TIME-FORMAT-MIX,値,時刻形式が同一列内で混在 (8:00 / 8:00:00),判定不能,yes,11,596,通る,集計,可逆,bunkyo_aed.csv hiroshima_hiroshima_aed.csv
 V-TEL-FORMAT-MIX,値,電話番号の書式が同一列内で混在,判定不能,yes,3,226,通る,名寄せ,可逆,higashiosaka_osaka_aed.csv inagi_aed.xlsx

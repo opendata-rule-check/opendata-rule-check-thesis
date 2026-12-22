@@ -4,6 +4,7 @@
 
 - 論文: [本文](thesis/honbun.md)・[概要](thesis/gaiyou.md)・[参考文献](thesis/references.md)
 - 結果を図と表で見る: [結果のダッシュボード](https://opendata-rule-check.github.io/opendata-rule-check-thesis/dashboard/)
+- 1 つの問題を、送った文・返った答え・採点・論文の表の値までたどる: [eval-data/runs/example-P27.md](eval-data/runs/example-P27.md)
 - 結果を計算し直す: 下の「[結果を計算し直す](#結果を計算し直す)」
 - 表の点検を画面で試す: [demo/README.md](demo/README.md)
 
@@ -66,11 +67,22 @@
 Python 3.10 以上で動きます。標準の部品だけを使います。この置き場の根で実行します。
 
 ```sh
-python3 code/analysis/recount.py   # 採点の記録から、点推定・95% 信頼区間・p・判定を計算し、記録の値と照らす
-python3 code/analysis/tables.py    # 表と図の値を作り、本文の表の値と照らす
+python3 code/analysis/recount.py
+python3 code/analysis/tables.py
 ```
 
+| 命令 | すること |
+|---|---|
+| `python3 code/analysis/recount.py` | 採点の記録から、点推定・95% 信頼区間・p・判定を計算し、記録の値と照らす |
+| `python3 code/analysis/tables.py` | 表と図の値を作り、本文の表の値と照らす |
+
 どちらも、全部一致すると終了コードが 0、1 つでも違うと 1 になります。
+
+ハーネスのプログラムを公開の 21 問題で実行し、実験の時の記録と照らすには、次の 1 行を打ちます。照らすのは、検査プログラムの指摘・組んだプロンプト・採否の判定の後の指摘・誤検出の分けです。モデルは呼びません。部品の 1 つが `requests` を使います（`python3 -m pip install requests`）。
+
+```sh
+python3 code/analysis/check_harness.py
+```
 
 ## データの出典と利用の条件
 

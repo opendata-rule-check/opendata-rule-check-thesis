@@ -11,7 +11,7 @@
 | `harness/<条件>/final/<モデル>.jsonl` | 後処理と採否の判定の後に残った指摘。採点に使った物です（一部は採点に入れていません。下の「採点に入れない指摘」） |
 | [prompt-md5.csv](prompt-md5.csv) | 実行 512 回のそれぞれで送った文の file と、実行の時に記録した md5 |
 | [settings.csv](settings.csv) | 条件ごとの生成の設定（本論文の表4-4） |
-| [example-P27.md](example-P27.md) | 1 問題の、入れた誤りと全部の条件の採点 |
+| [example-P27.md](example-P27.md) | 1 問題の、検査プログラムの結果・返った答え・採点と、本論文の 20 条件の採点 |
 
 問題の番号（P01〜P38）と `eval-data/problems/` の `chunk_id` の対応は `results/scores/problems.csv` にあります。
 
@@ -57,13 +57,28 @@ file の md5 は、512 回の全部で、実行の時に記録した値（`promp
 - **写したセルの値が違う指摘（58 件）**: どの条件でも、LLM の指摘に書かれたセルの値が問題の表の値と違う時は、その指摘を採点に入れません。文字の正規化（NFKC）をして空白を除いてから比べるので、全角と半角・空白だけの違いは同じとみなします。58 件の内訳は、表＋以前のハーネスが 31（Gemma 4 E4B 30・Gemma 4 26B-A4B 1）、表＋ハーネスが 2（Gemma 4 E4B 1・Gemma 4 26B-A4B 1）、本論文に載せていない `table-intermediate-harness` が 25 です。
 - **疑いのセルで、LLM が「直す」とも「決められない」とも答えなかった指摘（5 件）**: 検査プログラムが疑いとして尋ねたセルは、LLM がこの 2 つのどちらかで答えた時だけ採点に入れます。5 件とも `table-intermediate-harness` の緯度・経度のセルです。「誤りではない」と答えた物が 4 件（P07 の 16 行・P23 の 25 行・P27 の 5 行の経度、P34 の 20 行の緯度）、答えの無い物が 1 件（P15 の 3 行の経度）です。
 
+採点から除くセル（問題の `excluded_cells`）への指摘も数えません。`--show` では「採点から除くセル」と表示します。
+
 行は、元の表の行の番号（問題の `row_nos`）です。LLM の応答が途中で切れたか読めない問題は、検査プログラムの指摘だけで採点しています。
+
+## 返った文を読む
+
+`answers/` の file は 1 行が長く（推論の文を含めて数千〜数万字）、GitHub の画面では横に長く表示されます。大きい file（約 2 MB）は表示まで数秒かかります。1 つの問題の答えだけを読むには、この置き場の根で次を実行します。モデル・条件・問題の番号を替えて使ってください。
+
+```
+python3 -c "import json; [print(r['answer']) for r in map(json.loads, open('eval-data/runs/answers/gemma4-e4b/table-harness.jsonl', encoding='utf-8')) if r['problem'] == 'P27']"
+```
 
 ## 採点し直す
 
 ```
-python3 code/analysis/score_answers.py                                        # 21 問題 × 21 条件を採点し、results/scores/ の記録と照らす
-python3 code/analysis/score_answers.py --show gemma4-e4b/table-harness P27    # 1 つの条件・1 つの問題の採点を見る
+python3 code/analysis/score_answers.py
+python3 code/analysis/score_answers.py --show gemma4-e4b/table-harness P27
 ```
+
+| 命令 | すること |
+|---|---|
+| `python3 code/analysis/score_answers.py` | 21 問題 × 21 条件を採点し、results/scores/ の記録と照らす |
+| `python3 code/analysis/score_answers.py --show gemma4-e4b/table-harness P27` | 1 つの条件・1 つの問題の採点を見る |
 
 各条件の設定の全部（引数・時間の上限・使った部品）は `code/harness-v4/arms/`、対応する file の名は `results/conditions.csv` にあります。

@@ -27,6 +27,7 @@ MODEL_RESIDENT_GIB = {
     "nemotron-3.5-lightning:30b-a3b-q4_K_M": 24.5,
 
     "gemma4-e4b-base:q8_0": 10.0,
+    "gemma4-e4b-lora-cv3-p4:q8_0": 10.0,
 }
 
 NOCOMP_NEED_GIB = {"qwen3.6:35b-a3b-q8_0": 33.0}

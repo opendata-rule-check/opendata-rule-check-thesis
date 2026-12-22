@@ -9,7 +9,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 VERSION = "fin-a-exec-sonnet-eout/1"
 HERE = Path(__file__).resolve().parent
-RX_BIN = HERE.parent.Path.cwd() / "code/harness-v4/runner"
+RX_BIN = Path(__file__).resolve().parents[4] / "code/harness-v4/runner"
 sys.path.insert(0, str(RX_BIN))
 import x_exec_sonnet as XS
 

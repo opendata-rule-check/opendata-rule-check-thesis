@@ -24,13 +24,22 @@
 ## 計算し直す
 
 ```
-python3 code/analysis/recount.py     # 採点の記録 → 比較 86 本と仮説 34 本。記録の値と全部一致すると rc 0
-python3 code/analysis/tables.py      # 表と図の値 → 本論文の表の字と照らす。全部一致すると rc 0
-python3 code/analysis/score_answers.py          # 返った文 → 採点の記録（公開の 21 問題）
-python3 code/analysis/sensitivity_id_blank.py   # ID が空の誤りの扱いを替えた時の値
+python3 code/analysis/recount.py
+python3 code/analysis/tables.py
+python3 code/analysis/score_answers.py
+python3 code/analysis/sensitivity_id_blank.py
 ```
 
-標準の python だけで動きます（約 10 秒）。乱数の種は事前登録の値なので、信頼区間と p も同じ値になります。
+| 命令 | すること |
+|---|---|
+| `python3 code/analysis/recount.py` | 採点の記録 → 比較 86 本と仮説 34 本。記録の値と全部一致すると rc 0 |
+| `python3 code/analysis/tables.py` | 表と図の値 → 本論文の表の字と照らす。全部一致すると rc 0 |
+| `python3 code/analysis/score_answers.py` | 返った文 → 採点の記録（公開の 21 問題） |
+| `python3 code/analysis/sensitivity_id_blank.py` | ID が空の誤りの扱いを替えた時の値 |
+
+ハーネスのプログラムを公開の 21 問題で実行し、`cells.csv` の `class` などの記録と照らすのは `python3 code/analysis/check_harness.py` です（モデルは呼びません。`requests` が要ります）。
+
+上の 4 本は、標準の python（3.10 以上）だけで動きます（約 10 秒）。乱数の種は事前登録の値なので、信頼区間と p も同じ値になります。
 
 ## 採点の記録（scores/）
 
@@ -59,6 +68,16 @@ python3 code/analysis/sensitivity_id_blank.py   # ID が空の誤りの扱いを
 | `excluded` | 採点から除いたセル（`fixed_in_base_table`＝元の表の本物の誤りを直したセル・`flagged_by_automatic_check`＝自動の検査で印の付いたセル） |
 | `class` | 誤りを入れていないセルを指した時の分け。`genuine`＝元の表の本物の誤りと分かったセル、`undecidable`＝決定不能セル、`false_alarm`＝誤検出 |
 | `class_guard_program` | 検査プログラムを使う条件を含む比較に使う分け。検査プログラムと同じ照合だけを根拠に `genuine` としたセルを `undecidable` に移した物（`class_guard_previous_program` は以前のハーネスと表のみの比較に使う） |
+
+### 総合 F1 値の出し方
+
+1 つの条件の `cells.csv` の行から、`excluded` に字の在る行を除いて、38 問題の全部を合わせて数えます。
+
+- 正しい指摘: `error_id` が在り、`pointed` が 1 で、`fix_correct` か `withheld_correctly` が 1 の行
+- 全ての指摘: `pointed` が 1 の行。ただし `class` が `genuine` の行は除く
+- 入れた誤り: `errors.csv` の `kind` が `error` の 76 個
+
+総合 F1 値 ＝ 2 × 正しい指摘 ÷（全ての指摘 ＋ 入れた誤り）です。例えば Qwen4-35B-A3B の表＋ハーネス（`qwen4-35b-a3b/table-harness`）は、正しい指摘 68・全ての指摘 77 なので、2 × 68 ÷（77 ＋ 76）＝ 0.888889 です。表5-1 の 14 の値は、どれもこの式で出ます。条件どうしの差と信頼区間は、比べる 2 つの条件から除くセルを決めるので、`recount.py` を使ってください。
 
 かかった秒は `elapsed_sec` を使ってください。1 つの条件の時間を出す時は、1 問題の全部の回の `elapsed_sec` を足してから、38 問題の中央値を取ります。`started_at` は送った時刻ではありません（オープンモデルでは送る前の準備の時刻で、2 回送った問題では 2 回とも同じ時刻のことがあります）。`ended_at` との差は、かかった秒と合いません。Sonnet が道具を使う条件の秒は、道具の実行と往復を含みます。
 

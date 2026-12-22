@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 VERSION = "rx254-eout-patch/1"
-SCRIPTS = Path.home() / ("code/harness-v4/research/investigations/"
+SCRIPTS = Path(__file__).resolve().parents[3] / ("code/harness-v4/research/investigations/"
                          "2026-10-21-synthetic-eval-design/scripts")
 EOUT = "Eout"
 

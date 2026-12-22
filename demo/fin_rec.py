@@ -9,7 +9,7 @@ from pathlib import Path
 H4_MAP = {"g": "G_H4", "c": "C_H4", "q": "Q_H4", "s": "SH_VF"}
 FIN_MAP = {"g0": "G_L0", "g4": "G_RO4", "c0": "C_L0", "c4": "C_RO4", "q0": "Q_L0", "q4": "Q_RO4", "s0": "SA_L0", "s4": "SB_RO"}
 FIN_KEYS = tuple(FIN_MAP)
-COND_JA = {"l0": "表だけ", "ro4": "表＋規則 v4", "h4": "ハーネス v4（卒論の最終の形）"}
+COND_JA = {"l0": "表のみ", "ro4": "表＋規則", "h4": "表＋ハーネス"}
 _CACHE: dict = {}
 _LOCK = threading.Lock()
 
@@ -36,13 +36,12 @@ def keys_of(rec: dict | None) -> dict:
 def split_plan(plan: dict, rec: dict) -> tuple[list[tuple[str, str]], dict]:
     ""
     have = {a["name"] for a in rec.get("arms") or []}
-    picks, rest_h4 = [], []
+    picks, rest_h4, rest_fin = [], [], []
     for k in dict.fromkeys(plan.get("h4") or []):
         (picks.append((k, H4_MAP[k])) if H4_MAP.get(k) in have else rest_h4.append(k))
     for k in dict.fromkeys(plan.get("fin") or []):
-        if FIN_MAP.get(k) in have:
-            picks.append((k, FIN_MAP[k]))
-    return picks, {**plan, "h4": rest_h4, "fin": []}
+        (picks.append((k, FIN_MAP[k])) if FIN_MAP.get(k) in have else rest_fin.append(k))
+    return picks, {**plan, "h4": rest_h4, "fin": rest_fin}
 
 def parse_obj(content):
     ""
@@ -60,11 +59,11 @@ def parse_obj(content):
 
 def label_of(ra: dict, H4) -> str:
     m = H4.MODELS[ra["model"]]
-    return f"{m['label']}・{COND_JA.get(ra['cond'], ra['cond'])}（実験の記録）"
+    return f"{m['label']}・{COND_JA.get(ra['cond'], ra['cond'])}"
 
 def note_of(ra: dict) -> str:
     t = f"{ra.get('started_at', '')[:16].replace('T', ' ')}"
-    return (f"実験の記録（{ra['key'].split('|')[0]}・{t}・{ra.get('try')} 本目）: {ra['source']}"
+    return (f"実験の記録（{t} の実行・{ra.get('try')} 回目の答え）"
             + ("（AI の答えは出力の上限で切れた）" if ra.get("outcome") == "length" else ""))
 
 def cells_of(ra: dict, d: dict, A, H4) -> tuple[str, str, list, int]:

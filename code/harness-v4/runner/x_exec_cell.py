@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCRIPTS = Path.home() / ("code/harness-v4/research/investigations/"
+SCRIPTS = Path(__file__).resolve().parents[3] / ("code/harness-v4/research/investigations/"
                          "2026-10-21-synthetic-eval-design/scripts")
 VERSION = "rx254-exec-cell/1"
 

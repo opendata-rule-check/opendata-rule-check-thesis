@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 VERSION = "fin-a-gx-eout/1"
-RX_BIN = Path(__file__).resolve().parent.parent.Path.cwd() / "code/harness-v4/runner"
+RX_BIN = Path(__file__).resolve().parents[4] / "code/harness-v4/runner"
 sys.path.insert(0, str(RX_BIN))
 import x_gx_wrap as W
 import x_eout_patch

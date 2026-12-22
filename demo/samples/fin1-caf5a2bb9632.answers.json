@@ -47,5 +47,11 @@
    ]
   }
  ],
- "decoys": []
+ "decoys": [],
+ "excluded": [
+  {
+   "row": 5,
+   "column": "所在地_連結表記"
+  }
+ ]
 }

@@ -15,6 +15,8 @@
 | [harness-v4/r-v1-replacements.csv](harness-v4/r-v1-replacements.csv) | 検査プログラムの、前の版の置き換え 36 個の一覧と根拠（ハーネス v4 での違いは harness-v4.md） | 3.4.2 節 |
 | [prompts/README.md](prompts/README.md) | 表のみ・表＋規則・表＋ハーネスのプロンプトの全文と、架空の見本の表で組んだ例 3 つ | 4.2 節 |
 
+`item-rules-v4.csv` は約 600 KB あり、GitHub の画面では表にならず、字のまま表示されます。画面の右上のダウンロードの印で取り出し、表計算ソフトで開いてください（文字コードは UTF-8）。見本の表に当たる行だけなら、[prompts/example-table-rules-v4.txt](prompts/example-table-rules-v4.txt) の「決まり:」の下で読めます。
+
 何を LLM に渡したかを知るには、`prompts/README.md`、`rule-table-v4/rules-v4.md`、`harness-v4/harness-v4.md` の順に読むと分かります。
 
 ## 関係する置き場
@@ -29,5 +31,5 @@
 
 - `common-rules-v4.csv`・`item-rules-v4.csv` と、プロンプトの例・文は、実験でプロンプトを組んだプログラムの関数を呼んで書き出しました。例の中の規則の 26 行は、2 つの csv の行と一字一句同じです。
 - `item-rules-v4.csv` は、データ項目定義書を写した表（`demo/research/opendata-survey/guidelines/schemas/`）から組みました。各行の「定義書の表」の列が元の file です。
-- `national-rules.csv` は `demo/research/opendata-survey/guidelines/rules.csv` と同じ物です。
+- `national-rules.csv` は `demo/research/opendata-survey/guidelines/rules.csv` と同じ物です。`DA-MRR-01` の行の `source_file` にある `02-thesis/municipal-opendata/…` は、作業していた時の置き場の名です。その文書の写しは、この repo に入れていません。
 - `confirmed-rules-v4.csv` は、実験に用いた表から、`source` 列の中身と、`basis` 列の作業用の印だけを外した物です。

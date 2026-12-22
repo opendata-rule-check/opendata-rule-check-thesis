@@ -9,7 +9,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 VERSION = "tl1-sonnet-wrap-fin1/1"
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPTS = Path.home() / ("code/harness-v4/research/investigations/"
+SCRIPTS = Path(__file__).resolve().parents[4] / ("code/harness-v4/research/investigations/"
                          "2026-10-21-synthetic-eval-design/scripts")
 TARGETS = {Path.cwd() / "code/harness-v4/runner/x_sonnet_wrap.py", Path.cwd() / "code/harness-v4/runner-sonnet-v4/x_sonnet_wrap_v4.py"}
 

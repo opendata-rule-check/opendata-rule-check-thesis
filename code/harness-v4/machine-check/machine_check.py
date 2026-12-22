@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
-SED = Path("code/harness-v4/machine-check/research"
+SED = Path(__file__).resolve().parent / ("research/"
            "investigations/2026-10-21-synthetic-eval-design/scripts")
 sys.path.insert(0, str(SED))
 import inject as inj

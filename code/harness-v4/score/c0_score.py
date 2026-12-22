@@ -21,7 +21,7 @@ import score as s2
 
 VERSION = "score-c0/7"
 
-V1_MD5 = {"score.py": "090b3be3e85c207b4e9d15d285810304"}
+V1_MD5 = {"score.py": "348bb874ddedefb67a8ff445b12d4f08"}
 NAN = float("nan")
 EPS = 1e-12
 ALPHA = 0.05

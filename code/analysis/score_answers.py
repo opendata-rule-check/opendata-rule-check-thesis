@@ -106,7 +106,7 @@ def main():
                 {"": "", "fixed": "fixed_in_base_table", "stage2-flag": "flagged_by_automatic_check"}[r["excluded_reason"]])
             if show and p == show[1]:
                 print(f"{r['row']} 行 {r['column']}: " + ("誤り" if r["is_error"] else "おとり" if e else "誤りを入れていないセル") + "・" + ("指した" if r["pointed"] else "見落とし")
-                      + (f"・直した値 {r['fix']!r}" if r["pointed"] else "") + ("・正しい" if (r["fix_ok"] or r["abstain_ok"]) else ""))
+                      + (f"・直した値 {r['fix']!r}" if r["pointed"] else "") + ("・正しい" if (r["fix_ok"] or r["abstain_ok"]) else "") + ("・採点から除くセル" if r["excluded_reason"] else ""))
     if show:
         return 0
     keys = ("error_id", "pointed", "fix_correct", "fix_correct_normalized", "fix_correct_any_candidate", "withheld_correctly", "made_value", "excluded")

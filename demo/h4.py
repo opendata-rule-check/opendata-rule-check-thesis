@@ -22,14 +22,16 @@ POST4 = Path(__file__).resolve().parent / "harness-v4" / "gate" / "post_v4.py"
 PY = sys.executable
 
 MODELS = {
-    "g": {"sym": "G*", "model": "gemma4-e4b-base:q8_0", "port": "a", "label": "G*（Gemma 4 E4B・素の版）", "resident": 10.0},
-    "c": {"sym": "C*", "model": "gemma4-e4b-lora-cv3-p4:q8_0", "port": "a", "label": "C*（Gemma 4 E4B＋LoRA C-v3）",
+    "g": {"sym": "G*", "model": "gemma4-e4b-base:q8_0", "port": "a", "label": "Gemma 4 E4B", "resident": 10.0},
+    "c": {"sym": "C*", "model": "gemma4-e4b-lora-cv3-p4:q8_0", "port": "a", "label": "Gemma 4 E4B LoRA 版",
           "resident": 10.0},
-    "q": {"sym": "Q*", "model": "qwen4:35b-a3b-q4_K_M", "port": "b", "label": "Q*（Qwen4 35B-A3B・q4_K_M）", "resident": 36.0,
+    "q": {"sym": "Q*", "model": "qwen4:35b-a3b-q4_K_M", "port": "b", "label": "Qwen4-35B-A3B", "resident": 36.0,
           "num_predict": 34000, "deadline": 3600, "need_line": 31.0},
-    "s": {"sym": "Sonnet", "model": "claude-sonnet-5-5", "port": None, "label": "Sonnet 5.5（effort high）"},
+    "s": {"sym": "Sonnet", "model": "claude-sonnet-5-5", "port": None, "label": "Claude Sonnet 5.5"},
 }
 PROMPT = "L3P-r4-full"
+CONDS = {"0": "L0", "4": "L3P-r4"}
+PART_ROWS = 20
 MARGIN_GIB = 4.0
 PROMPT_LOCK = threading.Lock()
 _MOD: dict = {}
@@ -73,7 +75,7 @@ def _jsonl(p: Path) -> list[dict]:
 def prepare(d: dict, work: Path) -> dict:
     ""
     work.mkdir(parents=True, exist_ok=True)
-    rd = research_chunk(d)
+    rd = research_chunk({k: v for k, v in d.items() if k != "exp_chunk_id"})
     ch = work / "chunks.jsonl"
     ch.write_text(json.dumps(rd, ensure_ascii=False) + "\n", encoding="utf-8")
     t0 = time.time()
@@ -87,11 +89,51 @@ def prepare(d: dict, work: Path) -> dict:
         raise RuntimeError(f"R v4 が止まりました（rc {r4.returncode}）")
     rows = _jsonl(work / "R4.rule_out.jsonl")
     sus = _jsonl(work / "R4.rule_out.suspect.jsonl")
-    return {"rd": rd, "chunks": ch, "r4": work / "R4.rule_out.jsonl", "work": work, "sec": round(time.time() - t0, 2),
+    return {"rd": rd, "exp_id": d.get("exp_chunk_id"), "chunks": ch, "r4": work / "R4.rule_out.jsonl", "work": work, "sec": round(time.time() - t0, 2),
             "n_fixed": sum(1 for r in rows if r.get("value") is not None),
             "n_und": sum(1 for r in rows if r.get("value") is None), "n_sus": len(sus)}
 
-def build(prep: dict) -> tuple[str, dict]:
+def split_rows(prep: dict, n: int = PART_ROWS) -> list[dict]:
+    ""
+    rd, exp = prep["rd"], prep.get("exp_id")
+    if len(rd["rows"]) <= n and not exp:
+        return [prep]
+    r4, sus = _jsonl(prep["r4"]), _jsonl(prep["work"] / "R4.rule_out.suspect.jsonl")
+    parts = []
+    for i, s in enumerate(range(0, len(rd["rows"]), n), 1):
+        nos = rd["row_nos"][s:s + n]
+        cid = exp or f"{rd['chunk_id'].rsplit('-', 1)[0]}-{i:02d}"
+        w = prep["work"] / f"part{i:02d}"
+        w.mkdir(parents=True, exist_ok=True)
+        for name, xs in (("R4.rule_out.jsonl", r4), ("R4.rule_out.suspect.jsonl", sus)):
+            (w / name).write_text("".join(json.dumps({**x, "chunk_id": cid}, ensure_ascii=False) + "\n"
+                                          for x in xs if x.get("row") in nos), encoding="utf-8")
+        parts.append({**prep, "rd": {**rd, "chunk_id": cid, "rows": rd["rows"][s:s + n], "row_nos": nos},
+                      "r4": w / "R4.rule_out.jsonl", "work": w})
+    return parts
+
+def answer_obj(raw) -> dict | None:
+    ""
+    o = content_obj(raw)
+    fs = o.get("findings") if o else None
+    return o if isinstance(fs, list) and all(isinstance(f, dict) for f in fs) else None
+
+def merge_answers(raws: list) -> tuple[str | None, str]:
+    ""
+    if len(raws) == 1:
+        if answer_obj(raws[0]) is None:
+            return None, "AI の答えが読めませんでした"
+        return (raws[0] if isinstance(raws[0], str) else json.dumps(raws[0], ensure_ascii=False)), ""
+    out: dict = {"findings": [], "r_answers": []}
+    for i, r in enumerate(raws, 1):
+        o = answer_obj(r)
+        if o is None:
+            return None, f"{i} 番目の {PART_ROWS} 行の答えが読めませんでした"
+        out["findings"] += o["findings"]
+        out["r_answers"] += o.get("r_answers") if isinstance(o.get("r_answers"), list) else []
+    return json.dumps(out, ensure_ascii=False), ""
+
+def build(prep: dict, prompt: str = PROMPT) -> tuple[str, dict]:
     ""
     m = mods()
     sp, full_v2 = m["sp"], m["full_v2"]
@@ -101,8 +143,8 @@ def build(prep: dict) -> tuple[str, dict]:
         rd = prep["rd"]
         sp.register(rd)
         c = sp.hb_chunk(rd, sp.DEFAULT_SEED)
-        text = sp.build_prompt(c, PROMPT)
-        schema = sp.schema_for(c, PROMPT)
+        text = sp.build_prompt(c, prompt)
+        schema = sp.schema_for(c, prompt)
         full_v2._R.clear()
     return text, schema
 

@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 HERE = Path(__file__).resolve().parent
-SCRIPTS = Path.home() / ("code/harness-v4/research/investigations/"
+SCRIPTS = Path(__file__).resolve().parents[4] / ("code/harness-v4/research/investigations/"
                          "2026-10-21-synthetic-eval-design/scripts")
 MODEL = "claude-sonnet-5-5"
 EFFORT = "high"

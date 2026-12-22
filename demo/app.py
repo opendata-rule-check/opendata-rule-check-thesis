@@ -555,11 +555,44 @@ def _h4_wait_turn(st: dict, a: dict, key: str, stop) -> str:
                     if not busy else f"ほかのモデルが {MEM_WAIT_MAX // 60} 分降りなかったので止めました")
         time.sleep(3)
 
-def run_h4_arm(st: dict, d: dict, key: str) -> None:
+H4_COND_JA = {"h": "表＋ハーネス", "0": "表のみ", "4": "表＋規則"}
+
+def h4_prompt(cond: str) -> str:
+    return H4.CONDS.get(cond, H4.PROMPT)
+
+def _h4_send(st: dict, a: dict, key: str, text: str, schema: dict, stop, prog, last: bool) -> tuple:
+    ""
     mm = H4.MODELS[key]
-    kind = "sonnet" if key == "s" else "llm"
-    a = new_arm(st, f"H4|{mm['model']}", f"{mm['label']}・ハーネス v4（卒論の最終の形）", kind, model=mm["model"],
-                prompt=H4.PROMPT, think="ON" if key != "s" else "切れない（effort high）", h4=key, sym=mm["sym"])
+    t0 = time.time()
+    if key == "s":
+        res = SN.call(text, schema, {**SON, "bin": ARGS.claude_bin or SON["bin"], "timeout": 900, "as_experiment": True, "max_output_tokens": A.num_predict()},
+                      None if ARGS.no_stream else prog, stop)
+        a.update(via=res.get("via"), version=res.get("version"), model_ids=res.get("model_ids"), effort=res.get("effort"))
+        inp, extra = {"effort": SON.get("effort"), "json_schema": False, "system_prompt": "空", "max_output_tokens": A.num_predict()}, {k: res.get(k) for k in ("cost_usd", "usage", "model_ids")}
+        if not res["ok"]:
+            return None, None, {"cap": "stopped", "stopped": "stopped", "length": "length"}.get(res["status"], "error"), res["why"], inp, None, time.time() - t0
+        c = res["content"]
+        raw, dr = c if isinstance(c, str) else json.dumps(c, ensure_ascii=False), res.get("done_reason")
+        return raw, dr, "", "", inp, io_output(raw, dr, **extra), time.time() - t0
+    p = H4.payload(key, text, schema)
+    if not last:
+        p["keep_alive"] = "60s"
+    got, err = ollama_chat_stream(p, prog, stop, base=h4_base(key), timeout=int(mm.get("deadline") or ARGS.timeout))
+    inp = {"think": True, "options": p.get("options"), "port": "B（Qwen4 の実行系）" if key == "q" else "A"}
+    if got is None:
+        return None, None, "stopped" if err.startswith("止めました") else "error", err, inp, None, time.time() - t0
+    a["fake"] = bool(got.get("fake")) or is_test_backend()
+    raw, dr = got["message"]["content"], got.get("done_reason")
+    stats = {k: got.get(k) for k in ("eval_count", "prompt_eval_count", "load_duration", "eval_duration", "total_duration")}
+    return raw, dr, "", "", inp, io_output(raw, dr, stats=stats, fake=got.get("fake")), time.time() - t0
+
+def run_h4_arm(st: dict, d: dict, key: str, cond: str = "h") -> None:
+    ""
+    mm, prompt = H4.MODELS[key], h4_prompt(cond)
+    a = new_arm(st, f"H4|{mm['model']}" if cond == "h" else f"FIN|{mm['model']}|{prompt}", f"{mm['label']}・{H4_COND_JA[cond]}",
+                "sonnet" if key == "s" else "llm", model=mm["model"], prompt=prompt,
+                think="ON" if key != "s" else "切れない（effort high）", h4=key if cond == "h" else None,
+                fin=key + cond if cond != "h" else None, sym=mm["sym"])
     stop = (lambda _k=a["key"]: bool(st.get("stop")) or _k in (st.get("stop_keys") or ()))
     t_all = time.time()
     a["status"] = "running"
@@ -569,109 +602,108 @@ def run_h4_arm(st: dict, d: dict, key: str) -> None:
         a.update(status="error", why=prep["error"])
         set_prog(a, "done")
         return
-    tm = {"r4_sec": prep["sec"]}
-    text, schema = H4.build(prep)
+    parts = H4.split_rows(prep)
+    n, tm = len(parts), {"r4_sec": prep["sec"], "llm_sec": 0.0, "load_sec": 0.0}
+    a["h4_time"], a["parts"] = tm, {"n": n, "done": 0, "rows": H4.PART_ROWS}
+
+    def end(status: str, why: str) -> None:
+        a.update(status=status, why=why)
+        set_prog(a, "stopped" if status == "stopped" else "done")
+
     ok, why = h4_state(key)
     if not ok or stop():
-        a.update(status="stopped", why=why or "止めました")
-        set_prog(a, "stopped")
-        return
-    prog = (lambda ph=None, **kw: set_prog(a, ph, **kw))
-    raw, dr, extra = None, None, {}
+        return end("stopped", why or "止めました")
     if key == "s":
-        cfg = {**SON, "bin": ARGS.claude_bin or SON["bin"], "timeout": 900}
+        left = int(SON.get("daily_cap", 3)) - SN.used_today()
+        if n > left:
+            return end("stopped", f"Sonnet を使えるのは今日あと {max(0, left)} 回です。この表には {n} 回要ります")
         set_prog(a, "wait_sonnet")
-        t0 = time.time()
-        res = SN.call(text, schema, cfg, None if ARGS.no_stream else prog, stop)
-        tm["llm_sec"] = round(time.time() - t0, 1)
-        a.update(via=res.get("via"), version=res.get("version"), model_ids=res.get("model_ids"), effort=res.get("effort"))
-        extra = {"cost_usd": res.get("cost_usd"), "usage": res.get("usage"), "model_ids": res.get("model_ids")}
-        if not res["ok"]:
-            a.update(status="stopped" if res["status"] in ("cap", "stopped") else "error", why=res["why"])
-        else:
-            c = res["content"]
-            raw = c if isinstance(c, str) else json.dumps(c, ensure_ascii=False)
-            dr = res.get("done_reason")
-        a["io"] = {"step": "Sonnet（claude -p・全部入り v4 の指示 L3P-r4-full）",
-                   "input": {"model": mm["model"], "prompt": H4.PROMPT, "effort": cfg.get("effort"), "text_md5": md5_text(text),
-                             "schema_md5": md5_text(schema), "text_chars": len(text)},
-                   "output": io_output(raw, dr, **extra) if raw is not None else None, "error": None if raw is not None else a["why"]}
     else:
         tw = time.time()
         err = _h4_wait_turn(st, a, key, stop)
         tm["wait_sec"] = round(time.time() - tw, 1)
         if err:
-            a.update(status="stopped", why=err)
-            set_prog(a, "stopped")
-            a["h4_time"] = tm
-            return
-        try:
-            ok, why = h4_state(key)
-            if not ok:
-                a.update(status="stopped", why=why)
-                set_prog(a, "stopped")
-                return
-            p = H4.payload(key, text, schema)
-            t0 = time.time()
-            got, err = ollama_chat_stream(p, prog, stop, base=h4_base(key), timeout=int(mm.get("deadline") or ARGS.timeout))
-            tm["llm_sec"] = round(time.time() - t0, 1)
-        finally:
+            return end("stopped", err)
+    raws, ios = [], []
+    try:
+        ok, why = h4_state(key)
+        if not ok:
+            return end("stopped", why)
+        for i, part in enumerate(parts, 1):
+            text, schema = H4.build(part, prompt)
+            step = f"{i}／{n} 回目（{part['rd']['row_nos'][0]}〜{part['rd']['row_nos'][-1]} 行）" if n > 1 else ""
+            prog = (lambda ph=None, _s=step, **kw: set_prog(a, ph, **{"step": _s or None, **kw}))
+            raw, dr, bad, why, inp, out, sec = _h4_send(st, a, key, text, schema, stop, prog, i == n)
+            tm["llm_sec"] = round(tm["llm_sec"] + sec, 1)
+            tm["load_sec"] = round(tm["load_sec"] + ((((out or {}).get("stats") or {}).get("load_duration") or 0) / 1e9), 1)
+            ios.append({"input": {"model": mm["model"], "prompt": prompt, "text_md5": md5_text(text), "schema_md5": md5_text(schema),
+                                  "text_chars": len(text), "rows": [part["rd"]["row_nos"][0], part["rd"]["row_nos"][-1]], **inp},
+                        "output": out, "error": why or None})
+            a["io"] = {"step": f"{'Sonnet（claude -p' if key == 's' else 'LLM（ollama /api/chat'}・{mm['sym']}・指示 {prompt}）", **ios[0],
+                       **({"parts": ios} if n > 1 else {})}
+            head = f"{step}で、" if n > 1 else ""
+            if raw is None:
+                return end(bad, head + why)
+            if dr == "length":
+                return end("length", head + A.LENGTH_MSG.format(n=int(mm.get("num_predict") or A.num_predict())))
+            raws.append(raw)
+            a["parts"]["done"] = i
+    finally:
+        if key != "s":
             LLM_LOCK.release()
-        a["io"] = {"step": f"LLM（ollama /api/chat・{mm['sym']}・全部入り v4 の指示 L3P-r4-full）",
-                   "input": {"model": mm["model"], "prompt": H4.PROMPT, "think": True, "options": p.get("options"),
-                             "text_md5": md5_text(text), "schema_md5": md5_text(schema), "text_chars": len(text),
-                             "port": "B（Qwen4 の実行系）" if key == "q" else "A"},
-                   "output": None if got is None else io_output(got["message"]["content"], got.get("done_reason"),
-                                                               stats={k: got.get(k) for k in ("eval_count", "prompt_eval_count",
-                                                                      "load_duration", "eval_duration", "total_duration")},
-                                                               fake=got.get("fake")),
-                   "error": err or None}
-        if got is None:
-            a.update(status="stopped" if err.startswith("止めました") else "error", why=err)
-        else:
-            raw, dr = got["message"]["content"], got.get("done_reason")
-            a["fake"] = bool(got.get("fake")) or is_test_backend()
-            if isinstance(got.get("load_duration"), (int, float)):
-                tm["load_sec"] = round(got["load_duration"] / 1e9, 1)
-    if raw is None:
-        set_prog(a, "stopped" if a["status"] == "stopped" else "done")
-        a["h4_time"] = tm
-        return
-    if dr == "length":
-        a.update(status="length", why=A.LENGTH_MSG.format(n=int(mm.get("num_predict") or A.num_predict())))
-        set_prog(a, "done")
-        a["h4_time"] = tm
-        return
-    set_prog(a, "post")
+    set_prog(a, "post", step=None)
     t0 = time.time()
     try:
-        recs, cnt = H4.post(prep, raw, f"H4-{key}")
-        a["cells"] = H4.to_cells(d, recs, raw, A.reg_text)
-        a["h4_counts"] = cnt
-        a["status"] = "ok"
+        raw, why = H4.merge_answers(raws)
+        if raw is None:
+            return end("bad_shape", why)
+        if cond == "h":
+            recs, cnt = H4.post(prep, raw, f"H4-{key}")
+            a["cells"] = H4.to_cells(d, recs, raw, A.reg_text)
+            a["h4_counts"] = cnt
+            a["status"] = "ok"
+        else:
+            obj = H4.content_obj(raw)
+            _set_llm_result(a, A.read_llm_answer(raw if obj is None else obj, "stop", d))
     except (Exception, SystemExit) as e:
         log(traceback.format_exc())
         a.update(status="error", why=f"後の段で失敗しました（{type(e).__name__}）")
     tm["post_sec"] = round(time.time() - t0, 2)
     tm["all_sec"] = round(time.time() - t_all, 1)
-    a["sec"] = tm["all_sec"]
-    a["h4_time"] = tm
+    a["sec"] = round(tm["all_sec"] - tm.get("wait_sec", 0), 1)
     a["h4_r4"] = {k: prep.get(k) for k in ("n_fixed", "n_und", "n_sus")}
     set_prog(a, "done")
 
+def run_rule_arm(st: dict, d: dict) -> None:
+    ""
+    a = new_arm(st, "H4|none", "AI を使わない・検査プログラムだけ", "check", h4="n")
+    t0 = time.time()
+    a["status"] = "running"
+    set_prog(a, "check", t_start=t0)
+    prep = _h4_prep(st, d)
+    if prep.get("error"):
+        a.update(status="error", why=prep["error"])
+        return set_prog(a, "done")
+    raw = json.dumps({"findings": [], "r_answers": []})
+    recs, cnt = H4.post(prep, raw, "H4-n")
+    a.update(status="ok", cells=H4.to_cells(d, recs, raw, A.reg_text), h4_counts=cnt, sec=round(prep["sec"] + time.time() - t0, 1) if len(st["arms"]) == 1 else round(time.time() - t0, 1),
+             h4_r4={k: prep.get(k) for k in ("n_fixed", "n_und", "n_sus")})
+    set_prog(a, "done")
+
 def run_h4_safe(st: dict, d: dict, plan: dict) -> None:
-    keys = [k for k in (plan.get("h4") or []) if k in H4_KEYS]
-    keys = list(dict.fromkeys(keys))
+    ""
+    jobs = [(k, "h") for k in plan.get("h4") or [] if k in H4_KEYS or k == "n"]
+    jobs += [(k[0], k[1]) for k in plan.get("fin") or [] if isinstance(k, str) and len(k) == 2 and k[0] in H4_KEYS and k[1] in H4.CONDS]
     ths = []
-    for k in keys:
-        def one(_k=k):
+    for k, cond in dict.fromkeys(jobs):
+        def one(_k=k, _c=cond):
             try:
-                run_h4_arm(st, d, _k)
+                run_rule_arm(st, d) if _k == "n" else run_h4_arm(st, d, _k, _c)
             except BaseException as e:
                 log(traceback.format_exc())
                 for x in st["arms"]:
-                    if x.get("h4") == _k and x["status"] in ("running", "waiting"):
-                        x.update(status="error", why=f"ハーネス v4 の腕で失敗しました（{type(e).__name__}）")
+                    if (x["key"] == "H4|none" if _k == "n" else x.get("prompt") == h4_prompt(_c) and x.get("model") == H4.MODELS[_k]["model"]) and x["status"] in ("running", "waiting"):
+                        x.update(status="error", why=f"{H4_COND_JA[_c]}の腕で失敗しました（{type(e).__name__}）")
                         set_prog(x, "done")
         t = threading.Thread(target=one, daemon=True)
         t.start()
@@ -941,14 +973,27 @@ def fail_open_arms(st: dict, e: BaseException, what: str) -> None:
             if "set_prog" in globals():
                 set_prog(x, "done")
 
+class NeedExtOk(Exception):
+    ""
+
+def plan_goes_out(pl: dict) -> bool:
+    ""
+    return bool(pl.get("sonnet") or pl.get("chat") or "s" in (pl.get("h4") or []) or any(str(k).startswith("s") for k in pl.get("fin") or []))
+
 def start_run(req: dict) -> dict:
     d = A.make_chunk(req.get("csv") or "", req.get("family") or None)
+    d["exp_chunk_id"] = sample_exp_id(d)
+    pl = req.get("plan") or {}
+    if plan_goes_out(pl) and not d["exp_chunk_id"] and req.get("ext_ok") is not True:
+        raise NeedExtOk("この表を外部へ送る前の確かめがありません。")
+    if len(d["rows"]) > A.MAX_ROWS_OLD and (pl.get("llm") or pl.get("sonnet") or pl.get("chat")):
+        raise ValueError(f"この表は {len(d['rows'])} 行あります。前の段階のやり方で点検できるのは {A.MAX_ROWS_OLD} 行までです。")
     st = {"id": uuid.uuid4().hex[:12], "t0": time.strftime("%Y-%m-%d %H:%M:%S"), "done": False, "arms": [],
           "table": {"columns": d["columns"], "rows": d["rows"]}, "family": d["family"],
           "family_name": A.rf.index().current[d["family"]].dataset_name, "table_md5": d["table_md5"],
           "num_predict": A.num_predict(), "num_predict_from": "hb_trial.NUM_PREDICT",
           "sonnet_via": SN.VIA, "sonnet_version": SON.get("version", "不明"), "sonnet_model": SON["model"],
-          "test_backend": is_test_backend(), "sonnet_fake": sonnet_fake(), "sample_answers": sample_answers(d),
+          "test_backend": is_test_backend(), "sonnet_fake": sonnet_fake(), "sample_answers": sample_answers(d), "sample_excluded": sample_answers(d, "excluded"),
           "record_version": RECORD_VERSION,
           "mode": run_mode(req),
           "io": {"csv": req.get("csv") or "", "csv_md5": md5_text(req.get("csv") or ""), "family_req": req.get("family") or None},
@@ -1306,14 +1351,24 @@ def sample_record(d: dict) -> dict | None:
             return FR.load(HERE / s["record"])
     return None
 
-def sample_answers(d: dict) -> list | None:
+def sample_exp_id(d: dict) -> str | None:
+    ""
+    for s in CFG["samples"].values():
+        try:
+            if s.get("exp_chunk_id") and A.make_chunk((HERE / s["csv"]).read_text(encoding="utf-8"), d["family"])["table_md5"] == d["table_md5"]:
+                return s["exp_chunk_id"]
+        except (OSError, ValueError):
+            continue
+    return None
+
+def sample_answers(d: dict, what: str = "cells") -> list | None:
     for s in CFG["samples"].values():
         try:
             sd = A.make_chunk((HERE / s["csv"]).read_text(encoding="utf-8"), d["family"])
         except (OSError, ValueError):
             continue
         if sd["table_md5"] == d["table_md5"] and s.get("answers"):
-            return json.loads((HERE / s["answers"]).read_text(encoding="utf-8"))["cells"]
+            return json.loads((HERE / s["answers"]).read_text(encoding="utf-8")).get(what) or []
     return None
 
 def _csv_text(cols: list, rows: list) -> str:
@@ -1504,10 +1559,13 @@ class H(BaseHTTPRequestHandler):
             return
         if self.path == "/api/table":
             d = A.make_chunk(req.get("csv") or "", req.get("family") or None)
-            self._json(200, {"columns": d["columns"], "rows": d["rows"], "family": d["family"], "table_md5": d["table_md5"],
+            self._json(200, {"columns": d["columns"], "rows": d["rows"], "family": d["family"], "table_md5": d["table_md5"], "wide_rows": A.wide_rows(req.get("csv") or ""),
                              "family_name": A.rf.index().current[d["family"]].dataset_name})
         elif self.path == "/api/run":
-            self._json(200, start_run(V3.in_plan(req)))
+            try:
+                self._json(200, start_run(V3.in_plan(req)))
+            except NeedExtOk as e:
+                self._json(409, {"error": str(e), "need_ext_ok": True})
         elif self.path == "/api/apply":
             self._json(200, apply_fixes(req))
         elif self.path == "/api/replay":
@@ -1558,8 +1616,10 @@ def main(argv=None) -> int:
         SON.clear()
         SON.update(CFG["sonnet"])
     ARGS.ollama, ARGS.allow_real_llm, ARGS.allow_sonnet = ns.ollama.rstrip("/"), ns.allow_real_llm, ns.allow_sonnet
-    ARGS.claude_bin, ARGS.no_llm, ARGS.timeout = ns.claude_bin, ns.no_llm, ns.timeout
-    ARGS.fake_agent = ns.fake_agent
+
+    full = lambda p: str(Path(p).expanduser().resolve()) if p and Path(p).expanduser().is_file() else p
+    ARGS.claude_bin, ARGS.no_llm, ARGS.timeout = full(ns.claude_bin), ns.no_llm, ns.timeout
+    ARGS.fake_agent = full(ns.fake_agent)
     ARGS.ollama_q = ns.ollama_q.rstrip("/") if ns.ollama_q else None
     ARGS.no_stream, ARGS.idle_timeout, ARGS.warm = ns.no_stream, ns.idle_timeout, ns.warm
     if ARGS.claude_bin:

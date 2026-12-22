@@ -27,7 +27,7 @@ if V1:
     if getattr(_m, "sp", None) is not sp:
         raise SystemExit("全部入り v1 の包みの sp が rf229_smoke の sp と違う（同じ syn_plan に足す物でない）")
     NAMES.add(getattr(_m, "FULL_V1", "L3P-full"))
-SEND_E5 = Path(__file__).resolve().parent.parent / "e5" / "send_e5.py"
+SEND_E5 = Path(__file__).resolve().parent / "send" / "send_e5.py"
 _validate = sp.validate_conditions
 VERSION = "rx254-sonnet-wrap/1"
 
