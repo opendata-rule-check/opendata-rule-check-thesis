@@ -38,13 +38,17 @@
 
 - 付録 J の 1 問・1 回ごとの表: `ctx` は渡した情報（`C0` 値と候補だけ・`E0` 同じ行のほかの列・`E-REN` は `E0` に連結表記を足した物・`E-ABR` は `E0` に台帳の照合を足した物）、`level`・`setting` は指示の種類、`think` は推論モード、`temp` は温度、`rep`・`repeat` は回、`shots` は例の組、`joint_p` は選んだ答えの確率です。`control` が `True` の行は、壊れの無い表（陰性対照）です。
 - 付録 J の `hits` は挙げた壊れの数、`proposal_true` は直した値が正しい数、`n_findings` は指摘の数です。
+- `J/J-5-rule-prompts.csv` には、壊れのある 20 問題のうち 5 問題に 2 回目の行（`repeat` が 2）があります。表J-5 は `repeat` が 1 の行だけを数えています。
+- `J/J-3-J-4-set1-questions.csv`: 表J-3 は `part` が `H1` の行を数えています（推論モードの行もここに在ります）。`H2` にも同じ 50 問の行があります。
+- `M/M-1-licenses-by-source.csv` と `K/K-6-by-organization-type.csv` には「合計」の行があります。足し上げる時は除いてください。
+- `M/M-2-declared-vs-majority.csv`: 表M-2 の「比べた団体」は、欄を持つ公開の場所に無い団体、最も多いライセンスが同数の団体、すべて書いていない団体を除いた数です。
 - 付録 K の `subset`: `all` はすべて、`high+medium`・`hm` は表の種類の確度が高・中のファイルです。`view` は付録 K の見方です（`f` が本論文の数え方）。
-- `K/K-9-repairable.csv`: `grp_none` 違反なし・`grp_A_only` 規則だけで直る・`grp_AB` 規則と LLM・`grp_C1_noC2` 外のデータが要る・`grp_C2` 正しい値がどこにも無い。
+- `K/K-9-repairable.csv`（表K-9 は `scope` が `viol` の行）: `grp_none` 違反なし・`grp_A_only` 規則だけで直る・`grp_AB` 規則と LLM・`grp_C1_noC2` 外のデータが要る・`grp_C2` 正しい値がどこにも無い。
 - `K/K-10-sample1-judgments.csv`・`K/K-8-6-sample2-judgments.csv` の `judgment`: `Y` 合う・`P` 近い・`N` 合わない・`U` 確かでない。
 - `K/K-7-K-8-document-tables.csv`: `header_eq` 見出しの行が合う・`cols_eq` 列数が合う・`exact` すべてのセルが合う。`visual` はページの画像と見比べた判定で、`A` 表で列・見出し・値が正しい・`B` 表で値の列は揃うが形が崩れる・`C` 原本では表でない・`D` 表だが崩れる。
 - `N/N-1-mutants-run1.csv` の `outcome`: `killed` は試験が検出した変異体、`survived` は検出しなかった変異体です。
 
 ## ここに無い物
 
-- 付録 B の比べの全表は、付録の本文の表B-1 がすべてです。付録 I の表の元は `registration/` を見てください。
-- 付録 J の表J-5 の最後の行、付録 N の表N-1 の測定2、付録 P の表の元のデータは置いていません。
+- 付録 B の比べの全表は、付録の本文の表B-1 がすべてです。付録 I の表の元（事前登録の文書の本体）は、まだ置いていません。
+- 付録 J の表J-5 の最後の行、付録 N の表N-1 の測定2、付録 P の表の元のデータは置いていません。`K/K-5-views.csv` には、表K-5 の `f` の 10月16日の 2 つの数（16,895 と 58,165）の行がありません。
