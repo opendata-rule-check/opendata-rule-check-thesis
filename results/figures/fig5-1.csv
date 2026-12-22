@@ -1,0 +1,15 @@
+model,condition,overall_f1,ci95_low,ci95_high
+Gemma 4 E4B,表のみ,0.210,,
+Gemma 4 E4B,表＋規則,0.177,,
+Gemma 4 E4B,表＋ハーネス,0.864865,0.790419,0.931818
+Gemma 4 E4B（LoRA 版）,表のみ,0.136,,
+Gemma 4 E4B（LoRA 版）,表＋規則,0.159,,
+Gemma 4 E4B（LoRA 版）,表＋ハーネス,0.868966,0.791043,0.936508
+Qwen4-35B-A3B,表＋ハーネス,0.888889,0.818182,0.947368
+Gemma 4 26B-A4B（探索）,表＋ハーネス,0.844156,0.753425,0.925373
+Claude Sonnet 5.5,表のみ,0.864,,
+Claude Sonnet 5.5,表のみ＋Web 検索,0.735,,
+Claude Sonnet 5.5,表＋規則,0.764,,
+Claude Sonnet 5.5,表＋規則＋計算の道具,0.800,,
+Claude Sonnet 5.5,表＋規則＋Web 検索,0.807,,
+Claude Sonnet 5.5,表＋ハーネス,0.868,,

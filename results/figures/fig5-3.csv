@@ -1,0 +1,11 @@
+model,condition,overall_f1
+Gemma 4 E4B,表のみ,0.210
+Gemma 4 E4B,表＋規則,0.177
+Gemma 4 E4B,表＋ハーネス,0.864865
+Gemma 4 E4B（LoRA 版）,表のみ,0.136
+Gemma 4 E4B（LoRA 版）,表＋規則,0.159
+Gemma 4 E4B（LoRA 版）,表＋ハーネス,0.868966
+Qwen4-35B-A3B,表＋ハーネス,0.888889
+Claude Sonnet 5.5,表のみ,0.864
+Claude Sonnet 5.5,表＋規則,0.764
+Claude Sonnet 5.5,表＋ハーネス,0.868

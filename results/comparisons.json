@@ -1,0 +1,7260 @@
+{
+ "bootstrap": {
+  "unit": "団体",
+  "replicates": 10000,
+  "registered_seed_hex": "a4d5-ecb8",
+  "interval": "百分位 95%",
+  "decimals": 6
+ },
+ "comparisons": {
+  "HA-G.SA_L0": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "gemma4-e4b/table-harness",
+   "b": "claude-sonnet-5-5/table-only",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.00096,
+    "ci95": [
+     -0.102898,
+     0.118757
+    ],
+    "a_value": 0.864865,
+    "b_value": 0.863905,
+    "p": 1.0,
+    "p_num": 5056,
+    "p_den": 10001,
+    "k_units_diff": 18,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.041752,
+    "ci95": [
+     -0.129341,
+     0.061163
+    ],
+    "a_value": 0.870748,
+    "b_value": 0.9125,
+    "p": 0.386361,
+    "p_num": 1932,
+    "p_den": 10001,
+    "k_units_diff": 14,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.006843,
+     "ci95": [
+      -0.096134,
+      0.125062
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.863905,
+     "p": 0.925907,
+     "p_num": 4630,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.006843,
+     "ci95": [
+      -0.096134,
+      0.125062
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.863905,
+     "p": 0.925907,
+     "p_num": 4630,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.047635,
+     "ci95": [
+      -0.135866,
+      0.054657
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.9125,
+     "p": 0.327767,
+     "p_num": 1639,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.047635,
+     "ci95": [
+      -0.135866,
+      0.054657
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.9125,
+     "p": 0.327767,
+     "p_num": 1639,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 14
+  },
+  "HA-G.SA_SELF": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "gemma4-e4b/table-harness",
+   "b": "claude-sonnet-5-5/table-only-web",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.130171,
+    "ci95": [
+     -0.029128,
+     0.283348
+    ],
+    "a_value": 0.864865,
+    "b_value": 0.734694,
+    "p": 0.132187,
+    "p_num": 661,
+    "p_den": 10001,
+    "k_units_diff": 21,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.083863,
+    "ci95": [
+     -0.078791,
+     0.245834
+    ],
+    "a_value": 0.870748,
+    "b_value": 0.786885,
+    "p": 0.412959,
+    "p_num": 2065,
+    "p_den": 10001,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.130171,
+     "ci95": [
+      -0.029128,
+      0.283348
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.734694,
+     "p": 0.132187,
+     "p_num": 661,
+     "p_den": 10001,
+     "k_units_diff": 21,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.132287,
+     "ci95": [
+      -0.028346,
+      0.288115
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.738462,
+     "p": 0.130387,
+     "p_num": 652,
+     "p_den": 10001,
+     "k_units_diff": 21,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.082256,
+     "ci95": [
+      -0.078924,
+      0.242398
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.782609,
+     "p": 0.417358,
+     "p_num": 2087,
+     "p_den": 10001,
+     "k_units_diff": 16,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.083863,
+     "ci95": [
+      -0.078791,
+      0.245834
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.786885,
+     "p": 0.412959,
+     "p_num": 2065,
+     "p_den": 10001,
+     "k_units_diff": 16,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 16
+  },
+  "HB-G.SB_RO": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "gemma4-e4b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.100534,
+    "ci95": [
+     0.003167,
+     0.192844
+    ],
+    "a_value": 0.864865,
+    "b_value": 0.764331,
+    "p": 0.043396,
+    "p_num": 217,
+    "p_den": 10001,
+    "k_units_diff": 20,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.054422,
+    "ci95": [
+     -0.039243,
+     0.146458
+    ],
+    "a_value": 0.870748,
+    "b_value": 0.816327,
+    "p": 0.253975,
+    "p_num": 1270,
+    "p_den": 10001,
+    "k_units_diff": 11,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.106417,
+     "ci95": [
+      0.009812,
+      0.198059
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.764331,
+     "p": 0.032797,
+     "p_num": 164,
+     "p_den": 10001,
+     "k_units_diff": 19,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.106417,
+     "ci95": [
+      0.009812,
+      0.198059
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.764331,
+     "p": 0.032797,
+     "p_num": 164,
+     "p_den": 10001,
+     "k_units_diff": 19,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.048538,
+     "ci95": [
+      -0.045227,
+      0.140082
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.816327,
+     "p": 0.317568,
+     "p_num": 1588,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.048538,
+     "ci95": [
+      -0.045227,
+      0.140082
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.816327,
+     "p": 0.317568,
+     "p_num": 1588,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 11
+  },
+  "HB-G.SB_H3A": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "gemma4-e4b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules-tools",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.064865,
+    "ci95": [
+     -0.033029,
+     0.162954
+    ],
+    "a_value": 0.864865,
+    "b_value": 0.8,
+    "p": 0.206579,
+    "p_num": 1033,
+    "p_den": 10001,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.028643,
+    "ci95": [
+     -0.062774,
+     0.120194
+    ],
+    "a_value": 0.870748,
+    "b_value": 0.842105,
+    "p": 0.560144,
+    "p_num": 2801,
+    "p_den": 10001,
+    "k_units_diff": 9,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.070748,
+     "ci95": [
+      -0.027058,
+      0.168215
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.8,
+     "p": 0.165783,
+     "p_num": 829,
+     "p_den": 10001,
+     "k_units_diff": 14,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.070748,
+     "ci95": [
+      -0.027058,
+      0.168215
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.8,
+     "p": 0.165783,
+     "p_num": 829,
+     "p_den": 10001,
+     "k_units_diff": 14,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.02276,
+     "ci95": [
+      -0.068937,
+      0.115096
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.842105,
+     "p": 0.660334,
+     "p_num": 3302,
+     "p_den": 10001,
+     "k_units_diff": 10,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.02276,
+     "ci95": [
+      -0.068937,
+      0.115096
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.842105,
+     "p": 0.660334,
+     "p_num": 3302,
+     "p_den": 10001,
+     "k_units_diff": 10,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 9
+  },
+  "HB-G.SB_SELF": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "gemma4-e4b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules-web",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.057411,
+    "ci95": [
+     -0.03531,
+     0.150435
+    ],
+    "a_value": 0.864865,
+    "b_value": 0.807453,
+    "p": 0.237176,
+    "p_num": 1186,
+    "p_den": 10001,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.015485,
+    "ci95": [
+     -0.071647,
+     0.101916
+    ],
+    "a_value": 0.870748,
+    "b_value": 0.855263,
+    "p": 0.761324,
+    "p_num": 3807,
+    "p_den": 10001,
+    "k_units_diff": 8,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.063295,
+     "ci95": [
+      -0.029681,
+      0.155474
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.807453,
+     "p": 0.183982,
+     "p_num": 920,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.063295,
+     "ci95": [
+      -0.029681,
+      0.155474
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.807453,
+     "p": 0.183982,
+     "p_num": 920,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.009602,
+     "ci95": [
+      -0.078843,
+      0.096766
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.855263,
+     "p": 0.877312,
+     "p_num": 4387,
+     "p_den": 10001,
+     "k_units_diff": 9,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.009602,
+     "ci95": [
+      -0.078843,
+      0.096766
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.855263,
+     "p": 0.877312,
+     "p_num": 4387,
+     "p_den": 10001,
+     "k_units_diff": 9,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 8
+  },
+  "HL-G.in": {
+   "family": "主要仮説",
+   "test": "level_above_0.90",
+   "a": "gemma4-e4b/table-harness",
+   "b": null,
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.864865,
+    "ci95": [
+     0.790419,
+     0.931818
+    ],
+    "a_value": 0.864865,
+    "p": 0.832117,
+    "p_num": 8322,
+    "p_den": 10001,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.870748,
+    "ci95": [
+     0.796875,
+     0.938462
+    ],
+    "a_value": 0.870748,
+    "p": 0.782622,
+    "p_num": 7827,
+    "p_den": 10001,
+    "n_units": 38
+   },
+   "p_for_correction": 0.832117
+  },
+  "HA-C.SA_L0": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": "claude-sonnet-5-5/table-only",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.00506,
+    "ci95": [
+     -0.099915,
+     0.121818
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.863905,
+    "p": 0.949105,
+    "p_num": 4746,
+    "p_den": 10001,
+    "k_units_diff": 18,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.043534,
+    "ci95": [
+     -0.133727,
+     0.057756
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.9125,
+    "p": 0.365363,
+    "p_num": 1827,
+    "p_den": 10001,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.00506,
+     "ci95": [
+      -0.099915,
+      0.121818
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.863905,
+     "p": 0.949105,
+     "p_num": 4746,
+     "p_den": 10001,
+     "k_units_diff": 18,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.00506,
+     "ci95": [
+      -0.099915,
+      0.121818
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.863905,
+     "p": 0.949105,
+     "p_num": 4746,
+     "p_den": 10001,
+     "k_units_diff": 18,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.043534,
+     "ci95": [
+      -0.133727,
+      0.057756
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.9125,
+     "p": 0.365363,
+     "p_num": 1827,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.043534,
+     "ci95": [
+      -0.133727,
+      0.057756
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.9125,
+     "p": 0.365363,
+     "p_num": 1827,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 15
+  },
+  "HA-C.SA_SELF": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": "claude-sonnet-5-5/table-only-web",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.134272,
+    "ci95": [
+     -0.024167,
+     0.284723
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.734694,
+    "p": 0.109989,
+    "p_num": 550,
+    "p_den": 10001,
+    "k_units_diff": 21,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.08208,
+    "ci95": [
+     -0.081096,
+     0.243017
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.786885,
+    "p": 0.430757,
+    "p_num": 2154,
+    "p_den": 10001,
+    "k_units_diff": 17,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.134272,
+     "ci95": [
+      -0.024167,
+      0.284723
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.734694,
+     "p": 0.109989,
+     "p_num": 550,
+     "p_den": 10001,
+     "k_units_diff": 21,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.134272,
+     "ci95": [
+      -0.024167,
+      0.284723
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.734694,
+     "p": 0.109989,
+     "p_num": 550,
+     "p_den": 10001,
+     "k_units_diff": 21,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.08208,
+     "ci95": [
+      -0.081096,
+      0.243017
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.786885,
+     "p": 0.430757,
+     "p_num": 2154,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.08208,
+     "ci95": [
+      -0.081096,
+      0.243017
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.786885,
+     "p": 0.430757,
+     "p_num": 2154,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 17
+  },
+  "HB-C.SB_RO": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": "claude-sonnet-5-5/table-rules",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.104634,
+    "ci95": [
+     0.008485,
+     0.194276
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.764331,
+    "p": 0.032597,
+    "p_num": 163,
+    "p_den": 10001,
+    "k_units_diff": 20,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.052639,
+    "ci95": [
+     -0.040657,
+     0.141845
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.816327,
+    "p": 0.268773,
+    "p_num": 1344,
+    "p_den": 10001,
+    "k_units_diff": 12,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.104634,
+     "ci95": [
+      0.008485,
+      0.194276
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.764331,
+     "p": 0.032597,
+     "p_num": 163,
+     "p_den": 10001,
+     "k_units_diff": 20,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.104634,
+     "ci95": [
+      0.008485,
+      0.194276
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.764331,
+     "p": 0.032597,
+     "p_num": 163,
+     "p_den": 10001,
+     "k_units_diff": 20,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.052639,
+     "ci95": [
+      -0.040657,
+      0.141845
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.816327,
+     "p": 0.268773,
+     "p_num": 1344,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.052639,
+     "ci95": [
+      -0.040657,
+      0.141845
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.816327,
+     "p": 0.268773,
+     "p_num": 1344,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 12
+  },
+  "HB-C.SB_H3A": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": "claude-sonnet-5-5/table-rules-tools",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.068966,
+    "ci95": [
+     -0.029262,
+     0.165009
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.8,
+    "p": 0.172383,
+    "p_num": 862,
+    "p_den": 10001,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.02686,
+    "ci95": [
+     -0.064884,
+     0.117369
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.842105,
+    "p": 0.581542,
+    "p_num": 2908,
+    "p_den": 10001,
+    "k_units_diff": 10,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.068966,
+     "ci95": [
+      -0.029262,
+      0.165009
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.8,
+     "p": 0.172383,
+     "p_num": 862,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.068966,
+     "ci95": [
+      -0.029262,
+      0.165009
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.8,
+     "p": 0.172383,
+     "p_num": 862,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.02686,
+     "ci95": [
+      -0.064884,
+      0.117369
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.842105,
+     "p": 0.581542,
+     "p_num": 2908,
+     "p_den": 10001,
+     "k_units_diff": 10,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.02686,
+     "ci95": [
+      -0.064884,
+      0.117369
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.842105,
+     "p": 0.581542,
+     "p_num": 2908,
+     "p_den": 10001,
+     "k_units_diff": 10,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 10
+  },
+  "HB-C.SB_SELF": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": "claude-sonnet-5-5/table-rules-web",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.061512,
+    "ci95": [
+     -0.030946,
+     0.15173
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.807453,
+    "p": 0.19618,
+    "p_num": 981,
+    "p_den": 10001,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.013702,
+    "ci95": [
+     -0.074594,
+     0.099256
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.855263,
+    "p": 0.786521,
+    "p_num": 3933,
+    "p_den": 10001,
+    "k_units_diff": 9,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.061512,
+     "ci95": [
+      -0.030946,
+      0.15173
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.807453,
+     "p": 0.19618,
+     "p_num": 981,
+     "p_den": 10001,
+     "k_units_diff": 16,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.061512,
+     "ci95": [
+      -0.030946,
+      0.15173
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.807453,
+     "p": 0.19618,
+     "p_num": 981,
+     "p_den": 10001,
+     "k_units_diff": 16,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.013702,
+     "ci95": [
+      -0.074594,
+      0.099256
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.855263,
+     "p": 0.786521,
+     "p_num": 3933,
+     "p_den": 10001,
+     "k_units_diff": 9,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.013702,
+     "ci95": [
+      -0.074594,
+      0.099256
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.855263,
+     "p": 0.786521,
+     "p_num": 3933,
+     "p_den": 10001,
+     "k_units_diff": 9,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 9
+  },
+  "HL-C.in": {
+   "family": "主要仮説",
+   "test": "level_above_0.90",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": null,
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.868966,
+    "ci95": [
+     0.791043,
+     0.936508
+    ],
+    "a_value": 0.868966,
+    "p": 0.794821,
+    "p_num": 7949,
+    "p_den": 10001,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.868966,
+    "ci95": [
+     0.791043,
+     0.936508
+    ],
+    "a_value": 0.868966,
+    "p": 0.794821,
+    "p_num": 7949,
+    "p_den": 10001,
+    "n_units": 38
+   },
+   "p_for_correction": 0.794821
+  },
+  "HA-Q.SA_L0": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": "claude-sonnet-5-5/table-only",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.024984,
+    "ci95": [
+     -0.056001,
+     0.117942
+    ],
+    "a_value": 0.888889,
+    "b_value": 0.863905,
+    "p": 0.581742,
+    "p_num": 2909,
+    "p_den": 10001,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.005833,
+    "ci95": [
+     -0.083652,
+     0.087477
+    ],
+    "a_value": 0.906667,
+    "b_value": 0.9125,
+    "p": 0.861514,
+    "p_num": 4308,
+    "p_den": 10001,
+    "k_units_diff": 12,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.030832,
+     "ci95": [
+      -0.054566,
+      0.131559
+     ],
+     "a_value": 0.894737,
+     "b_value": 0.863905,
+     "p": 0.527747,
+     "p_num": 2639,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.032415,
+     "ci95": [
+      -0.054351,
+      0.135982
+     ],
+     "a_value": 0.906667,
+     "b_value": 0.874251,
+     "p": 0.512949,
+     "p_num": 2565,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.012346,
+     "ci95": [
+      -0.084705,
+      0.070734
+     ],
+     "a_value": 0.888889,
+     "b_value": 0.901235,
+     "p": 0.733727,
+     "p_num": 3669,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.011838,
+     "ci95": [
+      -0.084939,
+      0.072756
+     ],
+     "a_value": 0.900662,
+     "b_value": 0.9125,
+     "p": 0.744726,
+     "p_num": 3724,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 12
+  },
+  "HA-Q.SA_SELF": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": "claude-sonnet-5-5/table-only-web",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.154195,
+    "ci95": [
+     0.013889,
+     0.291636
+    ],
+    "a_value": 0.888889,
+    "b_value": 0.734694,
+    "p": 0.024998,
+    "p_num": 125,
+    "p_den": 10001,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.119781,
+    "ci95": [
+     -0.029987,
+     0.269304
+    ],
+    "a_value": 0.906667,
+    "b_value": 0.786885,
+    "p": 0.167183,
+    "p_num": 836,
+    "p_den": 10001,
+    "k_units_diff": 14,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.165968,
+     "ci95": [
+      0.02068,
+      0.306192
+     ],
+     "a_value": 0.900662,
+     "b_value": 0.734694,
+     "p": 0.017998,
+     "p_num": 90,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.168205,
+     "ci95": [
+      0.021516,
+      0.309234
+     ],
+     "a_value": 0.906667,
+     "b_value": 0.738462,
+     "p": 0.016998,
+     "p_num": 85,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.10628,
+     "ci95": [
+      -0.038362,
+      0.253775
+     ],
+     "a_value": 0.888889,
+     "b_value": 0.782609,
+     "p": 0.226977,
+     "p_num": 1135,
+     "p_den": 10001,
+     "k_units_diff": 13,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.107852,
+     "ci95": [
+      -0.037996,
+      0.256241
+     ],
+     "a_value": 0.894737,
+     "b_value": 0.786885,
+     "p": 0.225577,
+     "p_num": 1128,
+     "p_den": 10001,
+     "k_units_diff": 13,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 14
+  },
+  "HB-Q.SB_RO": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.124558,
+    "ci95": [
+     0.057224,
+     0.190968
+    ],
+    "a_value": 0.888889,
+    "b_value": 0.764331,
+    "p": 0.0002,
+    "p_num": 1,
+    "p_den": 10001,
+    "k_units_diff": 17,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.09034,
+    "ci95": [
+     0.020577,
+     0.162986
+    ],
+    "a_value": 0.906667,
+    "b_value": 0.816327,
+    "p": 0.013199,
+    "p_num": 66,
+    "p_den": 10001,
+    "k_units_diff": 10,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.130406,
+     "ci95": [
+      0.060492,
+      0.202011
+     ],
+     "a_value": 0.894737,
+     "b_value": 0.764331,
+     "p": 0.0002,
+     "p_num": 1,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.132473,
+     "ci95": [
+      0.061688,
+      0.204363
+     ],
+     "a_value": 0.906667,
+     "b_value": 0.774194,
+     "p": 0.0002,
+     "p_num": 1,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.08352,
+     "ci95": [
+      0.01626,
+      0.153732
+     ],
+     "a_value": 0.888889,
+     "b_value": 0.805369,
+     "p": 0.015998,
+     "p_num": 80,
+     "p_den": 10001,
+     "k_units_diff": 10,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.084336,
+     "ci95": [
+      0.016529,
+      0.15508
+     ],
+     "a_value": 0.900662,
+     "b_value": 0.816327,
+     "p": 0.015998,
+     "p_num": 80,
+     "p_den": 10001,
+     "k_units_diff": 10,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 0.015998,
+   "organizations_with_difference_min": 10
+  },
+  "HB-Q.SB_H3A": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules-tools",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.088889,
+    "ci95": [
+     0.019289,
+     0.162285
+    ],
+    "a_value": 0.888889,
+    "b_value": 0.8,
+    "p": 0.010199,
+    "p_num": 51,
+    "p_den": 10001,
+    "k_units_diff": 13,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.064561,
+    "ci95": [
+     -0.00171,
+     0.136364
+    ],
+    "a_value": 0.906667,
+    "b_value": 0.842105,
+    "p": 0.060594,
+    "p_num": 303,
+    "p_den": 10001,
+    "k_units_diff": 7,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.100662,
+     "ci95": [
+      0.029632,
+      0.176539
+     ],
+     "a_value": 0.900662,
+     "b_value": 0.8,
+     "p": 0.0036,
+     "p_num": 18,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.101635,
+     "ci95": [
+      0.030131,
+      0.178104
+     ],
+     "a_value": 0.906667,
+     "b_value": 0.805031,
+     "p": 0.0036,
+     "p_num": 18,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.052288,
+     "ci95": [
+      -0.01353,
+      0.121952
+     ],
+     "a_value": 0.888889,
+     "b_value": 0.836601,
+     "p": 0.140186,
+     "p_num": 701,
+     "p_den": 10001,
+     "k_units_diff": 8,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.052632,
+     "ci95": [
+      -0.013522,
+      0.12208
+     ],
+     "a_value": 0.894737,
+     "b_value": 0.842105,
+     "p": 0.140186,
+     "p_num": 701,
+     "p_den": 10001,
+     "k_units_diff": 8,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 7
+  },
+  "HB-Q.SB_SELF": {
+   "family": "主要仮説",
+   "test": "difference",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules-web",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.081435,
+    "ci95": [
+     0.018319,
+     0.148191
+    ],
+    "a_value": 0.888889,
+    "b_value": 0.807453,
+    "p": 0.008599,
+    "p_num": 43,
+    "p_den": 10001,
+    "k_units_diff": 14,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.051404,
+    "ci95": [
+     -0.010047,
+     0.120863
+    ],
+    "a_value": 0.906667,
+    "b_value": 0.855263,
+    "p": 0.125387,
+    "p_num": 627,
+    "p_den": 10001,
+    "k_units_diff": 6,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.093209,
+     "ci95": [
+      0.028942,
+      0.163212
+     ],
+     "a_value": 0.900662,
+     "b_value": 0.807453,
+     "p": 0.0028,
+     "p_num": 14,
+     "p_den": 10001,
+     "k_units_diff": 13,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.094167,
+     "ci95": [
+      0.029364,
+      0.164708
+     ],
+     "a_value": 0.906667,
+     "b_value": 0.8125,
+     "p": 0.0028,
+     "p_num": 14,
+     "p_den": 10001,
+     "k_units_diff": 13,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.039216,
+     "ci95": [
+      -0.021744,
+      0.10545
+     ],
+     "a_value": 0.888889,
+     "b_value": 0.849673,
+     "p": 0.267373,
+     "p_num": 1337,
+     "p_den": 10001,
+     "k_units_diff": 7,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.039474,
+     "ci95": [
+      -0.021893,
+      0.106061
+     ],
+     "a_value": 0.894737,
+     "b_value": 0.855263,
+     "p": 0.267373,
+     "p_num": 1337,
+     "p_den": 10001,
+     "k_units_diff": 7,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 6
+  },
+  "HL-Q.in": {
+   "family": "主要仮説",
+   "test": "level_above_0.90",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": null,
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.888889,
+    "ci95": [
+     0.818182,
+     0.947368
+    ],
+    "a_value": 0.888889,
+    "p": 0.624638,
+    "p_num": 6247,
+    "p_den": 10001,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.906667,
+    "ci95": [
+     0.833333,
+     0.966891
+    ],
+    "a_value": 0.906667,
+    "p": 0.406559,
+    "p_num": 4066,
+    "p_den": 10001,
+    "n_units": 38
+   },
+   "p_for_correction": 0.624638
+  },
+  "HS1": {
+   "family": "副次仮説",
+   "test": "difference",
+   "a": "claude-sonnet-5-5/table-rules",
+   "b": "claude-sonnet-5-5/table-only",
+   "guard": "none",
+   "undecidable_as_false_alarm": {
+    "est": -0.099574,
+    "ci95": [
+     -0.189692,
+     -0.005346
+    ],
+    "a_value": 0.764331,
+    "b_value": 0.863905,
+    "p": 0.038196,
+    "p_num": 191,
+    "p_den": 10001,
+    "k_units_diff": 17,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.096173,
+    "ci95": [
+     -0.188777,
+     0.004154
+    ],
+    "a_value": 0.816327,
+    "b_value": 0.9125,
+    "p": 0.060394,
+    "p_num": 302,
+    "p_den": 10001,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.079592,
+     "ci95": [
+      -0.174891,
+      0.022626
+     ],
+     "a_value": 0.784314,
+     "b_value": 0.863905,
+     "p": 0.121388,
+     "p_num": 607,
+     "p_den": 10001,
+     "k_units_diff": 18,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.079379,
+     "ci95": [
+      -0.177756,
+      0.028366
+     ],
+     "a_value": 0.816327,
+     "b_value": 0.895706,
+     "p": 0.139186,
+     "p_num": 696,
+     "p_den": 10001,
+     "k_units_diff": 18,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.115187,
+     "ci95": [
+      -0.200519,
+      -0.027573
+     ],
+     "a_value": 0.764331,
+     "b_value": 0.879518,
+     "p": 0.010399,
+     "p_num": 52,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.117798,
+     "ci95": [
+      -0.205055,
+      -0.027037
+     ],
+     "a_value": 0.794702,
+     "b_value": 0.9125,
+     "p": 0.012399,
+     "p_num": 62,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 16
+  },
+  "HS5a-G": {
+   "family": "副次仮説",
+   "test": "difference",
+   "a": "gemma4-e4b/table-rules",
+   "b": "gemma4-e4b/table-only",
+   "guard": "none",
+   "undecidable_as_false_alarm": {
+    "est": -0.033367,
+    "ci95": [
+     -0.184689,
+     0.152218
+    ],
+    "a_value": 0.176678,
+    "b_value": 0.210046,
+    "p": 0.719128,
+    "p_num": 3596,
+    "p_den": 10001,
+    "k_units_diff": 32,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.04645,
+    "ci95": [
+     -0.206816,
+     0.160211
+    ],
+    "a_value": 0.185874,
+    "b_value": 0.232323,
+    "p": 0.641736,
+    "p_num": 3209,
+    "p_den": 10001,
+    "k_units_diff": 29,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.024172,
+     "ci95": [
+      -0.17799,
+      0.184214
+     ],
+     "a_value": 0.185874,
+     "b_value": 0.210046,
+     "p": 0.828717,
+     "p_num": 4144,
+     "p_den": 10001,
+     "k_units_diff": 32,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.024172,
+     "ci95": [
+      -0.17799,
+      0.184214
+     ],
+     "a_value": 0.185874,
+     "b_value": 0.210046,
+     "p": 0.828717,
+     "p_num": 4144,
+     "p_den": 10001,
+     "k_units_diff": 32,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.055645,
+     "ci95": [
+      -0.21504,
+      0.132495
+     ],
+     "a_value": 0.176678,
+     "b_value": 0.232323,
+     "p": 0.537546,
+     "p_num": 2688,
+     "p_den": 10001,
+     "k_units_diff": 31,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.055645,
+     "ci95": [
+      -0.21504,
+      0.132495
+     ],
+     "a_value": 0.176678,
+     "b_value": 0.232323,
+     "p": 0.537546,
+     "p_num": 2688,
+     "p_den": 10001,
+     "k_units_diff": 31,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 29
+  },
+  "HS5b-G": {
+   "family": "副次仮説",
+   "test": "difference",
+   "a": "gemma4-e4b/table-harness",
+   "b": "gemma4-e4b/table-rules",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.688186,
+    "ci95": [
+     0.519427,
+     0.776225
+    ],
+    "a_value": 0.864865,
+    "b_value": 0.176678,
+    "p": 0.0002,
+    "p_num": 1,
+    "p_den": 10001,
+    "k_units_diff": 24,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.684875,
+    "ci95": [
+     0.492719,
+     0.777243
+    ],
+    "a_value": 0.870748,
+    "b_value": 0.185874,
+    "p": 0.0002,
+    "p_num": 1,
+    "p_den": 10001,
+    "k_units_diff": 23,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.688186,
+     "ci95": [
+      0.519427,
+      0.776225
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.176678,
+     "p": 0.0002,
+     "p_num": 1,
+     "p_den": 10001,
+     "k_units_diff": 24,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.693443,
+     "ci95": [
+      0.523126,
+      0.781979
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.177305,
+     "p": 0.0002,
+     "p_num": 1,
+     "p_den": 10001,
+     "k_units_diff": 24,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.67968,
+     "ci95": [
+      0.490369,
+      0.77138
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.185185,
+     "p": 0.0002,
+     "p_num": 1,
+     "p_den": 10001,
+     "k_units_diff": 23,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.684875,
+     "ci95": [
+      0.492719,
+      0.777243
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.185874,
+     "p": 0.0002,
+     "p_num": 1,
+     "p_den": 10001,
+     "k_units_diff": 23,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 0.0002,
+   "organizations_with_difference_min": 23
+  },
+  "HS5a-C": {
+   "family": "副次仮説",
+   "test": "difference",
+   "a": "gemma4-e4b-lora/table-rules",
+   "b": "gemma4-e4b-lora/table-only",
+   "guard": "none",
+   "undecidable_as_false_alarm": {
+    "est": 0.022367,
+    "ci95": [
+     -0.132076,
+     0.17092
+    ],
+    "a_value": 0.15873,
+    "b_value": 0.136364,
+    "p": 0.733927,
+    "p_num": 3670,
+    "p_den": 10001,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.027358,
+    "ci95": [
+     -0.130562,
+     0.183138
+    ],
+    "a_value": 0.165289,
+    "b_value": 0.137931,
+    "p": 0.693131,
+    "p_num": 3466,
+    "p_den": 10001,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.028926,
+     "ci95": [
+      -0.12949,
+      0.183772
+     ],
+     "a_value": 0.165289,
+     "b_value": 0.136364,
+     "p": 0.681532,
+     "p_num": 3408,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.028926,
+     "ci95": [
+      -0.12949,
+      0.183772
+     ],
+     "a_value": 0.165289,
+     "b_value": 0.136364,
+     "p": 0.681532,
+     "p_num": 3408,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.020799,
+     "ci95": [
+      -0.133333,
+      0.169505
+     ],
+     "a_value": 0.15873,
+     "b_value": 0.137931,
+     "p": 0.747725,
+     "p_num": 3739,
+     "p_den": 10001,
+     "k_units_diff": 16,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.020799,
+     "ci95": [
+      -0.133333,
+      0.169505
+     ],
+     "a_value": 0.15873,
+     "b_value": 0.137931,
+     "p": 0.747725,
+     "p_num": 3739,
+     "p_den": 10001,
+     "k_units_diff": 16,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 15
+  },
+  "HS5b-C": {
+   "family": "副次仮説",
+   "test": "difference",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": "gemma4-e4b-lora/table-rules",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.710235,
+    "ci95": [
+     0.584499,
+     0.829221
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.15873,
+    "p": 0.0002,
+    "p_num": 1,
+    "p_den": 10001,
+    "k_units_diff": 29,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.703676,
+    "ci95": [
+     0.569735,
+     0.826502
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.165289,
+    "p": 0.0002,
+    "p_num": 1,
+    "p_den": 10001,
+    "k_units_diff": 28,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.710235,
+     "ci95": [
+      0.584499,
+      0.829221
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.15873,
+     "p": 0.0002,
+     "p_num": 1,
+     "p_den": 10001,
+     "k_units_diff": 29,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.710235,
+     "ci95": [
+      0.584499,
+      0.829221
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.15873,
+     "p": 0.0002,
+     "p_num": 1,
+     "p_den": 10001,
+     "k_units_diff": 29,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.703676,
+     "ci95": [
+      0.569735,
+      0.826502
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.165289,
+     "p": 0.0002,
+     "p_num": 1,
+     "p_den": 10001,
+     "k_units_diff": 28,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.703676,
+     "ci95": [
+      0.569735,
+      0.826502
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.165289,
+     "p": 0.0002,
+     "p_num": 1,
+     "p_den": 10001,
+     "k_units_diff": 28,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 0.0002,
+   "organizations_with_difference_min": 28
+  },
+  "HD-G.SA_L0": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "gemma4-e4b/table-harness",
+   "b": "claude-sonnet-5-5/table-only",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.067088,
+    "ci95": [
+     -0.016968,
+     0.148806
+    ],
+    "a_value": 0.864865,
+    "b_value": 0.863905,
+    "p": 0.940406,
+    "p_num": 9405,
+    "p_den": 10001,
+    "k_units_diff": 18,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.085502,
+    "ci95": [
+     0.007847,
+     0.161498
+    ],
+    "a_value": 0.870748,
+    "b_value": 0.9125,
+    "p": 0.983902,
+    "p_num": 9840,
+    "p_den": 10001,
+    "k_units_diff": 14,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.061204,
+     "ci95": [
+      -0.023732,
+      0.142796
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.863905,
+     "p": 0.921608,
+     "p_num": 9217,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.061204,
+     "ci95": [
+      -0.023732,
+      0.142796
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.863905,
+     "p": 0.921608,
+     "p_num": 9217,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.091385,
+     "ci95": [
+      0.013957,
+      0.167137
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.9125,
+     "p": 0.988401,
+     "p_num": 9885,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.091385,
+     "ci95": [
+      0.013957,
+      0.167137
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.9125,
+     "p": 0.988401,
+     "p_num": 9885,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 14
+  },
+  "HD-G.SA_SELF": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "gemma4-e4b/table-harness",
+   "b": "claude-sonnet-5-5/table-only-web",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.002482,
+    "ci95": [
+     -0.089207,
+     0.103898
+    ],
+    "a_value": 0.864865,
+    "b_value": 0.734694,
+    "p": 0.535946,
+    "p_num": 5360,
+    "p_den": 10001,
+    "k_units_diff": 21,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.022694,
+    "ci95": [
+     -0.071413,
+     0.125971
+    ],
+    "a_value": 0.870748,
+    "b_value": 0.786885,
+    "p": 0.690131,
+    "p_num": 6902,
+    "p_den": 10001,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.002482,
+     "ci95": [
+      -0.089207,
+      0.103898
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.734694,
+     "p": 0.535946,
+     "p_num": 5360,
+     "p_den": 10001,
+     "k_units_diff": 21,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.001518,
+     "ci95": [
+      -0.094781,
+      0.101154
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.738462,
+     "p": 0.505149,
+     "p_num": 5052,
+     "p_den": 10001,
+     "k_units_diff": 21,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.026439,
+     "ci95": [
+      -0.06649,
+      0.129778
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.782609,
+     "p": 0.716128,
+     "p_num": 7162,
+     "p_den": 10001,
+     "k_units_diff": 16,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.022694,
+     "ci95": [
+      -0.071413,
+      0.125971
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.786885,
+     "p": 0.690131,
+     "p_num": 6902,
+     "p_den": 10001,
+     "k_units_diff": 16,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 16
+  },
+  "HD-G.SB_RO": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "gemma4-e4b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.017301,
+    "ci95": [
+     -0.053677,
+     0.092341
+    ],
+    "a_value": 0.864865,
+    "b_value": 0.764331,
+    "p": 0.673633,
+    "p_num": 6737,
+    "p_den": 10001,
+    "k_units_diff": 20,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.037415,
+    "ci95": [
+     -0.03129,
+     0.111743
+    ],
+    "a_value": 0.870748,
+    "b_value": 0.816327,
+    "p": 0.854115,
+    "p_num": 8542,
+    "p_den": 10001,
+    "k_units_diff": 11,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.011417,
+     "ci95": [
+      -0.059051,
+      0.086387
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.764331,
+     "p": 0.614339,
+     "p_num": 6144,
+     "p_den": 10001,
+     "k_units_diff": 19,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.011417,
+     "ci95": [
+      -0.059051,
+      0.086387
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.764331,
+     "p": 0.614339,
+     "p_num": 6144,
+     "p_den": 10001,
+     "k_units_diff": 19,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.043298,
+     "ci95": [
+      -0.025914,
+      0.118805
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.816327,
+     "p": 0.889011,
+     "p_num": 8891,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.043298,
+     "ci95": [
+      -0.025914,
+      0.118805
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.816327,
+     "p": 0.889011,
+     "p_num": 8891,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 11
+  },
+  "HD-G.SB_H3A": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "gemma4-e4b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules-tools",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.035135,
+    "ci95": [
+     -0.039744,
+     0.113314
+    ],
+    "a_value": 0.864865,
+    "b_value": 0.8,
+    "p": 0.816818,
+    "p_num": 8169,
+    "p_den": 10001,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.050304,
+    "ci95": [
+     -0.019903,
+     0.124222
+    ],
+    "a_value": 0.870748,
+    "b_value": 0.842105,
+    "p": 0.926807,
+    "p_num": 9269,
+    "p_den": 10001,
+    "k_units_diff": 9,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.029252,
+     "ci95": [
+      -0.045159,
+      0.106435
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.8,
+     "p": 0.771123,
+     "p_num": 7712,
+     "p_den": 10001,
+     "k_units_diff": 14,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.029252,
+     "ci95": [
+      -0.045159,
+      0.106435
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.8,
+     "p": 0.771123,
+     "p_num": 7712,
+     "p_den": 10001,
+     "k_units_diff": 14,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.056188,
+     "ci95": [
+      -0.014286,
+      0.129692
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.842105,
+     "p": 0.945405,
+     "p_num": 9455,
+     "p_den": 10001,
+     "k_units_diff": 10,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.056188,
+     "ci95": [
+      -0.014286,
+      0.129692
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.842105,
+     "p": 0.945405,
+     "p_num": 9455,
+     "p_den": 10001,
+     "k_units_diff": 10,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 9
+  },
+  "HD-G.SB_SELF": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "gemma4-e4b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules-web",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.038862,
+    "ci95": [
+     -0.032387,
+     0.112657
+    ],
+    "a_value": 0.864865,
+    "b_value": 0.807453,
+    "p": 0.854615,
+    "p_num": 8547,
+    "p_den": 10001,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.056883,
+    "ci95": [
+     -0.011266,
+     0.128487
+    ],
+    "a_value": 0.870748,
+    "b_value": 0.855263,
+    "p": 0.954105,
+    "p_num": 9542,
+    "p_den": 10001,
+    "k_units_diff": 8,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.032978,
+     "ci95": [
+      -0.037125,
+      0.106111
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.807453,
+     "p": 0.814219,
+     "p_num": 8143,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.032978,
+     "ci95": [
+      -0.037125,
+      0.106111
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.807453,
+     "p": 0.814219,
+     "p_num": 8143,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.062767,
+     "ci95": [
+      -0.005715,
+      0.134443
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.855263,
+     "p": 0.967403,
+     "p_num": 9675,
+     "p_den": 10001,
+     "k_units_diff": 9,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.062767,
+     "ci95": [
+      -0.005715,
+      0.134443
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.855263,
+     "p": 0.967403,
+     "p_num": 9675,
+     "p_den": 10001,
+     "k_units_diff": 9,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 8
+  },
+  "HD-C.SA_L0": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": "claude-sonnet-5-5/table-only",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.062987,
+    "ci95": [
+     -0.021532,
+     0.146862
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.863905,
+    "p": 0.929807,
+    "p_num": 9299,
+    "p_den": 10001,
+    "k_units_diff": 18,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.087284,
+    "ci95": [
+     0.00907,
+     0.166727
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.9125,
+    "p": 0.985601,
+    "p_num": 9857,
+    "p_den": 10001,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.062987,
+     "ci95": [
+      -0.021532,
+      0.146862
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.863905,
+     "p": 0.929807,
+     "p_num": 9299,
+     "p_den": 10001,
+     "k_units_diff": 18,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.062987,
+     "ci95": [
+      -0.021532,
+      0.146862
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.863905,
+     "p": 0.929807,
+     "p_num": 9299,
+     "p_den": 10001,
+     "k_units_diff": 18,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.087284,
+     "ci95": [
+      0.00907,
+      0.166727
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.9125,
+     "p": 0.985601,
+     "p_num": 9857,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.087284,
+     "ci95": [
+      0.00907,
+      0.166727
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.9125,
+     "p": 0.985601,
+     "p_num": 9857,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 15
+  },
+  "HD-C.SA_SELF": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": "claude-sonnet-5-5/table-only-web",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.001619,
+    "ci95": [
+     -0.091415,
+     0.100148
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.734694,
+    "p": 0.505749,
+    "p_num": 5058,
+    "p_den": 10001,
+    "k_units_diff": 21,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.024477,
+    "ci95": [
+     -0.069232,
+     0.130357
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.786885,
+    "p": 0.70413,
+    "p_num": 7042,
+    "p_den": 10001,
+    "k_units_diff": 17,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.001619,
+     "ci95": [
+      -0.091415,
+      0.100148
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.734694,
+     "p": 0.505749,
+     "p_num": 5058,
+     "p_den": 10001,
+     "k_units_diff": 21,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.001619,
+     "ci95": [
+      -0.091415,
+      0.100148
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.734694,
+     "p": 0.505749,
+     "p_num": 5058,
+     "p_den": 10001,
+     "k_units_diff": 21,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.024477,
+     "ci95": [
+      -0.069232,
+      0.130357
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.786885,
+     "p": 0.70413,
+     "p_num": 7042,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.024477,
+     "ci95": [
+      -0.069232,
+      0.130357
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.786885,
+     "p": 0.70413,
+     "p_num": 7042,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 17
+  },
+  "HD-C.SB_RO": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": "claude-sonnet-5-5/table-rules",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.0132,
+    "ci95": [
+     -0.055564,
+     0.089287
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.764331,
+    "p": 0.632837,
+    "p_num": 6329,
+    "p_den": 10001,
+    "k_units_diff": 20,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.039198,
+    "ci95": [
+     -0.028072,
+     0.115167
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.816327,
+    "p": 0.868513,
+    "p_num": 8686,
+    "p_den": 10001,
+    "k_units_diff": 12,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.0132,
+     "ci95": [
+      -0.055564,
+      0.089287
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.764331,
+     "p": 0.632837,
+     "p_num": 6329,
+     "p_den": 10001,
+     "k_units_diff": 20,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.0132,
+     "ci95": [
+      -0.055564,
+      0.089287
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.764331,
+     "p": 0.632837,
+     "p_num": 6329,
+     "p_den": 10001,
+     "k_units_diff": 20,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.039198,
+     "ci95": [
+      -0.028072,
+      0.115167
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.816327,
+     "p": 0.868513,
+     "p_num": 8686,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.039198,
+     "ci95": [
+      -0.028072,
+      0.115167
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.816327,
+     "p": 0.868513,
+     "p_num": 8686,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 12
+  },
+  "HD-C.SB_H3A": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": "claude-sonnet-5-5/table-rules-tools",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.031034,
+    "ci95": [
+     -0.042911,
+     0.109868
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.8,
+    "p": 0.790721,
+    "p_num": 7908,
+    "p_den": 10001,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.052087,
+    "ci95": [
+     -0.017217,
+     0.127307
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.842105,
+    "p": 0.932607,
+    "p_num": 9327,
+    "p_den": 10001,
+    "k_units_diff": 10,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.031034,
+     "ci95": [
+      -0.042911,
+      0.109868
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.8,
+     "p": 0.790721,
+     "p_num": 7908,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.031034,
+     "ci95": [
+      -0.042911,
+      0.109868
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.8,
+     "p": 0.790721,
+     "p_num": 7908,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.052087,
+     "ci95": [
+      -0.017217,
+      0.127307
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.842105,
+     "p": 0.932607,
+     "p_num": 9327,
+     "p_den": 10001,
+     "k_units_diff": 10,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.052087,
+     "ci95": [
+      -0.017217,
+      0.127307
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.842105,
+     "p": 0.932607,
+     "p_num": 9327,
+     "p_den": 10001,
+     "k_units_diff": 10,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 10
+  },
+  "HD-C.SB_SELF": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": "claude-sonnet-5-5/table-rules-web",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.034761,
+    "ci95": [
+     -0.035169,
+     0.10957
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.807453,
+    "p": 0.829617,
+    "p_num": 8297,
+    "p_den": 10001,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.058666,
+    "ci95": [
+     -0.009091,
+     0.131636
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.855263,
+    "p": 0.960104,
+    "p_num": 9602,
+    "p_den": 10001,
+    "k_units_diff": 9,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.034761,
+     "ci95": [
+      -0.035169,
+      0.10957
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.807453,
+     "p": 0.829617,
+     "p_num": 8297,
+     "p_den": 10001,
+     "k_units_diff": 16,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.034761,
+     "ci95": [
+      -0.035169,
+      0.10957
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.807453,
+     "p": 0.829617,
+     "p_num": 8297,
+     "p_den": 10001,
+     "k_units_diff": 16,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.058666,
+     "ci95": [
+      -0.009091,
+      0.131636
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.855263,
+     "p": 0.960104,
+     "p_num": 9602,
+     "p_den": 10001,
+     "k_units_diff": 9,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.058666,
+     "ci95": [
+      -0.009091,
+      0.131636
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.855263,
+     "p": 0.960104,
+     "p_num": 9602,
+     "p_den": 10001,
+     "k_units_diff": 9,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 9
+  },
+  "HD-Q.SA_L0": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": "claude-sonnet-5-5/table-only",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.043064,
+    "ci95": [
+     -0.020397,
+     0.110697
+    ],
+    "a_value": 0.888889,
+    "b_value": 0.863905,
+    "p": 0.910309,
+    "p_num": 9104,
+    "p_den": 10001,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.049583,
+    "ci95": [
+     -0.019865,
+     0.117965
+    ],
+    "a_value": 0.906667,
+    "b_value": 0.9125,
+    "p": 0.928507,
+    "p_num": 9286,
+    "p_den": 10001,
+    "k_units_diff": 12,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.037216,
+     "ci95": [
+      -0.033706,
+      0.108481
+     ],
+     "a_value": 0.894737,
+     "b_value": 0.863905,
+     "p": 0.854215,
+     "p_num": 8543,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.030459,
+     "ci95": [
+      -0.042695,
+      0.102971
+     ],
+     "a_value": 0.906667,
+     "b_value": 0.874251,
+     "p": 0.79532,
+     "p_num": 7954,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.061728,
+     "ci95": [
+      0.001159,
+      0.126151
+     ],
+     "a_value": 0.888889,
+     "b_value": 0.901235,
+     "p": 0.977102,
+     "p_num": 9772,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.055588,
+     "ci95": [
+      -0.006915,
+      0.120806
+     ],
+     "a_value": 0.900662,
+     "b_value": 0.9125,
+     "p": 0.961304,
+     "p_num": 9614,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 12
+  },
+  "HD-Q.SA_SELF": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": "claude-sonnet-5-5/table-only-web",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.021542,
+    "ci95": [
+     -0.095705,
+     0.064137
+    ],
+    "a_value": 0.888889,
+    "b_value": 0.734694,
+    "p": 0.328367,
+    "p_num": 3284,
+    "p_den": 10001,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.013224,
+    "ci95": [
+     -0.095053,
+     0.08161
+    ],
+    "a_value": 0.906667,
+    "b_value": 0.786885,
+    "p": 0.418358,
+    "p_num": 4184,
+    "p_den": 10001,
+    "k_units_diff": 14,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.033315,
+     "ci95": [
+      -0.111279,
+      0.054559
+     ],
+     "a_value": 0.900662,
+     "b_value": 0.734694,
+     "p": 0.242476,
+     "p_num": 2425,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.037436,
+     "ci95": [
+      -0.116047,
+      0.051063
+     ],
+     "a_value": 0.906667,
+     "b_value": 0.738462,
+     "p": 0.214779,
+     "p_num": 2148,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.002415,
+     "ci95": [
+      -0.076244,
+      0.093183
+     ],
+     "a_value": 0.888889,
+     "b_value": 0.782609,
+     "p": 0.555844,
+     "p_num": 5559,
+     "p_den": 10001,
+     "k_units_diff": 13,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.001294,
+     "ci95": [
+      -0.080142,
+      0.089821
+     ],
+     "a_value": 0.894737,
+     "b_value": 0.786885,
+     "p": 0.525847,
+     "p_num": 5259,
+     "p_den": 10001,
+     "k_units_diff": 13,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 14
+  },
+  "HD-Q.SB_RO": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.006723,
+    "ci95": [
+     -0.055818,
+     0.046049
+    ],
+    "a_value": 0.888889,
+    "b_value": 0.764331,
+    "p": 0.40236,
+    "p_num": 4024,
+    "p_den": 10001,
+    "k_units_diff": 17,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.001497,
+    "ci95": [
+     -0.051234,
+     0.057582
+    ],
+    "a_value": 0.906667,
+    "b_value": 0.816327,
+    "p": 0.525547,
+    "p_num": 5256,
+    "p_den": 10001,
+    "k_units_diff": 10,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.012571,
+     "ci95": [
+      -0.06523,
+      0.042917
+     ],
+     "a_value": 0.894737,
+     "b_value": 0.764331,
+     "p": 0.326167,
+     "p_num": 3262,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.01957,
+     "ci95": [
+      -0.071928,
+      0.035425
+     ],
+     "a_value": 0.906667,
+     "b_value": 0.774194,
+     "p": 0.238676,
+     "p_num": 2387,
+     "p_den": 10001,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.013796,
+     "ci95": [
+      -0.037845,
+      0.068492
+     ],
+     "a_value": 0.888889,
+     "b_value": 0.805369,
+     "p": 0.70283,
+     "p_num": 7029,
+     "p_den": 10001,
+     "k_units_diff": 10,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.007501,
+     "ci95": [
+      -0.043303,
+      0.061547
+     ],
+     "a_value": 0.900662,
+     "b_value": 0.816327,
+     "p": 0.616238,
+     "p_num": 6163,
+     "p_den": 10001,
+     "k_units_diff": 10,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 10
+  },
+  "HD-Q.SB_H3A": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules-tools",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.011111,
+    "ci95": [
+     -0.043289,
+     0.068723
+    ],
+    "a_value": 0.888889,
+    "b_value": 0.8,
+    "p": 0.658934,
+    "p_num": 6590,
+    "p_den": 10001,
+    "k_units_diff": 13,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.014386,
+    "ci95": [
+     -0.040325,
+     0.070575
+    ],
+    "a_value": 0.906667,
+    "b_value": 0.842105,
+    "p": 0.731227,
+    "p_num": 7313,
+    "p_den": 10001,
+    "k_units_diff": 7,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.000662,
+     "ci95": [
+      -0.057487,
+      0.057614
+     ],
+     "a_value": 0.900662,
+     "b_value": 0.8,
+     "p": 0.49805,
+     "p_num": 4981,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.004151,
+     "ci95": [
+      -0.061507,
+      0.054448
+     ],
+     "a_value": 0.906667,
+     "b_value": 0.805031,
+     "p": 0.452955,
+     "p_num": 4530,
+     "p_den": 10001,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.029412,
+     "ci95": [
+      -0.02344,
+      0.085366
+     ],
+     "a_value": 0.888889,
+     "b_value": 0.836601,
+     "p": 0.863714,
+     "p_num": 8638,
+     "p_den": 10001,
+     "k_units_diff": 8,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.026316,
+     "ci95": [
+      -0.027028,
+      0.082232
+     ],
+     "a_value": 0.894737,
+     "b_value": 0.842105,
+     "p": 0.838816,
+     "p_num": 8389,
+     "p_den": 10001,
+     "k_units_diff": 8,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 7
+  },
+  "HD-Q.SB_SELF": {
+   "family": "副次仮説",
+   "test": "half_of_remaining_error",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules-web",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.014838,
+    "ci95": [
+     -0.035961,
+     0.067184
+    ],
+    "a_value": 0.888889,
+    "b_value": 0.807453,
+    "p": 0.723828,
+    "p_num": 7239,
+    "p_den": 10001,
+    "k_units_diff": 14,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.020965,
+    "ci95": [
+     -0.032051,
+     0.075026
+    ],
+    "a_value": 0.906667,
+    "b_value": 0.855263,
+    "p": 0.811719,
+    "p_num": 8118,
+    "p_den": 10001,
+    "k_units_diff": 6,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.003064,
+     "ci95": [
+      -0.050004,
+      0.056452
+     ],
+     "a_value": 0.900662,
+     "b_value": 0.807453,
+     "p": 0.554145,
+     "p_num": 5542,
+     "p_den": 10001,
+     "k_units_diff": 13,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.000417,
+     "ci95": [
+      -0.053944,
+      0.053452
+     ],
+     "a_value": 0.906667,
+     "b_value": 0.8125,
+     "p": 0.50115,
+     "p_num": 5012,
+     "p_den": 10001,
+     "k_units_diff": 13,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.035948,
+     "ci95": [
+      -0.015385,
+      0.089956
+     ],
+     "a_value": 0.888889,
+     "b_value": 0.849673,
+     "p": 0.918108,
+     "p_num": 9182,
+     "p_den": 10001,
+     "k_units_diff": 7,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.032895,
+     "ci95": [
+      -0.018709,
+      0.086871
+     ],
+     "a_value": 0.894737,
+     "b_value": 0.855263,
+     "p": 0.90011,
+     "p_num": 9002,
+     "p_den": 10001,
+     "k_units_diff": 7,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 6
+  },
+  "2-HS5a-Q": {
+   "family": "二次仮説",
+   "test": "difference",
+   "a": "qwen4-35b-a3b/table-rules",
+   "b": "qwen4-35b-a3b/table-only",
+   "guard": "none",
+   "undecidable_as_false_alarm": {
+    "est": 0.090753,
+    "ci95": [
+     -0.061378,
+     0.264505
+    ],
+    "a_value": 0.397059,
+    "b_value": 0.306306,
+    "p": 0.226377,
+    "p_num": 1132,
+    "p_den": 10001,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.072214,
+    "ci95": [
+     -0.099245,
+     0.258231
+    ],
+    "a_value": 0.412214,
+    "b_value": 0.34,
+    "p": 0.384162,
+    "p_num": 1921,
+    "p_den": 10001,
+    "k_units_diff": 13,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.096679,
+     "ci95": [
+      -0.057774,
+      0.272108
+     ],
+     "a_value": 0.402985,
+     "b_value": 0.306306,
+     "p": 0.206579,
+     "p_num": 1033,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.097399,
+     "ci95": [
+      -0.063638,
+      0.274577
+     ],
+     "a_value": 0.412214,
+     "b_value": 0.314815,
+     "p": 0.217978,
+     "p_num": 1090,
+     "p_den": 10001,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.066962,
+     "ci95": [
+      -0.093669,
+      0.248128
+     ],
+     "a_value": 0.397059,
+     "b_value": 0.330097,
+     "p": 0.393961,
+     "p_num": 1970,
+     "p_den": 10001,
+     "k_units_diff": 14,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.066015,
+     "ci95": [
+      -0.103635,
+      0.250444
+     ],
+     "a_value": 0.406015,
+     "b_value": 0.34,
+     "p": 0.414559,
+     "p_num": 2073,
+     "p_den": 10001,
+     "k_units_diff": 14,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 1.0,
+   "organizations_with_difference_min": 13
+  },
+  "2-HS5b-Q": {
+   "family": "二次仮説",
+   "test": "difference",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": "qwen4-35b-a3b/table-rules",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.49183,
+    "ci95": [
+     0.294637,
+     0.68511
+    ],
+    "a_value": 0.888889,
+    "b_value": 0.397059,
+    "p": 0.0002,
+    "p_num": 1,
+    "p_den": 10001,
+    "k_units_diff": 22,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.494453,
+    "ci95": [
+     0.30006,
+     0.692064
+    ],
+    "a_value": 0.906667,
+    "b_value": 0.412214,
+    "p": 0.0002,
+    "p_num": 1,
+    "p_den": 10001,
+    "k_units_diff": 21,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.497678,
+     "ci95": [
+      0.302922,
+      0.688728
+     ],
+     "a_value": 0.894737,
+     "b_value": 0.397059,
+     "p": 0.0002,
+     "p_num": 1,
+     "p_den": 10001,
+     "k_units_diff": 21,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.503682,
+     "ci95": [
+      0.30479,
+      0.699623
+     ],
+     "a_value": 0.906667,
+     "b_value": 0.402985,
+     "p": 0.0002,
+     "p_num": 1,
+     "p_den": 10001,
+     "k_units_diff": 21,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.482874,
+     "ci95": [
+      0.290191,
+      0.677385
+     ],
+     "a_value": 0.888889,
+     "b_value": 0.406015,
+     "p": 0.0002,
+     "p_num": 1,
+     "p_den": 10001,
+     "k_units_diff": 22,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.488449,
+     "ci95": [
+      0.292042,
+      0.686887
+     ],
+     "a_value": 0.900662,
+     "b_value": 0.412214,
+     "p": 0.0002,
+     "p_num": 1,
+     "p_den": 10001,
+     "k_units_diff": 22,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 0.0002,
+   "organizations_with_difference_min": 21
+  },
+  "X7-G": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "gemma4-e4b/table-harness",
+   "b": "gemma4-e4b/table-intermediate-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.301758,
+    "ci95": [
+     0.115723,
+     0.457726
+    ],
+    "a_value": 0.864865,
+    "b_value": 0.563107,
+    "p": null,
+    "k_units_diff": 17,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.240314,
+    "ci95": [
+     0.063423,
+     0.407423
+    ],
+    "a_value": 0.870748,
+    "b_value": 0.630435,
+    "p": null,
+    "k_units_diff": 14,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.307642,
+     "ci95": [
+      0.122297,
+      0.463172
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.563107,
+     "p": null,
+     "k_units_diff": 16,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.307642,
+     "ci95": [
+      0.122297,
+      0.463172
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.563107,
+     "p": null,
+     "k_units_diff": 16,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.23443,
+     "ci95": [
+      0.055959,
+      0.40149
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.630435,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.23443,
+     "ci95": [
+      0.055959,
+      0.40149
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.630435,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    }
+   }
+  },
+  "X9-B26.SA_L0": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "gemma4-26b-a4b/table-harness",
+   "b": "claude-sonnet-5-5/table-only",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.019749,
+    "ci95": [
+     -0.131353,
+     0.103194
+    ],
+    "a_value": 0.844156,
+    "b_value": 0.863905,
+    "p": null,
+    "k_units_diff": 17,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.040017,
+    "ci95": [
+     -0.12971,
+     0.063883
+    ],
+    "a_value": 0.872483,
+    "b_value": 0.9125,
+    "p": null,
+    "k_units_diff": 14,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.002761,
+     "ci95": [
+      -0.100425,
+      0.119388
+     ],
+     "a_value": 0.866667,
+     "b_value": 0.863905,
+     "p": null,
+     "k_units_diff": 16,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.003436,
+     "ci95": [
+      -0.100575,
+      0.121494
+     ],
+     "a_value": 0.872483,
+     "b_value": 0.869048,
+     "p": null,
+     "k_units_diff": 16,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.062676,
+     "ci95": [
+      -0.159989,
+      0.047083
+     ],
+     "a_value": 0.844156,
+     "b_value": 0.906832,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.062827,
+     "ci95": [
+      -0.161623,
+      0.047467
+     ],
+     "a_value": 0.849673,
+     "b_value": 0.9125,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    }
+   }
+  },
+  "X9-B26.SA_SELF": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "gemma4-26b-a4b/table-harness",
+   "b": "claude-sonnet-5-5/table-only-web",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.109462,
+    "ci95": [
+     -0.062517,
+     0.273597
+    ],
+    "a_value": 0.844156,
+    "b_value": 0.734694,
+    "p": null,
+    "k_units_diff": 21,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.085598,
+    "ci95": [
+     -0.07759,
+     0.24875
+    ],
+    "a_value": 0.872483,
+    "b_value": 0.786885,
+    "p": null,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.126233,
+     "ci95": [
+      -0.039324,
+      0.285664
+     ],
+     "a_value": 0.860927,
+     "b_value": 0.734694,
+     "p": null,
+     "k_units_diff": 20,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.130215,
+     "ci95": [
+      -0.038013,
+      0.29024
+     ],
+     "a_value": 0.872483,
+     "b_value": 0.742268,
+     "p": null,
+     "k_units_diff": 20,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.065777,
+     "ci95": [
+      -0.101876,
+      0.23225
+     ],
+     "a_value": 0.844156,
+     "b_value": 0.778378,
+     "p": null,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.068378,
+     "ci95": [
+      -0.102818,
+      0.236678
+     ],
+     "a_value": 0.855263,
+     "b_value": 0.786885,
+     "p": null,
+     "k_units_diff": 17,
+     "n_units": 38
+    }
+   }
+  },
+  "X9-B26.SB_RO": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "gemma4-26b-a4b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.079825,
+    "ci95": [
+     -0.032803,
+     0.181875
+    ],
+    "a_value": 0.844156,
+    "b_value": 0.764331,
+    "p": null,
+    "k_units_diff": 19,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.056157,
+    "ci95": [
+     -0.039034,
+     0.147259
+    ],
+    "a_value": 0.872483,
+    "b_value": 0.816327,
+    "p": null,
+    "k_units_diff": 11,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.102335,
+     "ci95": [
+      0.004266,
+      0.195879
+     ],
+     "a_value": 0.866667,
+     "b_value": 0.764331,
+     "p": null,
+     "k_units_diff": 18,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.103252,
+     "ci95": [
+      0.004749,
+      0.196616
+     ],
+     "a_value": 0.872483,
+     "b_value": 0.769231,
+     "p": null,
+     "k_units_diff": 18,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.033345,
+     "ci95": [
+      -0.076911,
+      0.133281
+     ],
+     "a_value": 0.844156,
+     "b_value": 0.810811,
+     "p": null,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.033347,
+     "ci95": [
+      -0.077539,
+      0.134184
+     ],
+     "a_value": 0.849673,
+     "b_value": 0.816327,
+     "p": null,
+     "k_units_diff": 12,
+     "n_units": 38
+    }
+   }
+  },
+  "X9-B26.SB_H3A": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "gemma4-26b-a4b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules-tools",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.044156,
+    "ci95": [
+     -0.06442,
+     0.14896
+    ],
+    "a_value": 0.844156,
+    "b_value": 0.8,
+    "p": null,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.030378,
+    "ci95": [
+     -0.062792,
+     0.121625
+    ],
+    "a_value": 0.872483,
+    "b_value": 0.842105,
+    "p": null,
+    "k_units_diff": 9,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.066667,
+     "ci95": [
+      -0.031888,
+      0.163154
+     ],
+     "a_value": 0.866667,
+     "b_value": 0.8,
+     "p": null,
+     "k_units_diff": 13,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.067452,
+     "ci95": [
+      -0.03185,
+      0.164561
+     ],
+     "a_value": 0.872483,
+     "b_value": 0.805031,
+     "p": null,
+     "k_units_diff": 13,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.007555,
+     "ci95": [
+      -0.096519,
+      0.10651
+     ],
+     "a_value": 0.844156,
+     "b_value": 0.836601,
+     "p": null,
+     "k_units_diff": 11,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.007568,
+     "ci95": [
+      -0.097586,
+      0.106813
+     ],
+     "a_value": 0.849673,
+     "b_value": 0.842105,
+     "p": null,
+     "k_units_diff": 11,
+     "n_units": 38
+    }
+   }
+  },
+  "X9-B26.SB_SELF": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "gemma4-26b-a4b/table-harness",
+   "b": "claude-sonnet-5-5/table-rules-web",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.036702,
+    "ci95": [
+     -0.066311,
+     0.135716
+    ],
+    "a_value": 0.844156,
+    "b_value": 0.807453,
+    "p": null,
+    "k_units_diff": 14,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.01722,
+    "ci95": [
+     -0.072186,
+     0.104762
+    ],
+    "a_value": 0.872483,
+    "b_value": 0.855263,
+    "p": null,
+    "k_units_diff": 8,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.053474,
+     "ci95": [
+      -0.039558,
+      0.14479
+     ],
+     "a_value": 0.860927,
+     "b_value": 0.807453,
+     "p": null,
+     "k_units_diff": 13,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.054873,
+     "ci95": [
+      -0.039763,
+      0.147155
+     ],
+     "a_value": 0.872483,
+     "b_value": 0.81761,
+     "p": null,
+     "k_units_diff": 13,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.0,
+     "ci95": [
+      -0.098963,
+      0.093644
+     ],
+     "a_value": 0.844156,
+     "b_value": 0.844156,
+     "p": null,
+     "k_units_diff": 9,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.0,
+     "ci95": [
+      -0.100915,
+      0.09441
+     ],
+     "a_value": 0.855263,
+     "b_value": 0.855263,
+     "p": null,
+     "k_units_diff": 9,
+     "n_units": 38
+    }
+   }
+  },
+  "X9-B26.in": {
+   "family": "探索",
+   "test": "level_estimate_only",
+   "a": "gemma4-26b-a4b/table-harness",
+   "b": null,
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.844156,
+    "ci95": [
+     0.753425,
+     0.925373
+    ],
+    "a_value": 0.844156,
+    "p": null,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.872483,
+    "ci95": [
+     0.794702,
+     0.942032
+    ],
+    "a_value": 0.872483,
+    "p": null,
+    "n_units": 38
+   }
+  },
+  "V1-G.H1-L0": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "gemma4-e4b/table-previous-harness",
+   "b": "gemma4-e4b/table-only",
+   "guard": "previous_program",
+   "undecidable_as_false_alarm": {
+    "est": 0.221092,
+    "ci95": [
+     0.039885,
+     0.416889
+    ],
+    "a_value": 0.431138,
+    "b_value": 0.210046,
+    "p": null,
+    "k_units_diff": 33,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.201412,
+    "ci95": [
+     0.010687,
+     0.401515
+    ],
+    "a_value": 0.433735,
+    "b_value": 0.232323,
+    "p": null,
+    "k_units_diff": 29,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.223689,
+     "ci95": [
+      0.041663,
+      0.421862
+     ],
+     "a_value": 0.433735,
+     "b_value": 0.210046,
+     "p": null,
+     "k_units_diff": 33,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.223689,
+     "ci95": [
+      0.041663,
+      0.421862
+     ],
+     "a_value": 0.433735,
+     "b_value": 0.210046,
+     "p": null,
+     "k_units_diff": 33,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.198814,
+     "ci95": [
+      0.008867,
+      0.397172
+     ],
+     "a_value": 0.431138,
+     "b_value": 0.232323,
+     "p": null,
+     "k_units_diff": 29,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.198814,
+     "ci95": [
+      0.008867,
+      0.397172
+     ],
+     "a_value": 0.431138,
+     "b_value": 0.232323,
+     "p": null,
+     "k_units_diff": 29,
+     "n_units": 38
+    }
+   }
+  },
+  "V1-G.H4-H1": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "gemma4-e4b/table-harness",
+   "b": "gemma4-e4b/table-previous-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.433727,
+    "ci95": [
+     0.246062,
+     0.596155
+    ],
+    "a_value": 0.864865,
+    "b_value": 0.431138,
+    "p": null,
+    "k_units_diff": 23,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.437013,
+    "ci95": [
+     0.246773,
+     0.601096
+    ],
+    "a_value": 0.870748,
+    "b_value": 0.433735,
+    "p": null,
+    "k_units_diff": 23,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.439611,
+     "ci95": [
+      0.251282,
+      0.60264
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.431138,
+     "p": null,
+     "k_units_diff": 23,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.439611,
+     "ci95": [
+      0.251282,
+      0.60264
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.431138,
+     "p": null,
+     "k_units_diff": 23,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.43113,
+     "ci95": [
+      0.241952,
+      0.594531
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.433735,
+     "p": null,
+     "k_units_diff": 23,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.43113,
+     "ci95": [
+      0.241952,
+      0.594531
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.433735,
+     "p": null,
+     "k_units_diff": 23,
+     "n_units": 38
+    }
+   }
+  },
+  "V1-G.H4-L0": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "gemma4-e4b/table-harness",
+   "b": "gemma4-e4b/table-only",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.66042,
+    "ci95": [
+     0.496564,
+     0.791838
+    ],
+    "a_value": 0.864865,
+    "b_value": 0.204444,
+    "p": null,
+    "k_units_diff": 29,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.638425,
+    "ci95": [
+     0.456163,
+     0.779294
+    ],
+    "a_value": 0.870748,
+    "b_value": 0.232323,
+    "p": null,
+    "k_units_diff": 27,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.666304,
+     "ci95": [
+      0.50137,
+      0.799016
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.204444,
+     "p": null,
+     "k_units_diff": 29,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.666304,
+     "ci95": [
+      0.50137,
+      0.799016
+     ],
+     "a_value": 0.870748,
+     "b_value": 0.204444,
+     "p": null,
+     "k_units_diff": 29,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.632542,
+     "ci95": [
+      0.451434,
+      0.773366
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.232323,
+     "p": null,
+     "k_units_diff": 27,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.632542,
+     "ci95": [
+      0.451434,
+      0.773366
+     ],
+     "a_value": 0.864865,
+     "b_value": 0.232323,
+     "p": null,
+     "k_units_diff": 27,
+     "n_units": 38
+    }
+   }
+  },
+  "V1-C.H1-L0": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "gemma4-e4b-lora/table-previous-harness",
+   "b": "gemma4-e4b-lora/table-only",
+   "guard": "previous_program",
+   "undecidable_as_false_alarm": {
+    "est": 0.569519,
+    "ci95": [
+     0.383457,
+     0.733263
+    ],
+    "a_value": 0.705882,
+    "b_value": 0.136364,
+    "p": null,
+    "k_units_diff": 22,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.567951,
+    "ci95": [
+     0.381809,
+     0.731809
+    ],
+    "a_value": 0.705882,
+    "b_value": 0.137931,
+    "p": null,
+    "k_units_diff": 22,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.569519,
+     "ci95": [
+      0.383457,
+      0.733263
+     ],
+     "a_value": 0.705882,
+     "b_value": 0.136364,
+     "p": null,
+     "k_units_diff": 22,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.569519,
+     "ci95": [
+      0.383457,
+      0.733263
+     ],
+     "a_value": 0.705882,
+     "b_value": 0.136364,
+     "p": null,
+     "k_units_diff": 22,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.567951,
+     "ci95": [
+      0.381809,
+      0.731809
+     ],
+     "a_value": 0.705882,
+     "b_value": 0.137931,
+     "p": null,
+     "k_units_diff": 22,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.567951,
+     "ci95": [
+      0.381809,
+      0.731809
+     ],
+     "a_value": 0.705882,
+     "b_value": 0.137931,
+     "p": null,
+     "k_units_diff": 22,
+     "n_units": 38
+    }
+   }
+  },
+  "V1-C.H4-H1": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": "gemma4-e4b-lora/table-previous-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.163083,
+    "ci95": [
+     0.011655,
+     0.34027
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.705882,
+    "p": null,
+    "k_units_diff": 20,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.163083,
+    "ci95": [
+     0.011655,
+     0.34027
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.705882,
+    "p": null,
+    "k_units_diff": 20,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.163083,
+     "ci95": [
+      0.011655,
+      0.34027
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.705882,
+     "p": null,
+     "k_units_diff": 20,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.163083,
+     "ci95": [
+      0.011655,
+      0.34027
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.705882,
+     "p": null,
+     "k_units_diff": 20,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.163083,
+     "ci95": [
+      0.011655,
+      0.34027
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.705882,
+     "p": null,
+     "k_units_diff": 20,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.163083,
+     "ci95": [
+      0.011655,
+      0.34027
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.705882,
+     "p": null,
+     "k_units_diff": 20,
+     "n_units": 38
+    }
+   }
+  },
+  "V1-C.H4-L0": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": "gemma4-e4b-lora/table-only",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.732602,
+    "ci95": [
+     0.569982,
+     0.870751
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.136364,
+    "p": null,
+    "k_units_diff": 28,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.731034,
+    "ci95": [
+     0.56684,
+     0.870583
+    ],
+    "a_value": 0.868966,
+    "b_value": 0.137931,
+    "p": null,
+    "k_units_diff": 28,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.732602,
+     "ci95": [
+      0.569982,
+      0.870751
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.136364,
+     "p": null,
+     "k_units_diff": 28,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.732602,
+     "ci95": [
+      0.569982,
+      0.870751
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.136364,
+     "p": null,
+     "k_units_diff": 28,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.731034,
+     "ci95": [
+      0.56684,
+      0.870583
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.137931,
+     "p": null,
+     "k_units_diff": 28,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.731034,
+     "ci95": [
+      0.56684,
+      0.870583
+     ],
+     "a_value": 0.868966,
+     "b_value": 0.137931,
+     "p": null,
+     "k_units_diff": 28,
+     "n_units": 38
+    }
+   }
+  },
+  "V1-Q.H1-L0": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "qwen4-35b-a3b/table-previous-harness",
+   "b": "qwen4-35b-a3b/table-only",
+   "guard": "previous_program",
+   "undecidable_as_false_alarm": {
+    "est": 0.171681,
+    "ci95": [
+     -0.042238,
+     0.425916
+    ],
+    "a_value": 0.477987,
+    "b_value": 0.306306,
+    "p": null,
+    "k_units_diff": 25,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.177007,
+    "ci95": [
+     -0.060225,
+     0.448977
+    ],
+    "a_value": 0.517007,
+    "b_value": 0.34,
+    "p": null,
+    "k_units_diff": 23,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.2107,
+     "ci95": [
+      -0.01122,
+      0.464391
+     ],
+     "a_value": 0.517007,
+     "b_value": 0.306306,
+     "p": null,
+     "k_units_diff": 25,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.2107,
+     "ci95": [
+      -0.01122,
+      0.464391
+     ],
+     "a_value": 0.517007,
+     "b_value": 0.306306,
+     "p": null,
+     "k_units_diff": 25,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.137987,
+     "ci95": [
+      -0.097774,
+      0.41024
+     ],
+     "a_value": 0.477987,
+     "b_value": 0.34,
+     "p": null,
+     "k_units_diff": 24,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.137987,
+     "ci95": [
+      -0.097774,
+      0.41024
+     ],
+     "a_value": 0.477987,
+     "b_value": 0.34,
+     "p": null,
+     "k_units_diff": 24,
+     "n_units": 38
+    }
+   }
+  },
+  "V1-Q.H4-H1": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": "qwen4-35b-a3b/table-previous-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.410901,
+    "ci95": [
+     0.229653,
+     0.580878
+    ],
+    "a_value": 0.888889,
+    "b_value": 0.477987,
+    "p": null,
+    "k_units_diff": 22,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.38966,
+    "ci95": [
+     0.216461,
+     0.567175
+    ],
+    "a_value": 0.906667,
+    "b_value": 0.517007,
+    "p": null,
+    "k_units_diff": 19,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.428679,
+     "ci95": [
+      0.24703,
+      0.599196
+     ],
+     "a_value": 0.906667,
+     "b_value": 0.477987,
+     "p": null,
+     "k_units_diff": 20,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.428679,
+     "ci95": [
+      0.24703,
+      0.599196
+     ],
+     "a_value": 0.906667,
+     "b_value": 0.477987,
+     "p": null,
+     "k_units_diff": 20,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.371882,
+     "ci95": [
+      0.196293,
+      0.547423
+     ],
+     "a_value": 0.888889,
+     "b_value": 0.517007,
+     "p": null,
+     "k_units_diff": 21,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.371882,
+     "ci95": [
+      0.196293,
+      0.547423
+     ],
+     "a_value": 0.888889,
+     "b_value": 0.517007,
+     "p": null,
+     "k_units_diff": 21,
+     "n_units": 38
+    }
+   }
+  },
+  "V1-Q.H4-L0": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": "qwen4-35b-a3b/table-only",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.582583,
+    "ci95": [
+     0.392054,
+     0.789654
+    ],
+    "a_value": 0.888889,
+    "b_value": 0.306306,
+    "p": null,
+    "k_units_diff": 31,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.566667,
+    "ci95": [
+     0.35938,
+     0.79422
+    ],
+    "a_value": 0.906667,
+    "b_value": 0.34,
+    "p": null,
+    "k_units_diff": 29,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.594356,
+     "ci95": [
+      0.400246,
+      0.805187
+     ],
+     "a_value": 0.900662,
+     "b_value": 0.306306,
+     "p": null,
+     "k_units_diff": 31,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.597576,
+     "ci95": [
+      0.403644,
+      0.806825
+     ],
+     "a_value": 0.906667,
+     "b_value": 0.309091,
+     "p": null,
+     "k_units_diff": 31,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.552255,
+     "ci95": [
+      0.347189,
+      0.775758
+     ],
+     "a_value": 0.888889,
+     "b_value": 0.336634,
+     "p": null,
+     "k_units_diff": 29,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.554737,
+     "ci95": [
+      0.348443,
+      0.777516
+     ],
+     "a_value": 0.894737,
+     "b_value": 0.34,
+     "p": null,
+     "k_units_diff": 29,
+     "n_units": 38
+    }
+   }
+  },
+  "V1-B26.H4-H1": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "gemma4-26b-a4b/table-harness",
+   "b": "gemma4-26b-a4b/table-previous-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.399711,
+    "ci95": [
+     0.172483,
+     0.582629
+    ],
+    "a_value": 0.844156,
+    "b_value": 0.444444,
+    "p": null,
+    "k_units_diff": 24,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.372483,
+    "ci95": [
+     0.158895,
+     0.560759
+    ],
+    "a_value": 0.872483,
+    "b_value": 0.5,
+    "p": null,
+    "k_units_diff": 23,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.428039,
+     "ci95": [
+      0.200888,
+      0.610589
+     ],
+     "a_value": 0.872483,
+     "b_value": 0.444444,
+     "p": null,
+     "k_units_diff": 23,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.428039,
+     "ci95": [
+      0.200888,
+      0.610589
+     ],
+     "a_value": 0.872483,
+     "b_value": 0.444444,
+     "p": null,
+     "k_units_diff": 23,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.344156,
+     "ci95": [
+      0.132221,
+      0.530831
+     ],
+     "a_value": 0.844156,
+     "b_value": 0.5,
+     "p": null,
+     "k_units_diff": 24,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.344156,
+     "ci95": [
+      0.132221,
+      0.530831
+     ],
+     "a_value": 0.844156,
+     "b_value": 0.5,
+     "p": null,
+     "k_units_diff": 24,
+     "n_units": 38
+    }
+   }
+  },
+  "HS2": {
+   "family": "副次仮説",
+   "test": "difference",
+   "a": "claude-sonnet-5-5/table-harness",
+   "b": "claude-sonnet-5-5/table-rules",
+   "guard": "none",
+   "undecidable_as_false_alarm": {
+    "est": 0.103593,
+    "ci95": [
+     0.040816,
+     0.170065
+    ],
+    "a_value": 0.867925,
+    "b_value": 0.764331,
+    "p": 0.0012,
+    "p_num": 6,
+    "p_den": 10001,
+    "k_units_diff": 11,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.097581,
+    "ci95": [
+     0.030972,
+     0.168402
+    ],
+    "a_value": 0.913907,
+    "b_value": 0.816327,
+    "p": 0.0046,
+    "p_num": 23,
+    "p_den": 10001,
+    "k_units_diff": 9,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.109087,
+     "ci95": [
+      0.042764,
+      0.179669
+     ],
+     "a_value": 0.873418,
+     "b_value": 0.764331,
+     "p": 0.0012,
+     "p_num": 6,
+     "p_den": 10001,
+     "k_units_diff": 11,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.113907,
+     "ci95": [
+      0.045129,
+      0.185294
+     ],
+     "a_value": 0.913907,
+     "b_value": 0.8,
+     "p": 0.0012,
+     "p_num": 6,
+     "p_den": 10001,
+     "k_units_diff": 11,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.088704,
+     "ci95": [
+      0.026144,
+      0.155388
+     ],
+     "a_value": 0.867925,
+     "b_value": 0.779221,
+     "p": 0.005199,
+     "p_num": 26,
+     "p_den": 10001,
+     "k_units_diff": 9,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.091568,
+     "ci95": [
+      0.027191,
+      0.160249
+     ],
+     "a_value": 0.907895,
+     "b_value": 0.816327,
+     "p": 0.005199,
+     "p_num": 26,
+     "p_den": 10001,
+     "k_units_diff": 9,
+     "n_units": 38
+    }
+   },
+   "p_for_correction": 0.005199,
+   "organizations_with_difference_min": 9
+  },
+  "X1-G.SA_L0": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-only",
+   "b": "gemma4-e4b/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.00096,
+    "ci95": [
+     -0.118757,
+     0.102898
+    ],
+    "a_value": 0.863905,
+    "b_value": 0.864865,
+    "p": null,
+    "k_units_diff": 18,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.041752,
+    "ci95": [
+     -0.061163,
+     0.129341
+    ],
+    "a_value": 0.9125,
+    "b_value": 0.870748,
+    "p": null,
+    "k_units_diff": 14,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.047635,
+     "ci95": [
+      -0.054657,
+      0.135866
+     ],
+     "a_value": 0.9125,
+     "b_value": 0.864865,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.047635,
+     "ci95": [
+      -0.054657,
+      0.135866
+     ],
+     "a_value": 0.9125,
+     "b_value": 0.864865,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.006843,
+     "ci95": [
+      -0.125062,
+      0.096134
+     ],
+     "a_value": 0.863905,
+     "b_value": 0.870748,
+     "p": null,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.006843,
+     "ci95": [
+      -0.125062,
+      0.096134
+     ],
+     "a_value": 0.863905,
+     "b_value": 0.870748,
+     "p": null,
+     "k_units_diff": 17,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-G.SA_SELF": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-only-web",
+   "b": "gemma4-e4b/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.130171,
+    "ci95": [
+     -0.283348,
+     0.029128
+    ],
+    "a_value": 0.734694,
+    "b_value": 0.864865,
+    "p": null,
+    "k_units_diff": 21,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.083863,
+    "ci95": [
+     -0.245834,
+     0.078791
+    ],
+    "a_value": 0.786885,
+    "b_value": 0.870748,
+    "p": null,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.082256,
+     "ci95": [
+      -0.242398,
+      0.078924
+     ],
+     "a_value": 0.782609,
+     "b_value": 0.864865,
+     "p": null,
+     "k_units_diff": 16,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.083863,
+     "ci95": [
+      -0.245834,
+      0.078791
+     ],
+     "a_value": 0.786885,
+     "b_value": 0.870748,
+     "p": null,
+     "k_units_diff": 16,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.130171,
+     "ci95": [
+      -0.283348,
+      0.029128
+     ],
+     "a_value": 0.734694,
+     "b_value": 0.864865,
+     "p": null,
+     "k_units_diff": 21,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.132287,
+     "ci95": [
+      -0.288115,
+      0.028346
+     ],
+     "a_value": 0.738462,
+     "b_value": 0.870748,
+     "p": null,
+     "k_units_diff": 21,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-G.SB_RO": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-rules",
+   "b": "gemma4-e4b/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.100534,
+    "ci95": [
+     -0.192844,
+     -0.003167
+    ],
+    "a_value": 0.764331,
+    "b_value": 0.864865,
+    "p": null,
+    "k_units_diff": 20,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.054422,
+    "ci95": [
+     -0.146458,
+     0.039243
+    ],
+    "a_value": 0.816327,
+    "b_value": 0.870748,
+    "p": null,
+    "k_units_diff": 11,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.048538,
+     "ci95": [
+      -0.140082,
+      0.045227
+     ],
+     "a_value": 0.816327,
+     "b_value": 0.864865,
+     "p": null,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.048538,
+     "ci95": [
+      -0.140082,
+      0.045227
+     ],
+     "a_value": 0.816327,
+     "b_value": 0.864865,
+     "p": null,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.106417,
+     "ci95": [
+      -0.198059,
+      -0.009812
+     ],
+     "a_value": 0.764331,
+     "b_value": 0.870748,
+     "p": null,
+     "k_units_diff": 19,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.106417,
+     "ci95": [
+      -0.198059,
+      -0.009812
+     ],
+     "a_value": 0.764331,
+     "b_value": 0.870748,
+     "p": null,
+     "k_units_diff": 19,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-G.SB_H3A": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-rules-tools",
+   "b": "gemma4-e4b/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.064865,
+    "ci95": [
+     -0.162954,
+     0.033029
+    ],
+    "a_value": 0.8,
+    "b_value": 0.864865,
+    "p": null,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.028643,
+    "ci95": [
+     -0.120194,
+     0.062774
+    ],
+    "a_value": 0.842105,
+    "b_value": 0.870748,
+    "p": null,
+    "k_units_diff": 9,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.02276,
+     "ci95": [
+      -0.115096,
+      0.068937
+     ],
+     "a_value": 0.842105,
+     "b_value": 0.864865,
+     "p": null,
+     "k_units_diff": 10,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.02276,
+     "ci95": [
+      -0.115096,
+      0.068937
+     ],
+     "a_value": 0.842105,
+     "b_value": 0.864865,
+     "p": null,
+     "k_units_diff": 10,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.070748,
+     "ci95": [
+      -0.168215,
+      0.027058
+     ],
+     "a_value": 0.8,
+     "b_value": 0.870748,
+     "p": null,
+     "k_units_diff": 14,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.070748,
+     "ci95": [
+      -0.168215,
+      0.027058
+     ],
+     "a_value": 0.8,
+     "b_value": 0.870748,
+     "p": null,
+     "k_units_diff": 14,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-G.SB_SELF": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-rules-web",
+   "b": "gemma4-e4b/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.057411,
+    "ci95": [
+     -0.150435,
+     0.03531
+    ],
+    "a_value": 0.807453,
+    "b_value": 0.864865,
+    "p": null,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.015485,
+    "ci95": [
+     -0.101916,
+     0.071647
+    ],
+    "a_value": 0.855263,
+    "b_value": 0.870748,
+    "p": null,
+    "k_units_diff": 8,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.009602,
+     "ci95": [
+      -0.096766,
+      0.078843
+     ],
+     "a_value": 0.855263,
+     "b_value": 0.864865,
+     "p": null,
+     "k_units_diff": 9,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.009602,
+     "ci95": [
+      -0.096766,
+      0.078843
+     ],
+     "a_value": 0.855263,
+     "b_value": 0.864865,
+     "p": null,
+     "k_units_diff": 9,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.063295,
+     "ci95": [
+      -0.155474,
+      0.029681
+     ],
+     "a_value": 0.807453,
+     "b_value": 0.870748,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.063295,
+     "ci95": [
+      -0.155474,
+      0.029681
+     ],
+     "a_value": 0.807453,
+     "b_value": 0.870748,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-C.SA_L0": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-only",
+   "b": "gemma4-e4b-lora/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.00506,
+    "ci95": [
+     -0.121818,
+     0.099915
+    ],
+    "a_value": 0.863905,
+    "b_value": 0.868966,
+    "p": null,
+    "k_units_diff": 18,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.043534,
+    "ci95": [
+     -0.057756,
+     0.133727
+    ],
+    "a_value": 0.9125,
+    "b_value": 0.868966,
+    "p": null,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.043534,
+     "ci95": [
+      -0.057756,
+      0.133727
+     ],
+     "a_value": 0.9125,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.043534,
+     "ci95": [
+      -0.057756,
+      0.133727
+     ],
+     "a_value": 0.9125,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.00506,
+     "ci95": [
+      -0.121818,
+      0.099915
+     ],
+     "a_value": 0.863905,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 18,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.00506,
+     "ci95": [
+      -0.121818,
+      0.099915
+     ],
+     "a_value": 0.863905,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 18,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-C.SA_SELF": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-only-web",
+   "b": "gemma4-e4b-lora/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.134272,
+    "ci95": [
+     -0.284723,
+     0.024167
+    ],
+    "a_value": 0.734694,
+    "b_value": 0.868966,
+    "p": null,
+    "k_units_diff": 21,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.08208,
+    "ci95": [
+     -0.243017,
+     0.081096
+    ],
+    "a_value": 0.786885,
+    "b_value": 0.868966,
+    "p": null,
+    "k_units_diff": 17,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.08208,
+     "ci95": [
+      -0.243017,
+      0.081096
+     ],
+     "a_value": 0.786885,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.08208,
+     "ci95": [
+      -0.243017,
+      0.081096
+     ],
+     "a_value": 0.786885,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.134272,
+     "ci95": [
+      -0.284723,
+      0.024167
+     ],
+     "a_value": 0.734694,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 21,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.134272,
+     "ci95": [
+      -0.284723,
+      0.024167
+     ],
+     "a_value": 0.734694,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 21,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-C.SB_RO": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-rules",
+   "b": "gemma4-e4b-lora/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.104634,
+    "ci95": [
+     -0.194276,
+     -0.008485
+    ],
+    "a_value": 0.764331,
+    "b_value": 0.868966,
+    "p": null,
+    "k_units_diff": 20,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.052639,
+    "ci95": [
+     -0.141845,
+     0.040657
+    ],
+    "a_value": 0.816327,
+    "b_value": 0.868966,
+    "p": null,
+    "k_units_diff": 12,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.052639,
+     "ci95": [
+      -0.141845,
+      0.040657
+     ],
+     "a_value": 0.816327,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.052639,
+     "ci95": [
+      -0.141845,
+      0.040657
+     ],
+     "a_value": 0.816327,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.104634,
+     "ci95": [
+      -0.194276,
+      -0.008485
+     ],
+     "a_value": 0.764331,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 20,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.104634,
+     "ci95": [
+      -0.194276,
+      -0.008485
+     ],
+     "a_value": 0.764331,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 20,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-C.SB_H3A": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-rules-tools",
+   "b": "gemma4-e4b-lora/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.068966,
+    "ci95": [
+     -0.165009,
+     0.029262
+    ],
+    "a_value": 0.8,
+    "b_value": 0.868966,
+    "p": null,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.02686,
+    "ci95": [
+     -0.117369,
+     0.064884
+    ],
+    "a_value": 0.842105,
+    "b_value": 0.868966,
+    "p": null,
+    "k_units_diff": 10,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.02686,
+     "ci95": [
+      -0.117369,
+      0.064884
+     ],
+     "a_value": 0.842105,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 10,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.02686,
+     "ci95": [
+      -0.117369,
+      0.064884
+     ],
+     "a_value": 0.842105,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 10,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.068966,
+     "ci95": [
+      -0.165009,
+      0.029262
+     ],
+     "a_value": 0.8,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.068966,
+     "ci95": [
+      -0.165009,
+      0.029262
+     ],
+     "a_value": 0.8,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-C.SB_SELF": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-rules-web",
+   "b": "gemma4-e4b-lora/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.061512,
+    "ci95": [
+     -0.15173,
+     0.030946
+    ],
+    "a_value": 0.807453,
+    "b_value": 0.868966,
+    "p": null,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.013702,
+    "ci95": [
+     -0.099256,
+     0.074594
+    ],
+    "a_value": 0.855263,
+    "b_value": 0.868966,
+    "p": null,
+    "k_units_diff": 9,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.013702,
+     "ci95": [
+      -0.099256,
+      0.074594
+     ],
+     "a_value": 0.855263,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 9,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.013702,
+     "ci95": [
+      -0.099256,
+      0.074594
+     ],
+     "a_value": 0.855263,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 9,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.061512,
+     "ci95": [
+      -0.15173,
+      0.030946
+     ],
+     "a_value": 0.807453,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 16,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.061512,
+     "ci95": [
+      -0.15173,
+      0.030946
+     ],
+     "a_value": 0.807453,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 16,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-Q.SA_L0": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-only",
+   "b": "qwen4-35b-a3b/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.024984,
+    "ci95": [
+     -0.117942,
+     0.056001
+    ],
+    "a_value": 0.863905,
+    "b_value": 0.888889,
+    "p": null,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.005833,
+    "ci95": [
+     -0.087477,
+     0.083652
+    ],
+    "a_value": 0.9125,
+    "b_value": 0.906667,
+    "p": null,
+    "k_units_diff": 12,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.012346,
+     "ci95": [
+      -0.070734,
+      0.084705
+     ],
+     "a_value": 0.901235,
+     "b_value": 0.888889,
+     "p": null,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.011838,
+     "ci95": [
+      -0.072756,
+      0.084939
+     ],
+     "a_value": 0.9125,
+     "b_value": 0.900662,
+     "p": null,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.030832,
+     "ci95": [
+      -0.131559,
+      0.054566
+     ],
+     "a_value": 0.863905,
+     "b_value": 0.894737,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.032415,
+     "ci95": [
+      -0.135982,
+      0.054351
+     ],
+     "a_value": 0.874251,
+     "b_value": 0.906667,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-Q.SA_SELF": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-only-web",
+   "b": "qwen4-35b-a3b/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.154195,
+    "ci95": [
+     -0.291636,
+     -0.013889
+    ],
+    "a_value": 0.734694,
+    "b_value": 0.888889,
+    "p": null,
+    "k_units_diff": 16,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.119781,
+    "ci95": [
+     -0.269304,
+     0.029987
+    ],
+    "a_value": 0.786885,
+    "b_value": 0.906667,
+    "p": null,
+    "k_units_diff": 14,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.10628,
+     "ci95": [
+      -0.253775,
+      0.038362
+     ],
+     "a_value": 0.782609,
+     "b_value": 0.888889,
+     "p": null,
+     "k_units_diff": 13,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.107852,
+     "ci95": [
+      -0.256241,
+      0.037996
+     ],
+     "a_value": 0.786885,
+     "b_value": 0.894737,
+     "p": null,
+     "k_units_diff": 13,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.165968,
+     "ci95": [
+      -0.306192,
+      -0.02068
+     ],
+     "a_value": 0.734694,
+     "b_value": 0.900662,
+     "p": null,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.168205,
+     "ci95": [
+      -0.309234,
+      -0.021516
+     ],
+     "a_value": 0.738462,
+     "b_value": 0.906667,
+     "p": null,
+     "k_units_diff": 17,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-Q.SB_RO": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-rules",
+   "b": "qwen4-35b-a3b/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.124558,
+    "ci95": [
+     -0.190968,
+     -0.057224
+    ],
+    "a_value": 0.764331,
+    "b_value": 0.888889,
+    "p": null,
+    "k_units_diff": 17,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.09034,
+    "ci95": [
+     -0.162986,
+     -0.020577
+    ],
+    "a_value": 0.816327,
+    "b_value": 0.906667,
+    "p": null,
+    "k_units_diff": 10,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.08352,
+     "ci95": [
+      -0.153732,
+      -0.01626
+     ],
+     "a_value": 0.805369,
+     "b_value": 0.888889,
+     "p": null,
+     "k_units_diff": 10,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.084336,
+     "ci95": [
+      -0.15508,
+      -0.016529
+     ],
+     "a_value": 0.816327,
+     "b_value": 0.900662,
+     "p": null,
+     "k_units_diff": 10,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.130406,
+     "ci95": [
+      -0.202011,
+      -0.060492
+     ],
+     "a_value": 0.764331,
+     "b_value": 0.894737,
+     "p": null,
+     "k_units_diff": 17,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.132473,
+     "ci95": [
+      -0.204363,
+      -0.061688
+     ],
+     "a_value": 0.774194,
+     "b_value": 0.906667,
+     "p": null,
+     "k_units_diff": 17,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-Q.SB_H3A": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-rules-tools",
+   "b": "qwen4-35b-a3b/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.088889,
+    "ci95": [
+     -0.162285,
+     -0.019289
+    ],
+    "a_value": 0.8,
+    "b_value": 0.888889,
+    "p": null,
+    "k_units_diff": 13,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.064561,
+    "ci95": [
+     -0.136364,
+     0.00171
+    ],
+    "a_value": 0.842105,
+    "b_value": 0.906667,
+    "p": null,
+    "k_units_diff": 7,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.052288,
+     "ci95": [
+      -0.121952,
+      0.01353
+     ],
+     "a_value": 0.836601,
+     "b_value": 0.888889,
+     "p": null,
+     "k_units_diff": 8,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.052632,
+     "ci95": [
+      -0.12208,
+      0.013522
+     ],
+     "a_value": 0.842105,
+     "b_value": 0.894737,
+     "p": null,
+     "k_units_diff": 8,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.100662,
+     "ci95": [
+      -0.176539,
+      -0.029632
+     ],
+     "a_value": 0.8,
+     "b_value": 0.900662,
+     "p": null,
+     "k_units_diff": 12,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.101635,
+     "ci95": [
+      -0.178104,
+      -0.030131
+     ],
+     "a_value": 0.805031,
+     "b_value": 0.906667,
+     "p": null,
+     "k_units_diff": 12,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-Q.SB_SELF": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-rules-web",
+   "b": "qwen4-35b-a3b/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.081435,
+    "ci95": [
+     -0.148191,
+     -0.018319
+    ],
+    "a_value": 0.807453,
+    "b_value": 0.888889,
+    "p": null,
+    "k_units_diff": 14,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": -0.051404,
+    "ci95": [
+     -0.120863,
+     0.010047
+    ],
+    "a_value": 0.855263,
+    "b_value": 0.906667,
+    "p": null,
+    "k_units_diff": 6,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": -0.039216,
+     "ci95": [
+      -0.10545,
+      0.021744
+     ],
+     "a_value": 0.849673,
+     "b_value": 0.888889,
+     "p": null,
+     "k_units_diff": 7,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": -0.039474,
+     "ci95": [
+      -0.106061,
+      0.021893
+     ],
+     "a_value": 0.855263,
+     "b_value": 0.894737,
+     "p": null,
+     "k_units_diff": 7,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.093209,
+     "ci95": [
+      -0.163212,
+      -0.028942
+     ],
+     "a_value": 0.807453,
+     "b_value": 0.900662,
+     "p": null,
+     "k_units_diff": 13,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.094167,
+     "ci95": [
+      -0.164708,
+      -0.029364
+     ],
+     "a_value": 0.8125,
+     "b_value": 0.906667,
+     "p": null,
+     "k_units_diff": 13,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-G.SH_VF": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-harness",
+   "b": "gemma4-e4b/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.00306,
+    "ci95": [
+     -0.058066,
+     0.067907
+    ],
+    "a_value": 0.867925,
+    "b_value": 0.864865,
+    "p": null,
+    "k_units_diff": 12,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.043159,
+    "ci95": [
+     0.006729,
+     0.095154
+    ],
+    "a_value": 0.913907,
+    "b_value": 0.870748,
+    "p": null,
+    "k_units_diff": 4,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.049042,
+     "ci95": [
+      0.010801,
+      0.102568
+     ],
+     "a_value": 0.913907,
+     "b_value": 0.864865,
+     "p": null,
+     "k_units_diff": 5,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.049042,
+     "ci95": [
+      0.010801,
+      0.102568
+     ],
+     "a_value": 0.913907,
+     "b_value": 0.864865,
+     "p": null,
+     "k_units_diff": 5,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.002824,
+     "ci95": [
+      -0.063557,
+      0.060363
+     ],
+     "a_value": 0.867925,
+     "b_value": 0.870748,
+     "p": null,
+     "k_units_diff": 11,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.002824,
+     "ci95": [
+      -0.063557,
+      0.060363
+     ],
+     "a_value": 0.867925,
+     "b_value": 0.870748,
+     "p": null,
+     "k_units_diff": 11,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-C.SH_VF": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-harness",
+   "b": "gemma4-e4b-lora/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.001041,
+    "ci95": [
+     -0.061157,
+     0.065163
+    ],
+    "a_value": 0.867925,
+    "b_value": 0.868966,
+    "p": null,
+    "k_units_diff": 11,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.044942,
+    "ci95": [
+     0.00718,
+     0.101145
+    ],
+    "a_value": 0.913907,
+    "b_value": 0.868966,
+    "p": null,
+    "k_units_diff": 4,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.044942,
+     "ci95": [
+      0.00718,
+      0.101145
+     ],
+     "a_value": 0.913907,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 4,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.044942,
+     "ci95": [
+      0.00718,
+      0.101145
+     ],
+     "a_value": 0.913907,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 4,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.001041,
+     "ci95": [
+      -0.061157,
+      0.065163
+     ],
+     "a_value": 0.867925,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 11,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.001041,
+     "ci95": [
+      -0.061157,
+      0.065163
+     ],
+     "a_value": 0.867925,
+     "b_value": 0.868966,
+     "p": null,
+     "k_units_diff": 11,
+     "n_units": 38
+    }
+   }
+  },
+  "X1-Q.SH_VF": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-harness",
+   "b": "qwen4-35b-a3b/table-harness",
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": -0.020964,
+    "ci95": [
+     -0.050265,
+     0.006838
+    ],
+    "a_value": 0.867925,
+    "b_value": 0.888889,
+    "p": null,
+    "k_units_diff": 6,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.007241,
+    "ci95": [
+     0.0,
+     0.026075
+    ],
+    "a_value": 0.913907,
+    "b_value": 0.906667,
+    "p": null,
+    "k_units_diff": 1,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.013072,
+     "ci95": [
+      0.0,
+      0.034975
+     ],
+     "a_value": 0.901961,
+     "b_value": 0.888889,
+     "p": null,
+     "k_units_diff": 2,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.013245,
+     "ci95": [
+      0.0,
+      0.035482
+     ],
+     "a_value": 0.913907,
+     "b_value": 0.900662,
+     "p": null,
+     "k_units_diff": 2,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": -0.026812,
+     "ci95": [
+      -0.057523,
+      0.002726
+     ],
+     "a_value": 0.867925,
+     "b_value": 0.894737,
+     "p": null,
+     "k_units_diff": 7,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": -0.027686,
+     "ci95": [
+      -0.059769,
+      0.002425
+     ],
+     "a_value": 0.878981,
+     "b_value": 0.906667,
+     "p": null,
+     "k_units_diff": 7,
+     "n_units": 38
+    }
+   }
+  },
+  "XLV-SH_VF": {
+   "family": "水準",
+   "test": "level_estimate_only",
+   "a": "claude-sonnet-5-5/table-harness",
+   "b": null,
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.867925,
+    "ci95": [
+     0.794872,
+     0.931219
+    ],
+    "a_value": 0.867925,
+    "p": null,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.913907,
+    "ci95": [
+     0.845238,
+     0.972603
+    ],
+    "a_value": 0.913907,
+    "p": null,
+    "n_units": 38
+   }
+  },
+  "XLV-SA_L0": {
+   "family": "水準",
+   "test": "level_estimate_only",
+   "a": "claude-sonnet-5-5/table-only",
+   "b": null,
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.863905,
+    "ci95": [
+     0.77686,
+     0.935252
+    ],
+    "a_value": 0.863905,
+    "p": null,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.9125,
+    "ci95": [
+     0.836063,
+     0.971429
+    ],
+    "a_value": 0.9125,
+    "p": null,
+    "n_units": 38
+   }
+  },
+  "XLV-SA_SELF": {
+   "family": "水準",
+   "test": "level_estimate_only",
+   "a": "claude-sonnet-5-5/table-only-web",
+   "b": null,
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.734694,
+    "ci95": [
+     0.585152,
+     0.884431
+    ],
+    "a_value": 0.734694,
+    "p": null,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.786885,
+    "ci95": [
+     0.626723,
+     0.934211
+    ],
+    "a_value": 0.786885,
+    "p": null,
+    "n_units": 38
+   }
+  },
+  "XLV-SB_RO": {
+   "family": "水準",
+   "test": "level_estimate_only",
+   "a": "claude-sonnet-5-5/table-rules",
+   "b": null,
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.764331,
+    "ci95": [
+     0.678788,
+     0.847826
+    ],
+    "a_value": 0.764331,
+    "p": null,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.816327,
+    "ci95": [
+     0.730769,
+     0.9
+    ],
+    "a_value": 0.816327,
+    "p": null,
+    "n_units": 38
+   }
+  },
+  "XLV-SB_H3A": {
+   "family": "水準",
+   "test": "level_estimate_only",
+   "a": "claude-sonnet-5-5/table-rules-tools",
+   "b": null,
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.8,
+    "ci95": [
+     0.719421,
+     0.878788
+    ],
+    "a_value": 0.8,
+    "p": null,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.842105,
+    "ci95": [
+     0.761905,
+     0.919359
+    ],
+    "a_value": 0.842105,
+    "p": null,
+    "n_units": 38
+   }
+  },
+  "XLV-SB_SELF": {
+   "family": "水準",
+   "test": "level_estimate_only",
+   "a": "claude-sonnet-5-5/table-rules-web",
+   "b": null,
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.807453,
+    "ci95": [
+     0.724133,
+     0.887419
+    ],
+    "a_value": 0.807453,
+    "p": null,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.855263,
+    "ci95": [
+     0.776471,
+     0.930556
+    ],
+    "a_value": 0.855263,
+    "p": null,
+    "n_units": 38
+   }
+  },
+  "XLV-G_H4": {
+   "family": "水準",
+   "test": "level_estimate_only",
+   "a": "gemma4-e4b/table-harness",
+   "b": null,
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.864865,
+    "ci95": [
+     0.790419,
+     0.931818
+    ],
+    "a_value": 0.864865,
+    "p": null,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.870748,
+    "ci95": [
+     0.796875,
+     0.938462
+    ],
+    "a_value": 0.870748,
+    "p": null,
+    "n_units": 38
+   }
+  },
+  "XLV-C_H4": {
+   "family": "水準",
+   "test": "level_estimate_only",
+   "a": "gemma4-e4b-lora/table-harness",
+   "b": null,
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.868966,
+    "ci95": [
+     0.791043,
+     0.936508
+    ],
+    "a_value": 0.868966,
+    "p": null,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.868966,
+    "ci95": [
+     0.791043,
+     0.936508
+    ],
+    "a_value": 0.868966,
+    "p": null,
+    "n_units": 38
+   }
+  },
+  "XLV-Q_H4": {
+   "family": "水準",
+   "test": "level_estimate_only",
+   "a": "qwen4-35b-a3b/table-harness",
+   "b": null,
+   "guard": "program",
+   "undecidable_as_false_alarm": {
+    "est": 0.888889,
+    "ci95": [
+     0.818182,
+     0.947368
+    ],
+    "a_value": 0.888889,
+    "p": null,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.906667,
+    "ci95": [
+     0.833333,
+     0.966891
+    ],
+    "a_value": 0.906667,
+    "p": null,
+    "n_units": 38
+   }
+  },
+  "X8": {
+   "family": "探索",
+   "test": "difference_estimate_only",
+   "a": "claude-sonnet-5-5/table-rules-web",
+   "b": "claude-sonnet-5-5/table-only-web",
+   "guard": "none",
+   "undecidable_as_false_alarm": {
+    "est": 0.07276,
+    "ci95": [
+     -0.070933,
+     0.214567
+    ],
+    "a_value": 0.807453,
+    "b_value": 0.734694,
+    "p": null,
+    "k_units_diff": 15,
+    "n_units": 38
+   },
+   "undecidable_removed": {
+    "est": 0.068378,
+    "ci95": [
+     -0.084591,
+     0.223823
+    ],
+    "a_value": 0.855263,
+    "b_value": 0.786885,
+    "p": null,
+    "k_units_diff": 13,
+    "n_units": 38
+   },
+   "four_ways": {
+    "a-keep": {
+     "est": 0.082916,
+     "ci95": [
+      -0.060648,
+      0.223778
+     ],
+     "a_value": 0.81761,
+     "b_value": 0.734694,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "a-drop": {
+     "est": 0.093358,
+     "ci95": [
+      -0.060049,
+      0.248293
+     ],
+     "a_value": 0.855263,
+     "b_value": 0.761905,
+     "p": null,
+     "k_units_diff": 15,
+     "n_units": 38
+    },
+    "b-keep": {
+     "est": 0.049559,
+     "ci95": [
+      -0.092166,
+      0.193751
+     ],
+     "a_value": 0.807453,
+     "b_value": 0.757895,
+     "p": null,
+     "k_units_diff": 13,
+     "n_units": 38
+    },
+    "b-drop": {
+     "est": 0.057271,
+     "ci95": [
+      -0.094238,
+      0.215812
+     ],
+     "a_value": 0.844156,
+     "b_value": 0.786885,
+     "p": null,
+     "k_units_diff": 13,
+     "n_units": 38
+    }
+   }
+  }
+ },
+ "hypotheses": {
+  "2-GE-HA": {
+   "family": "二次仮説",
+   "parts": [],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": true
+  },
+  "2-GE-HB": {
+   "family": "二次仮説",
+   "parts": [],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": true
+  },
+  "2-GE-HL": {
+   "family": "二次仮説",
+   "parts": [],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": true
+  },
+  "2-GE-HS5a": {
+   "family": "二次仮説",
+   "parts": [],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": true
+  },
+  "2-GE-HS5b": {
+   "family": "二次仮説",
+   "parts": [],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": true
+  },
+  "2-GE-HW-L0W": {
+   "family": "二次仮説",
+   "parts": [],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": true
+  },
+  "2-GE-HW-ROW": {
+   "family": "二次仮説",
+   "parts": [],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": true
+  },
+  "2-HS5a-Q": {
+   "family": "二次仮説",
+   "parts": [
+    "2-HS5a-Q"
+   ],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": 13,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "2-HS5b-Q": {
+   "family": "二次仮説",
+   "parts": [
+    "2-HS5b-Q"
+   ],
+   "p_for_correction": 0.0002,
+   "p_adjusted": 0.003,
+   "rejected": true,
+   "judgement": "確か",
+   "organizations_with_difference_min": 21,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "2-HW-Q-L0W": {
+   "family": "二次仮説",
+   "parts": [],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": true
+  },
+  "2-HW-Q-ROW": {
+   "family": "二次仮説",
+   "parts": [],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": true
+  },
+  "2-HW-G-L0W": {
+   "family": "二次仮説",
+   "parts": [],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": true
+  },
+  "2-HW-G-ROW": {
+   "family": "二次仮説",
+   "parts": [],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": true
+  },
+  "2-HW-C-L0W": {
+   "family": "二次仮説",
+   "parts": [],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": true
+  },
+  "2-HW-C-ROW": {
+   "family": "二次仮説",
+   "parts": [],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": true
+  },
+  "HA-G": {
+   "family": "主要仮説",
+   "parts": [
+    "HA-G.SA_L0",
+    "HA-G.SA_SELF"
+   ],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "判定できない",
+   "organizations_with_difference_min": 14,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "HB-G": {
+   "family": "主要仮説",
+   "parts": [
+    "HB-G.SB_RO",
+    "HB-G.SB_H3A",
+    "HB-G.SB_SELF"
+   ],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": 8,
+   "below_minimum_organizations": true,
+   "not_run": false
+  },
+  "HL-G": {
+   "family": "主要仮説",
+   "parts": [
+    "HL-G.in"
+   ],
+   "p_for_correction": 0.832117,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "HA-C": {
+   "family": "主要仮説",
+   "parts": [
+    "HA-C.SA_L0",
+    "HA-C.SA_SELF"
+   ],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "判定できない",
+   "organizations_with_difference_min": 15,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "HB-C": {
+   "family": "主要仮説",
+   "parts": [
+    "HB-C.SB_RO",
+    "HB-C.SB_H3A",
+    "HB-C.SB_SELF"
+   ],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": 9,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "HL-C": {
+   "family": "主要仮説",
+   "parts": [
+    "HL-C.in"
+   ],
+   "p_for_correction": 0.794821,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "HA-Q": {
+   "family": "主要仮説",
+   "parts": [
+    "HA-Q.SA_L0",
+    "HA-Q.SA_SELF"
+   ],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "判定できない",
+   "organizations_with_difference_min": 12,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "HB-Q": {
+   "family": "主要仮説",
+   "parts": [
+    "HB-Q.SB_RO",
+    "HB-Q.SB_H3A",
+    "HB-Q.SB_SELF"
+   ],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": 6,
+   "below_minimum_organizations": true,
+   "not_run": false
+  },
+  "HL-Q": {
+   "family": "主要仮説",
+   "parts": [
+    "HL-Q.in"
+   ],
+   "p_for_correction": 0.624638,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "HS1": {
+   "family": "副次仮説",
+   "parts": [
+    "HS1"
+   ],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": 16,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "HS2": {
+   "family": "副次仮説",
+   "parts": [
+    "HS2"
+   ],
+   "p_for_correction": 0.005199,
+   "p_adjusted": 0.017332,
+   "rejected": true,
+   "judgement": "確か",
+   "organizations_with_difference_min": 9,
+   "below_minimum_organizations": false,
+   "not_run": false,
+   "note": "この判定は、結果を見た後の決めを含む（appendix/I-registration-deviations.md の表I-4 の 147・153）"
+  },
+  "HS3": {
+   "family": "副次仮説",
+   "parts": [],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": null,
+   "below_minimum_organizations": false,
+   "not_run": true
+  },
+  "HS5a-G": {
+   "family": "副次仮説",
+   "parts": [
+    "HS5a-G"
+   ],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": 29,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "HS5b-G": {
+   "family": "副次仮説",
+   "parts": [
+    "HS5b-G"
+   ],
+   "p_for_correction": 0.0002,
+   "p_adjusted": 0.001,
+   "rejected": true,
+   "judgement": "確か",
+   "organizations_with_difference_min": 23,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "HS5a-C": {
+   "family": "副次仮説",
+   "parts": [
+    "HS5a-C"
+   ],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "確かとは言えない",
+   "organizations_with_difference_min": 15,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "HS5b-C": {
+   "family": "副次仮説",
+   "parts": [
+    "HS5b-C"
+   ],
+   "p_for_correction": 0.0002,
+   "p_adjusted": 0.001,
+   "rejected": true,
+   "judgement": "確か",
+   "organizations_with_difference_min": 28,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "HD-G": {
+   "family": "副次仮説",
+   "parts": [
+    "HD-G.SA_L0",
+    "HD-G.SA_SELF",
+    "HD-G.SB_RO",
+    "HD-G.SB_H3A",
+    "HD-G.SB_SELF"
+   ],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "判定できない",
+   "organizations_with_difference_min": 8,
+   "below_minimum_organizations": true,
+   "not_run": false
+  },
+  "HD-C": {
+   "family": "副次仮説",
+   "parts": [
+    "HD-C.SA_L0",
+    "HD-C.SA_SELF",
+    "HD-C.SB_RO",
+    "HD-C.SB_H3A",
+    "HD-C.SB_SELF"
+   ],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "判定できない",
+   "organizations_with_difference_min": 9,
+   "below_minimum_organizations": false,
+   "not_run": false
+  },
+  "HD-Q": {
+   "family": "副次仮説",
+   "parts": [
+    "HD-Q.SA_L0",
+    "HD-Q.SA_SELF",
+    "HD-Q.SB_RO",
+    "HD-Q.SB_H3A",
+    "HD-Q.SB_SELF"
+   ],
+   "p_for_correction": 1.0,
+   "p_adjusted": 1.0,
+   "rejected": false,
+   "judgement": "判定できない",
+   "organizations_with_difference_min": 6,
+   "below_minimum_organizations": true,
+   "not_run": false
+  }
+ }
+}

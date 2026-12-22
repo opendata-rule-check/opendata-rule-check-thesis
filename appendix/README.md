@@ -20,4 +20,4 @@
 | S | 限界の全項（v0.89.0 の本文 7.3・7.4 節） | [`S-limitations-full.md`](S-limitations-full.md) |
 | T | 改善の経過（v0.89.0 の本文 6.2 節） | [`T-improvement-history.md`](T-improvement-history.md) |
 
-付録の表の元のデータの置き場は `appendix/data/<付録の字>/` です。
+付録の表の元のデータの file は、今は載せていません。

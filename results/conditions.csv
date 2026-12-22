@@ -1,0 +1,22 @@
+condition,model,model_id,condition_name,role_in_thesis,arm_id,settings_file
+gemma4-e4b/table-only,Gemma 4 E4B,gemma4-e4b-base:q8_0,表のみ,副次仮説,G_L0,code/harness-v4/arms/arms-fin1-gl0.json
+gemma4-e4b/table-rules,Gemma 4 E4B,gemma4-e4b-base:q8_0,表＋規則,副次仮説,G_RO4,code/harness-v4/arms/arms-fin1-gro4.json
+gemma4-e4b/table-harness,Gemma 4 E4B,gemma4-e4b-base:q8_0,表＋ハーネス,主要仮説,G_H4,code/harness-v4/arms/arms-fin1-gh4.json
+gemma4-e4b/table-previous-harness,Gemma 4 E4B,gemma4-e4b-base:q8_0,表＋以前のハーネス,探索,G_H1,code/harness-v4/arms/arms-fin1-gh1.json
+gemma4-e4b/table-intermediate-harness,Gemma 4 E4B,gemma4-e4b-base:q8_0,表＋以前のハーネスと最終版の間の版,本論文に載せていない探索,G_H2,code/harness-v4/arms/arms-fin1-gh2.json
+gemma4-e4b-lora/table-only,Gemma 4 E4B（LoRA 版）,gemma4-e4b-lora-cv3-p4:q8_0,表のみ,副次仮説,C_L0,code/harness-v4/arms/arms-fin1-cl0.json
+gemma4-e4b-lora/table-rules,Gemma 4 E4B（LoRA 版）,gemma4-e4b-lora-cv3-p4:q8_0,表＋規則,副次仮説,C_RO4,code/harness-v4/arms/arms-fin1-cro4.json
+gemma4-e4b-lora/table-harness,Gemma 4 E4B（LoRA 版）,gemma4-e4b-lora-cv3-p4:q8_0,表＋ハーネス,主要仮説,C_H4,code/harness-v4/arms/arms-fin1-ch4.json
+gemma4-e4b-lora/table-previous-harness,Gemma 4 E4B（LoRA 版）,gemma4-e4b-lora-cv3-p4:q8_0,表＋以前のハーネス,探索,C_H1,code/harness-v4/arms/arms-fin1-ch1.json
+qwen4-35b-a3b/table-only,Qwen4-35B-A3B,qwen4:35b-a3b-q4_K_M,表のみ,二次仮説,Q_L0,code/harness-v4/arms/arms-fin1-ql0.json
+qwen4-35b-a3b/table-rules,Qwen4-35B-A3B,qwen4:35b-a3b-q4_K_M,表＋規則,二次仮説,Q_RO4,code/harness-v4/arms/arms-fin1-qro4.json
+qwen4-35b-a3b/table-harness,Qwen4-35B-A3B,qwen4:35b-a3b-q4_K_M,表＋ハーネス,主要仮説,Q_H4,code/harness-v4/arms/arms-fin1-qh4.json
+qwen4-35b-a3b/table-previous-harness,Qwen4-35B-A3B,qwen4:35b-a3b-q4_K_M,表＋以前のハーネス,探索,Q_H1,code/harness-v4/arms/arms-fin1-qh1.json
+gemma4-26b-a4b/table-harness,Gemma 4 26B-A4B,gemma4:26b-a4b-it-qat,表＋ハーネス,探索,B26_H4,code/harness-v4/arms/arms-fin1-b26h4.json
+gemma4-26b-a4b/table-previous-harness,Gemma 4 26B-A4B,gemma4:26b-a4b-it-qat,表＋以前のハーネス,探索,B26_H1,code/harness-v4/arms/arms-fin1-b26h1.json
+claude-sonnet-5-5/table-only,Claude Sonnet 5.5,claude-sonnet-5-5,表のみ,比較群 A,SA_L0,code/harness-v4/arms/arms-fin1-s-run5a-r2.json
+claude-sonnet-5-5/table-only-web,Claude Sonnet 5.5,claude-sonnet-5-5,表のみ＋Web 検索,比較群 A,SA_SELF,code/harness-v4/arms/arms-fin1-s-run5a-r2.json
+claude-sonnet-5-5/table-rules,Claude Sonnet 5.5,claude-sonnet-5-5,表＋規則,比較群 B,SB_RO,code/harness-v4/arms/arms-fin1-s-run5a-r2.json
+claude-sonnet-5-5/table-rules-tools,Claude Sonnet 5.5,claude-sonnet-5-5,表＋規則＋計算の道具,比較群 B,SB_H3A,code/harness-v4/arms/arms-fin1-s-run5a-r2.json
+claude-sonnet-5-5/table-rules-web,Claude Sonnet 5.5,claude-sonnet-5-5,表＋規則＋Web 検索,比較群 B,SB_SELF,code/harness-v4/arms/arms-fin1-s-run5a-r2.json
+claude-sonnet-5-5/table-harness,Claude Sonnet 5.5,claude-sonnet-5-5,表＋ハーネス,副次仮説・探索,SH_VF,code/harness-v4/arms/arms-fin1-shvf-r1.json

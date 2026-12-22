@@ -3,64 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>自治体オープンデータの表の点検と LLM</title>
+<meta name="color-scheme" content="light dark">
+<title>自治体オープンデータの表の誤りの検出と修正</title>
 <style>
-:root{--bg:#fafaf7;--fg:#1d1f21;--muted:#5b6066;--line:#d9dbd6;--card:#ffffff;--accent:#1f5fa8;--warn-bg:#fff6d6;--warn-fg:#6b5300}
-@media (prefers-color-scheme: dark){:root{--bg:#16181a;--fg:#e8e9e6;--muted:#a3a8ad;--line:#33373b;--card:#1e2124;--accent:#7fb0ea;--warn-bg:#3a3214;--warn-fg:#f0d98a}}
+:root{color-scheme:light;--page:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#5c5c5c;--line:#e7e7e7;--axis:#b4b4b4;--accent:#257de0;--accent-ink:#1b64be;--rest:#929292;--ring:rgba(11,11,11,.10);--ok:#006c10;--hover:#f1f5fa}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#a6a6a6;--line:#303030;--axis:#5a5a5a;--accent:#338ced;--accent-ink:#84b9f3;--rest:#7c7c7c;--ring:rgba(255,255,255,.10);--ok:#53c556;--hover:#20262d}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
-main{max-width:52rem;margin:0 auto;padding:2.5rem 1rem 4rem}
-h1{font-size:1.55rem;line-height:1.45;margin:0 0 .5rem}
-h2{font-size:1.15rem;margin:2.2rem 0 .6rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
-p,li{color:var(--fg)}
-.sub{color:var(--muted);margin:0 0 1.2rem}
-.note{background:var(--warn-bg);color:var(--warn-fg);border-radius:.5rem;padding:.7rem 1rem;margin:1rem 0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem;margin:1rem 0}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1rem;text-decoration:none;color:var(--fg)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;line-break:strict}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+main.wide{max-width:64rem}
+header{margin-bottom:2rem}
+.eyebrow{margin:0 0 .5rem;color:var(--ink2);font-size:.9rem}
+h1{font-size:clamp(1.25rem,1rem + 1.2vw,1.65rem);line-height:1.5;margin:0 0 .75rem;text-wrap:pretty}
+h2{font-size:1.15rem;line-height:1.5;margin:0 0 .75rem}
+section{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:1.5rem;margin:0 0 1.25rem}
+p{margin:0 0 .75rem}
+a{color:var(--accent-ink);text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible,.r:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code,pre{font:.9em/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{margin:0;padding:.75rem 1rem;background:var(--page);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:0;font-size:.95rem}
+.note,.scope{color:var(--ink2);font-size:.88rem;line-height:1.75}
+.note{margin:1rem 0 0}
+footer{color:var(--ink2);font-size:.9rem;padding:.5rem 0}
+/* 数の札 */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 .9rem}
+.tile{background:var(--surface);padding:.9rem 1rem;display:flex;flex-direction:column}
+.tl{font-size:.88rem;line-height:1.5}
+.tv{font-size:2.1rem;font-weight:600;line-height:1.35}
+.ts{color:var(--ink2);font-size:.8rem;line-height:1.6}
+/* 答え・読み方 */
+dl{margin:0}
+.qa{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.25rem 1.5rem;padding:.9rem 0;border-top:1px solid var(--line)}
+.qa dt{font-weight:600;font-size:.95rem;line-height:1.65;padding-left:1.5rem;position:relative}
+.qa dt b{position:absolute;left:0;color:var(--ink2);font-weight:600}
+.qa dd{margin:0}
+.see{display:block;color:var(--ink2);font-size:.85rem}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem}
+.terms dt{font-weight:600;font-size:.95rem}
+.terms dd{margin:0;font-size:.92rem;line-height:1.75}
+/* 図 */
+.key{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;color:var(--ink2);font-size:.85rem;margin:0 0 .75rem}
+.key span{display:inline-flex;align-items:center;gap:.45rem}
+.k{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--rest);flex:none}
+.k.on{background:var(--accent)}
+.k.wh{height:0;width:18px;border-top:1.5px solid var(--ink);background:none;border-radius:0}
+.k.rf{height:0;width:18px;border-top:1.5px dashed var(--ink2);background:none;border-radius:0}
+.k.dm{border-radius:50%;width:10px;height:10px;background:var(--accent)}
+.k.ds{border-radius:50%;width:10px;height:10px;background:var(--surface);border:2px solid var(--rest)}
+.chart{--lab:12.5rem;--val:3.6rem;font-size:.9rem;line-height:1.4}
+.gh{font-size:.9rem;font-weight:600;margin:.85rem 0 .15rem;line-height:1.5}
+.plot{position:relative}
+.r{display:grid;grid-template-columns:var(--lab) minmax(0,1fr) var(--val);align-items:stretch;min-height:28px;border-radius:4px;position:relative}
+.r[data-tip]:hover{background:var(--hover)}
+.l{align-self:center;padding-right:.75rem;color:var(--ink)}
+.v{align-self:center;text-align:right;font-variant-numeric:tabular-nums}
+.t{position:relative;display:block}
+.t i{position:absolute;display:block}
+.g{top:0;bottom:0;width:1px;background:var(--line)}
+.g.z{background:var(--axis)}
+.b{left:0;top:50%;height:14px;margin-top:-7px;background:var(--rest);border-radius:0 4px 4px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.b.on{background:var(--accent)}
+.w{top:50%;height:9px;margin-top:-4.5px;border:solid var(--ink);border-width:0 1.5px}
+.w::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px solid var(--ink);margin-top:-.75px}
+.w.m,.w.s{border-width:0;height:0;margin-top:0}
+.w.m::after{border-top:2px solid var(--accent);margin-top:-1px}
+.w.s::after{border-top:2px solid var(--rest);margin-top:-1px}
+.d{top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.d.s{width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--surface);border:2px solid var(--rest)}
+.two{min-height:40px}
+.two .w.m,.two .d.m{top:33%}
+.two .w.s,.two .d.s{top:69%}
+.ax{min-height:24px}
+.ax .t span{position:absolute;top:4px;transform:translateX(-50%);color:var(--ink2);font-size:.8rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.over{position:absolute;inset:0;pointer-events:none;z-index:1}
+.ref{top:0;bottom:0;width:0;border-left:1.5px dashed var(--ink2)}
+.reft{min-height:20px}
+.reft .t span{position:absolute;color:var(--ink2);font-size:.8rem;white-space:nowrap;top:0}
+.reft .rl{padding-right:.35rem}
+.reft .rr{padding-left:.35rem}
+.panels{--gap:2.25rem;display:grid;grid-template-columns:calc((100% - var(--lab) - 2*var(--gap))/3 + var(--lab)) minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+.panels .r{grid-template-columns:var(--lab) minmax(0,1fr)}
+.panels .gh{margin-top:0;padding-left:var(--lab)}
+/* 表 */
+.scroll{overflow-x:auto}
+.scroll.more{box-shadow:inset -14px 0 12px -12px var(--ink2)}
+.scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.swipe{margin:0 0 .35rem;color:var(--ink2);font-size:.85rem}
+.swipe[hidden]{display:none}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.65}
+th,td{border-bottom:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+thead th{color:var(--ink2);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details{margin-top:1rem;border-top:1px solid var(--line);padding-top:.75rem}
+summary{cursor:pointer;color:var(--accent-ink);font-size:.92rem}
+details .scroll{margin-top:.75rem}
+.judge th[scope=row]{font-weight:400;min-width:13rem}
+.judge small{display:block;color:var(--ink2);font-size:.78rem}
+.judge .na{color:var(--ink2)}
+.j{white-space:nowrap}
+.j::before{content:"";display:inline-block;width:.62em;height:.62em;margin-right:.4em;border-radius:50%;border:2px solid var(--rest);vertical-align:.02em}
+.j.ok{font-weight:600}
+.j.ok::before{background:var(--accent);border-color:var(--accent)}
+.j.un::before{border-style:dotted}
+.kv td:first-child{width:42%}
+.lim{min-width:40rem}
+.lim td:first-child{white-space:nowrap;font-weight:600}
+/* 吹き出し */
+#tip{position:fixed;z-index:10;max-width:20rem;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:6px;padding:.5rem .7rem;font-size:.82rem;line-height:1.6;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+#tip b{display:block;font-size:1.05rem}
+#tip span{display:block;color:var(--ink2)}
+/* 入口 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.75rem;margin:0 0 1.25rem}
+.card{display:block;background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:.9rem 1.1rem;text-decoration:none;color:var(--ink)}
 .card:hover{border-color:var(--accent)}
-.card b{display:block;color:var(--accent);margin-bottom:.25rem}
-.card span{color:var(--muted);font-size:.92rem}
-table{border-collapse:collapse;width:100%;font-size:.95rem}
-th,td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
-a{color:var(--accent)}
-footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
+.card b{display:block;color:var(--accent-ink)}
+.card span{display:block;color:var(--ink2);font-size:.9rem;line-height:1.65}
+@media (max-width:52rem){
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panels{grid-template-columns:minmax(0,1fr)}
+.panels .gh{padding-left:0}
+}
+@media (min-width:52.01rem){
+.panels .panel+.panel .r{grid-template-columns:minmax(0,1fr)}
+.panels .panel+.panel .gh{padding-left:0}
+.panels .panel+.panel .l{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0}
+}
+@media (max-width:40rem){
+main{padding:1.5rem .75rem 3rem}
+section{padding:1.1rem .9rem}
+.qa{grid-template-columns:minmax(0,1fr)}
+.terms{grid-template-columns:minmax(0,1fr)}
+.chart{--lab:8.6rem;--val:3rem;font-size:.8rem}
+.l{padding-right:.5rem}
+.reft{display:none}
+.judge th[scope=row]{min-width:9.5rem}
+.tv{font-size:1.8rem}
+}
+caption{text-align:left;font-weight:600;padding:0 .6rem .35rem}
 </style>
 </head>
 <body>
-<main>
+<main class="wide">
+<header>
+<p class="eyebrow">卒業論文 v0.90.3（2026-12-22）</p>
 <h1>自治体オープンデータの表の誤りの検出と修正において、オープンな大規模言語モデルは自作のハーネスによってクローズドなモデルにどこまで近づけるか</h1>
-<p class="sub">卒業研究の論文・結果のダッシュボード・デモの置き場</p>
-<div class="note">版 v0.90.3（2026-12-22）</div>
+</header>
 
-<div class="cards">
-  <a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/thesis/honbun.md"><b>論文 本文</b><span>第1章〜第7章（付録は <code>appendix/</code>）</span></a>
-  <a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/thesis/gaiyou.md"><b>論文 概要</b><span>本文と同じ版の箇条の概要</span></a>
-  <a class="card" href="dashboard/"><b>結果のダッシュボード</b><span>開けた値だけを載せた結果の頁</span></a>
-  <a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/tree/main/demo"><b>デモ</b><span>表の点検の試用の画面と使い方</span></a>
-</div>
+<nav class="cards" aria-label="置き場の一覧">
+<a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/thesis/honbun.md"><b>本文</b><span>卒業論文の全文と図</span></a>
+<a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/thesis/gaiyou.md"><b>概要</b><span>本文の内容を箇条で書いた版</span></a>
+<a class="card" href="dashboard/"><b>結果のダッシュボード</b><span>第5章の値を図と表で見る</span></a>
+<a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/rules/README.md"><b>規則とプロンプト</b><span>国の規則をまとめた規則 v4 と、LLM に渡した文</span></a>
+<a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/code/harness-v4/README.md"><b>ハーネス</b><span>検査プログラムと後処理、実験を実行したプログラム</span></a>
+<a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/eval-data/README.md"><b>評価データ</b><span>公開できる 21 問題の表と正解、38 問題の出典</span></a>
+<a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/results/README.md"><b>結果の値</b><span>表と図の元の値、採点の記録、計算し直す手順</span></a>
+<a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/demo/README.md"><b>デモ</b><span>表の点検から修正と保存までを試す画面</span></a>
+<a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/appendix/README.md"><b>付録</b><span>本文に入れなかった説明と表</span></a>
+</nav>
 
+<section id="purpose">
 <h2>研究の目的</h2>
-<p class="sub">本文 1.3節「目的と研究課題」の写し</p>
 <p>本研究の目的は 3 つである。第一は、4 層の国の規則を一つの規則表にまとめ、原文と照合し、文書どうしの食い違いの扱いを確定することである。第二は、オープンモデル（Gemma 4 E4B、その LoRA による追加学習版、Qwen4-35B-A3B）が自治体の表の誤りを見つけて正しい値に直せる程度を測ることである。第三は、検査プログラム・規則の文・LLM を組み合わせた自作の点検の仕組み（以下、ハーネス）を加えたオープンモデルが、同じ課題と指標でクローズドモデル（Claude Sonnet 5.5）にどこまで近づくかを明らかにすることである。</p>
 <p>この目的を、表1-1 の 4 つの研究課題として確かめる。</p>
-<p>表1-1 研究課題</p>
-<p>| 研究課題 | 問い |</p>
-<p>|---|---|</p>
-<p>| 1 | ハーネスを加えたオープンモデルは、クローズドモデルに表のみを渡した条件（Web で自ら調べさせる条件を含む）と表と規則を渡した条件（計算の道具や自ら調べる道具を併せた条件を含む）の各条件に、修正まで含めた指標でどこまで近づくか。条件によってはより高くなるか |</p>
-<p>| 2 | 何も加えない場合・規則の文を加えた場合・ハーネスを加えた場合の順に成績が高くなるか。この順はクローズドモデルでも成り立つか |</p>
-<p>| 3 | ハーネスのどの部品がどれだけ効くか（探索） |</p>
-<p>| 4 | ハーネスは、決められない値を作ってしまう誤りと誤った修正を減らすか |</p>
-<p>研究課題 1 で「より高い」と結論するのは、事前登録した検定で、同じオープンモデルがクローズドモデルの比較対象の全条件より高いと判定された場合だけである。あわせて、総合 F1 値（4.5節）が「ほぼ 100%」の基準（点推定 0.95 以上かつ 95% 信頼区間の下限 0.90 以上）に届くかを確かめる。規則とハーネスは開発用データと検証用データで改善して v4 で固定し、比較は固定の後に一度だけ開いた確証用データで行った（3.1.4節）。確証用データの誤りは開発用データと同じ作り方で入れたので、結論はこの範囲に限られる。</p>
+<div class="scroll"><table>
+<caption>表1-1 研究課題</caption>
+<thead><tr><th scope="col">研究課題</th><th scope="col">問い</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>ハーネスを加えたオープンモデルは、クローズドモデルに表のみを渡した条件（Web で自ら調べさせる条件を含む）と表と規則を渡した条件（計算の道具や自ら調べる道具を併せた条件を含む）の各条件に、修正まで含めた指標でどこまで近づくか。条件によってはより高くなるか</td></tr>
+<tr><td>2</td><td>何も加えない場合・規則の文を加えた場合・ハーネスを加えた場合の順に成績が高くなるか。この順はクローズドモデルでも成り立つか</td></tr>
+<tr><td>3</td><td>ハーネスのどの部品がどれだけ効くか（探索）</td></tr>
+<tr><td>4</td><td>ハーネスは、決められない値を作ってしまう誤りと誤った修正を減らすか</td></tr>
+</tbody></table></div>
+<p class="note">本文 1.3 節から。</p>
+</section>
 
-<h2>版</h2>
-<table>
-<tr><th>物</th><th>版</th><th>日付</th></tr>
-<tr><td>論文（本文・概要）</td><td>v0.90.3</td><td>2026-12-22</td></tr>
-<tr><td>ダッシュボード</td><td>v89</td><td>2026-12-22</td></tr>
-<tr><td>デモ</td><td>v4.9</td><td>2026-12-22</td></tr>
-</table>
+<section id="result">
+<h2>主な結果</h2>
+<p>ハーネス v4 を組んだときの総合 F1 値は、Gemma 4 E4B で 0.865、その LoRA 版で 0.869、Qwen4-35B-A3B で 0.889 であった。Gemma 4 E4B に表だけを渡したときは 0.210、規則の文を足したときは 0.177 であった。Claude Sonnet 5.5 の 6 つの条件の総合 F1 値は 0.735〜0.868 であった。3 つのオープンモデルの表＋ハーネスと、Sonnet で最も高い表＋ハーネスの条件との差は −0.003〜+0.021 であり、95% 信頼区間はいずれも 0 をまたいだ。事前登録した主要仮説の検定では、オープンモデルが Sonnet の全条件より高いことも、総合 F1 値が 0.95 の基準に届くことも「確か」とは判定されなかった。Sonnet 5.5 の中でも、ハーネス v4 を足すと規則の文だけの場合より総合 F1 値が高く（差 +0.104、95% 信頼区間 +0.041〜+0.170）、副次仮説の検定で「確か」と判定された。これらの結論は、評価データと同じ作り方で入れた誤りの範囲に限られる。あわせて、職員が表を読み込み、モデルを選んで点検から修正と保存までを一つの画面で行うシステムを作った。</p>
+<p class="note">本文の要旨から。総合 F1 値は、誤りのセルを指して正しい値に直した場合と、修正値の決まらない誤りで判断を保留した場合だけを正解とする F1 値です。</p>
+</section>
 
-<h2>デー<p>研究では、全国の地方公共団体と国が公開するオープンデータを用いました（出典: 各地方公共団体・国のオープンデータ）。各データの利用の条件は、それぞれの公開元の利用規約（公共データ利用規約（第1.0版）・政府標準利用規約（第2.0版）・クリエイティブ・コモンズ 表示 4.0 国際 など）によります。評価に使った問題（<code>eval-data/</code>）とデモの見本 1・2（<code>demo/samples/</code>）は、公開元の表の行と列を選び誤りを差し込む加工をした物で、公開元・データセットの名・URL・ライセンスは <a href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/eval-data/sources.csv"><code>eval-data/sources.csv</code></a> にあります。この置き場のプログラムは MIT License（<a href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/LICENSE"><code>LICENSE</code></a>）、この研究で作った文章・表・データは CC BY 4.0、他の人が作った物は元の条件によります（<a href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/DATA-LICENSE.md"><code>DATA-LICENSE.md</code></a>）。</p>の表は架空のデータです。</p>
+<section id="data">
+<h2>データの出典と利用の条件</h2>
+<p>評価データは、地方公共団体が公開した表から行と列を選び、誤りを差し込んだ物です。元の公開元が作った物ではありません。公開元・データセットの名・URL・ライセンスは <a href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/eval-data/sources.csv">eval-data/sources.csv</a> にあります。デモの見本 1・2 はこの評価データの問題で、ほかの見本は架空の表です。</p>
+<p>プログラムは MIT License（<a href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/LICENSE">LICENSE</a>）です。この研究で作った文章・表・データは CC BY 4.0 で、他の人が作った物は元の条件によります（<a href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/DATA-LICENSE.md">DATA-LICENSE.md</a>）。</p>
+</section>
 
 <footer><a href="https://github.com/opendata-rule-check/opendata-rule-check-thesis">GitHub の置き場</a></footer>
 </main>
