@@ -121,9 +121,9 @@ code/harness-v4/machine-check/research/opendata-survey/tools/conformance/profile
 code/harness-v4/machine-check/research/opendata-survey/tools/conformance/readers.py	30a7-69fd-6d00-7d1f	454f-ed85-1237-4009	注と docstring を外した
 code/harness-v4/machine-check/research/opendata-survey/tools/conformance/schema_index.py	fcb3-73ed-4f65-7d7b	0dc1-a8a4-a5fb-24c0	注と docstring を外した
 code/harness-v4/parts-v1/bin/rf253_full_v1.py	8503-0f4d-2361-4c40	ddea-2fe6-9b2a-1893	注と docstring を外した・家の path を repo の根からの相対に替えた
-code/harness-v4/parts-v1/bin/rf253_smoke.py	c604-7896-0529-b1ae	997c-f4ec-230f-be7b	注と docstring を外した
+code/harness-v4/parts-v1/bin/rf253_smoke.py	c604-7896-0529-b1ae	48cc-e36b-db21-ac91	注と docstring を外した・部品の置き場の path を、この置き場の並びに替えた
 code/harness-v4/parts-v1/full_v1.py	7932-d924-4c78-338d	0eab-e315-bca7-35e2	注と docstring を外した・家の path を repo の根からの相対に替えた
-code/harness-v4/parts-v2/bin/rf229_smoke.py	3309-8d7d-ecf6-2a42	f7ec-4b36-4764-59e2	注と docstring を外した
+code/harness-v4/parts-v2/bin/rf229_smoke.py	3309-8d7d-ecf6-2a42	fed8-838e-b52e-d4a5	注と docstring を外した・部品の置き場の path を、この置き場の並びに替えた
 code/harness-v4/parts-v2/combine_rk.py	4e61-cc43-df17-b3d5	613b-58ab-7d2d-6262	注と docstring を外した・家の path を repo の根からの相対に替えた
 code/harness-v4/parts-v2/full_v2.py	4190-8d73-b16e-f9a1	0429-2455-4d33-aaa5	注と docstring を外した
 code/harness-v4/parts-v2/l3p-rules-v2.csv	30cf-c90f-7600-f5ee	30cf-c90f-7600-f5ee	替えていない

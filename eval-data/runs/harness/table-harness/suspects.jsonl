@@ -1,0 +1,9 @@
+{"problem": "P15", "row": 3, "column": "経度", "code": "R2-SUSPECT-LATLON", "reason": "塊の中央から遠い", "value": null}
+{"problem": "P27", "row": 5, "column": "経度", "code": "R2-SUSPECT-LATLON", "reason": "塊の中央から遠い", "value": null}
+{"problem": "P32", "row": 5, "column": "所在地_連結表記", "code": "R2-SUSPECT-ADDR-HYPHEN", "reason": "番地の数字の間が半角ハイフンでない（列のほかの行は半角）", "value": "田川市川宮1645-2"}
+{"problem": "P35", "row": 1, "column": "名称_カナ", "code": "R2-SUSPECT-KANA", "reason": "同じカナが別の名称に付く", "value": null}
+{"problem": "P35", "row": 5, "column": "名称_カナ", "code": "R2-SUSPECT-KANA", "reason": "同じカナが別の名称に付く", "value": null}
+{"problem": "P35", "row": 6, "column": "名称_カナ", "code": "R2-SUSPECT-KANA", "reason": "同じカナが別の名称に付く", "value": null}
+{"problem": "P35", "row": 10, "column": "名称_カナ", "code": "R2-SUSPECT-KANA", "reason": "同じカナが別の名称に付く", "value": null}
+{"problem": "P35", "row": 11, "column": "名称_カナ", "code": "R2-SUSPECT-KANA", "reason": "同じカナが別の名称に付く", "value": null}
+{"problem": "P35", "row": 12, "column": "名称_カナ", "code": "R2-SUSPECT-KANA", "reason": "同じカナが別の名称に付く", "value": null}

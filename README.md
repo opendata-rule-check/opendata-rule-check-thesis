@@ -43,19 +43,20 @@
 | 4.2 節 | [rules/prompts/](rules/prompts/README.md) | 表のみ・表＋規則・表＋ハーネスのプロンプト |
 | 4.2 節 | [code/harness-v4/prompts-sonnet-tools/](code/harness-v4/prompts-sonnet-tools/) | Sonnet に Web 検索か計算の道具を渡した 3 条件のプロンプト |
 | 4.4 節 | [eval-data/](eval-data/README.md) | 確証用データ 38 問題のうち、元の表を再配布できる 21 問題の表と正解。元の表の出典は 38 問題の全部 |
+| 4.4 節 | [code/eval-data/](code/eval-data/README.md) | 評価データを作ったプログラム |
 | 4.6 節 | [registration/](registration/README.md) | 事前登録の要約 |
 | 4.6 節 | [appendix/I-registration-deviations.md](appendix/I-registration-deviations.md) | 事前登録からの逸脱の全部 |
-| 第5章 | [eval-data/runs/](eval-data/runs/README.md) | 公開の 21 問題での、問題ごとの結果の数 |
+| 第5章 | [eval-data/runs/](eval-data/runs/README.md) | 公開の 21 問題での、送ったプロンプト・応答・検査プログラムの結果 |
 | 第5章 | [results/](results/README.md) | 表と図の元の値と、38 問題の全部の採点の記録 |
+| 6.2 節 | [results/sensitivity/](results/README.md#数え方を替えた時の値) | ID が空の誤りの扱いを替えた時の値（結果を見た後の数えで、判定には使わない） |
 | 第5章 | [code/analysis/](code/analysis/README.md) | 信頼区間・検定・表と図の値を計算するプログラム |
 | 6.3 節 | [appendix/S-limitations-full.md](appendix/S-limitations-full.md) | 限界の全項 |
+| 3.1 節・付録 K | [code/national-check/](code/national-check/README.md) | 全国の公開データの表を国の規則で照らした道具の案内 |
 | 全体 | [appendix/](appendix/README.md) | 本文に入れなかった説明と表 |
+| 全体 | [appendix/data/](appendix/data/README.md) | 付録の表の元のデータ |
 
 次の物は、まだ置いていません。
 
-- 各条件に送ったプロンプトと応答の記録（本文 4.7 節の表4-10 の `eval-data/runs/`）
-- 評価データを作ったプログラム（同 `code/eval-data/`）
-- 全国の公開データを国の規則で照らしたプログラム（`code/national-check/`。部品は `demo/research/opendata-survey/tools/` にあります）
 - 事前登録の文書の本体とハッシュ値の表（本文 4.7 節の表4-10 の `registration/`）。ハッシュ値の一部は [appendix/Q-freeze-reproduction.md](appendix/Q-freeze-reproduction.md) にあります
 
 確証用データの残りの 17 問題は、表と正解を置かず、出典だけを載せています。理由は [eval-data/README.md](eval-data/README.md#載せた範囲) にあります。

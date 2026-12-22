@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "v1"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import full_v1
 
 sp, lp = full_v1.sp, full_v1.lp

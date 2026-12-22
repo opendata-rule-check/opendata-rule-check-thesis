@@ -1,0 +1,22 @@
+condition,model_id,route,temperature,top_p,top_k,min_p,presence_penalty,repeat_penalty,reasoning_mode,effort,context_length,max_output_tokens,random_seed,tools
+gemma4-e4b/table-only,gemma4-e4b-base:q8_0,Ollama,1.0,0.95,64,0.0,0.0,1.0,on,,24576,17000,20261021,
+gemma4-e4b/table-rules,gemma4-e4b-base:q8_0,Ollama,1.0,0.95,64,0.0,0.0,1.0,on,,24576,17000,20261021,
+gemma4-e4b/table-harness,gemma4-e4b-base:q8_0,Ollama,1.0,0.95,64,0.0,0.0,1.0,on,,24576,17000,20261021,
+gemma4-e4b/table-previous-harness,gemma4-e4b-base:q8_0,Ollama,1.0,0.95,64,0.0,0.0,1.0,on,,24576,17000,20261021,
+gemma4-e4b/table-intermediate-harness,gemma4-e4b-base:q8_0,Ollama,1.0,0.95,64,0.0,0.0,1.0,on,,24576,17000,20261021,
+gemma4-e4b-lora/table-only,gemma4-e4b-lora-cv3-p4:q8_0,Ollama,1.0,0.95,64,0.0,0.0,1.0,on,,24576,17000,20261021,
+gemma4-e4b-lora/table-rules,gemma4-e4b-lora-cv3-p4:q8_0,Ollama,1.0,0.95,64,0.0,0.0,1.0,on,,24576,17000,20261021,
+gemma4-e4b-lora/table-harness,gemma4-e4b-lora-cv3-p4:q8_0,Ollama,1.0,0.95,64,0.0,0.0,1.0,on,,24576,17000,20261021,
+gemma4-e4b-lora/table-previous-harness,gemma4-e4b-lora-cv3-p4:q8_0,Ollama,1.0,0.95,64,0.0,0.0,1.0,on,,24576,17000,20261021,
+qwen4-35b-a3b/table-only,qwen4:35b-a3b-q4_K_M,Ollama,1.0,0.95,20,0.0,1.5,1.0,on,,24576,34000,20261021,
+qwen4-35b-a3b/table-rules,qwen4:35b-a3b-q4_K_M,Ollama,1.0,0.95,20,0.0,1.5,1.0,on,,24576,34000,20261021,
+qwen4-35b-a3b/table-harness,qwen4:35b-a3b-q4_K_M,Ollama,1.0,0.95,20,0.0,1.5,1.0,on,,24576,34000,20261021,
+qwen4-35b-a3b/table-previous-harness,qwen4:35b-a3b-q4_K_M,Ollama,1.0,0.95,20,0.0,1.5,1.0,on,,24576,34000,20261021,
+gemma4-26b-a4b/table-harness,gemma4:26b-a4b-it-qat,Ollama,1.0,0.95,64,0.0,0.0,1.0,on,,24576,17000,20261021,
+gemma4-26b-a4b/table-previous-harness,gemma4:26b-a4b-it-qat,Ollama,1.0,0.95,64,0.0,0.0,1.0,on,,24576,17000,20261021,
+claude-sonnet-5-5/table-only,claude-sonnet-5-5,Claude Agent SDK,,,,,,,adaptive,high,,17000,,
+claude-sonnet-5-5/table-only-web,claude-sonnet-5-5,Claude Agent SDK,,,,,,,adaptive,high,,17000,,Read・Glob・Grep・Bash・WebSearch・WebFetch
+claude-sonnet-5-5/table-rules,claude-sonnet-5-5,Claude Code CLI,,,,,,,提供元の既定,high,,17000,,
+claude-sonnet-5-5/table-rules-tools,claude-sonnet-5-5,Claude Agent SDK,,,,,,,adaptive,high,,17000,,Read・Glob・Grep・Bash
+claude-sonnet-5-5/table-rules-web,claude-sonnet-5-5,Claude Agent SDK,,,,,,,adaptive,high,,17000,,Read・Glob・Grep・Bash・WebSearch・WebFetch
+claude-sonnet-5-5/table-harness,claude-sonnet-5-5,Claude Code CLI,,,,,,,提供元の既定,high,,17000,,

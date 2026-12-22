@@ -1,0 +1,7 @@
+model,run,questions,correct,unique_questions,unique_correct,ambiguous_questions,ambiguous_correct
+qwen3:4b,1,100,42,44,24,56,18
+qwen3:4b,2,100,57,44,35,56,22
+qwen3:4b,3,100,66,44,36,56,30
+qwen3:30b-a3b,1,100,64,44,39,56,25
+qwen3:30b-a3b,2,100,54,44,28,56,26
+qwen3:30b-a3b,3,100,69,44,44,56,25

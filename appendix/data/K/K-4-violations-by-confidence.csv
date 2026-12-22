@@ -1,0 +1,48 @@
+subset,rank,code,label,files,share
+all,1,M-REQUIRED-MISSING,必須項目の列が無い,46708,0.7432
+all,2,F-FULLWIDTH-ALNUM,英数字が全角,28734,0.4572
+all,3,S-FIELD-NEWLINE,セル内の改行,8998,0.1432
+all,4,F-ENV-CHAR,機種依存文字（①・㈱・Ⅱ 等）,5036,0.0801
+all,5,F-HALFWIDTH-KANA,半角カタカナ,4276,0.068
+all,6,F-DATE-SLASH,日付が YYYY/MM/DD（定義書A・C・D の表。B の表では月日の0埋めが無いもの）,3419,0.0544
+all,7,F-VOCAB-TEXT,統制語彙にない値（意味の判断が要る）,2546,0.0405
+all,8,F-NUMBER-TEXT,数値の列に数値でない文,2386,0.038
+high+medium,1,F-FULLWIDTH-ALNUM,英数字が全角,11170,0.5223
+high+medium,2,M-REQUIRED-MISSING,必須項目の列が無い,6325,0.2958
+high+medium,3,F-DATE-SLASH,日付が YYYY/MM/DD（定義書A・C・D の表。B の表では月日の0埋めが無いもの）,3240,0.1515
+high+medium,4,F-VOCAB-TEXT,統制語彙にない値（意味の判断が要る）,2448,0.1145
+high+medium,5,S-FIELD-NEWLINE,セル内の改行,2413,0.1128
+high+medium,6,F-ENV-CHAR,機種依存文字（①・㈱・Ⅱ 等）,2336,0.1092
+high+medium,7,F-HALFWIDTH-KANA,半角カタカナ,2299,0.1075
+high+medium,8,F-TIME,時刻が hh:mm でない（0埋め・24時間）,1554,0.0727
+high,1,F-FULLWIDTH-ALNUM,英数字が全角,8343,0.4971
+high,2,M-REQUIRED-MISSING,必須項目の列が無い,3334,0.1986
+high,3,F-DATE-SLASH,日付が YYYY/MM/DD（定義書A・C・D の表。B の表では月日の0埋めが無いもの）,2900,0.1728
+high,4,F-VOCAB-TEXT,統制語彙にない値（意味の判断が要る）,2297,0.1369
+high,5,S-FIELD-NEWLINE,セル内の改行,1782,0.1062
+high,6,F-ENV-CHAR,機種依存文字（①・㈱・Ⅱ 等）,1589,0.0947
+high,7,F-HALFWIDTH-KANA,半角カタカナ,1577,0.094
+high,8,F-TIME,時刻が hh:mm でない（0埋め・24時間）,1478,0.0881
+low,1,M-REQUIRED-MISSING,必須項目の列が無い,40383,0.974
+low,2,F-FULLWIDTH-ALNUM,英数字が全角,17564,0.4236
+low,3,S-FIELD-NEWLINE,セル内の改行,6585,0.1588
+low,4,F-ENV-CHAR,機種依存文字（①・㈱・Ⅱ 等）,2700,0.0651
+low,5,F-HALFWIDTH-KANA,半角カタカナ,1977,0.0477
+low,6,V-WAREKI-ONLY,和暦だけ（西暦が無い）,870,0.021
+low,7,F-NUMBER-TEXT,数値の列に数値でない文,838,0.0202
+low,8,F-LGCODE-5DIGIT,団体コードが5桁（検査数字なし。計算で足せる）,504,0.0122
+low-nonstd-form,1,M-REQUIRED-MISSING,必須項目の列が無い,29581,1.0
+low-nonstd-form,2,F-FULLWIDTH-ALNUM,英数字が全角,10698,0.3617
+low-nonstd-form,3,S-FIELD-NEWLINE,セル内の改行,4179,0.1413
+low-nonstd-form,4,F-ENV-CHAR,機種依存文字（①・㈱・Ⅱ 等）,1168,0.0395
+low-nonstd-form,5,F-HALFWIDTH-KANA,半角カタカナ,700,0.0237
+low-nonstd-form,6,V-WAREKI-ONLY,和暦だけ（西暦が無い）,458,0.0155
+low-nonstd-form,7,V-ERA-MIX,和暦と西暦の混在,132,0.0045
+low-other,1,M-REQUIRED-MISSING,必須項目の列が無い,10802,0.9092
+low-other,2,F-FULLWIDTH-ALNUM,英数字が全角,6866,0.5779
+low-other,3,S-FIELD-NEWLINE,セル内の改行,2406,0.2025
+low-other,4,F-ENV-CHAR,機種依存文字（①・㈱・Ⅱ 等）,1532,0.1289
+low-other,5,F-HALFWIDTH-KANA,半角カタカナ,1277,0.1075
+low-other,6,F-NUMBER-TEXT,数値の列に数値でない文,838,0.0705
+low-other,7,F-LGCODE-5DIGIT,団体コードが5桁（検査数字なし。計算で足せる）,504,0.0424
+low-other,8,V-WAREKI-ONLY,和暦だけ（西暦が無い）,412,0.0347

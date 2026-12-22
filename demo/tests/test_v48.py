@@ -75,6 +75,8 @@ import re as _re
 import urllib.error
 KITAI = _re.compile(r"機体|スペック|込み具合|性能の都合")
 PARTS = _re.compile(r"メモリ|RAM|GiB|\d\s*GB|VRAM")
+DATA_SETS = ("DEV-quick 30", "DEV-in 91", "VAL-in 77", "FIN-in 38", "E-in 168", "E-in の 1 区画 42")      # 画面が持つデータの組の名（組の名はこのどれかで始まる）
+OTHER_SETS = r"(?<![A-Za-z])(?:E|DEV|VAL|FIN)-(?!(?:in|quick)(?![a-z]))[a-z]+|分布の(?!中)|(?:DEV|VAL|FIN)[ ・]\d+|\d{3,} ?問"      # DATA_SETS に無い組の名の形
 
 def data_urls():
     urls = ["/", "/api/meta", "/api/status", "/api/records", "/api/active", "/api/last", "/api/bundle"]
@@ -644,10 +646,10 @@ def flow_v40(pg, tag):
     if R40:
         want = list(dict.fromkeys(f"{c['data']}|{c['n']}" for c in R40["conds"]))
         import re
-        OOD = re.compile(r"FIN-out|VAL-out|E-out|DEV-out|分布の外|VAL 137|DEV 54|DEV 60|FIN 78|FIN・78 問題|137 問")
-        check(f"{tag} v4.0 精度の順位: 選べるデータの組＝順位の data の組（DEV-quick 30 は在り・分布の外と論文に無い中外の混ざる組は無い）",
-              opts == want and not any(OOD.search(c["id"] + " " + c["dist"]) for c in R40["conds"]) and any(o.startswith("DEV-quick 30|") for o in opts)
-              and not any(OOD.search(o) or "外" in o for o in opts), f"{len(opts)} 組")
+        other = re.compile(OTHER_SETS)
+        check(f"{tag} v4.0 精度の順位: 選べるデータの組＝順位の data の組（DEV-quick 30 は在り・DATA_SETS に無い組は無い）",
+              opts == want and not any(other.search(c["id"] + " " + c["dist"]) or not c["data"].startswith(DATA_SETS) for c in R40["conds"]) and any(o.startswith("DEV-quick 30|") for o in opts)
+              and all(o.startswith(DATA_SETS) and not other.search(o) for o in opts), f"{len(opts)} 組")
         for end, guard in (("L", "あり"), ("U", "あり"), ("L", "なし")):
             pg.select_option("#ezRkEnd", end)
             pg.select_option("#ezRkGuard", guard)
@@ -662,8 +664,8 @@ def flow_v40(pg, tag):
             S = json.loads(src.read_text(encoding="utf-8"))
             same = all(any(s["id"] == c["id"] and s["items"] == c["items"] for s in S["conds"]) for c in R40["conds"])
             kept = {c["id"] for c in R40["conds"]}
-            check(f"{tag} v4.0 順位の data は元（頁 v76 の data）の値と項ごとに同じ・外したのは公開の束と同じ則に当たる組だけ（当たる組は全部外した）",
-                  same and all(bool(OOD.search(s["id"] + " " + s["dist"])) == (s["id"] not in kept) for s in S["conds"]),
+            check(f"{tag} v4.0 順位の data は元（頁 v76 の data）の値と項ごとに同じ・組は DATA_SETS の物だけ",
+                  same and all(bool(other.search(s["id"] + " " + s["dist"])) == (s["id"] not in kept) for s in S["conds"]),
                   f"写した {len(R40['conds'])}・元 {len(S['conds'])}")
     pg.click("#ezPane-rank [data-sortk='model']")
     pg.wait_for_timeout(150)
@@ -834,9 +836,9 @@ def flow_v41(pg, tag):
     dt = pg.evaluate("() => document.getElementById('ezDemo').innerText")
     check(f"{tag} v4.1 デモ用の窓にも使わない語が無い・7 桁以上の数字が無い", not BAD.search(dt) and not re.search(r"\d{7,}", dt))
     page_txt = urllib.request.urlopen(BASE + "/", timeout=20).read().decode("utf-8")
-    OOD = re.compile(r"FIN-out|VAL-out|E-out|DEV-out|分布の外|VAL 137|DEV 54|DEV 60|FIN 78")
-    check(f"{tag} v4.1 頁（埋めた順位の data を含む）に外した組の名・dropped が無い（画面が使う鍵だけを埋めた）", not OOD.search(page_txt) and '"dropped"' not in page_txt
-          and pg.evaluate("() => Object.keys(EZ_RANKS).join(',')") == "source,models,conds", str(OOD.findall(page_txt)[:3]))
+    other = re.compile(OTHER_SETS)
+    check(f"{tag} v4.1 頁（埋めた順位の data を含む）にDATA_SETS に無い組の名・dropped が無い（画面が使う鍵だけを埋めた）", not other.search(page_txt) and '"dropped"' not in page_txt
+          and pg.evaluate("() => Object.keys(EZ_RANKS).join(',')") == "source,models,conds", str(other.findall(page_txt)[:3]))
     pg.click("#ezDemoClose")
     pg.wait_for_timeout(200)
     for w, h in ((1280, 800), (1920, 1080)):
@@ -1297,7 +1299,7 @@ def flow_v44(pg, tag):
     ""
     errs = []
     pg.on("pageerror", lambda ex: errs.append("pageerror: " + str(ex)[:200]))
-    BANNED = _re.compile(r"有意|差がある|上回|筆者|行っていない|同等|並んだ|分布の外|FIN-out|VAL-out")
+    BANNED = _re.compile(r"有意|差がある|上回|筆者|行っていない|同等|並んだ|" + OTHER_SETS)
     LINES_JS = """() => [...document.querySelectorAll('#ez42Band .ez-btn')].filter(b => b.getClientRects().length).map(b => { const r = document.createRange(); r.selectNodeContents(b);
       const tops = new Set([...r.getClientRects()].map(x => Math.round(x.top))); return [b.id, tops.size]; })"""
     for (w, h) in ((1280, 720), (1024, 600)):
@@ -1344,7 +1346,7 @@ def flow_v44(pg, tag):
         check(f"{t} v4.4 H5 保存した後の知らせは保存の釦のすぐ下に出る（画面の中）", bool(sv) and "保存しました" in sv["t"] and sv["below"] and sv["inView"], str(sv))
         vis = pg.evaluate("() => document.body.innerText")
         bad = sorted(set(BANNED.findall(vis)))
-        check(f"{t} v4.4 画面の字に使わない語が無い（有意・差がある・上回・筆者・行っていない・同等・並んだ・分布の外・FIN-out・VAL-out）", not bad, str(bad))
+        check(f"{t} v4.4 画面の字に使わない語が無い（有意・差がある・上回・筆者・行っていない・同等・並んだ・DATA_SETS に無い組の名）", not bad, str(bad))
         sp = pg.evaluate("() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1")
         check(f"{t} v4.4 頁全体が横にはみ出さない", sp)
     srcs = ((HERE / "ez44.js").read_text(encoding="utf-8") + (HERE / "ez44.css").read_text(encoding="utf-8")) if (HERE / "ez44.js").exists() else ""
@@ -1383,7 +1385,7 @@ def flow_v45(pg, tag):
     errs = []
     pg.on("pageerror", lambda ex: errs.append("pageerror: " + str(ex)[:200]))
     pg.on("console", lambda m: errs.append("console: " + m.text[:200]) if m.type == "error" else None)
-    BANNED = _re.compile(r"有意|差がある|上回|筆者|行っていない|同等|並んだ|分布の外|FIN-out|VAL-out")
+    BANNED = _re.compile(r"有意|差がある|上回|筆者|行っていない|同等|並んだ|" + OTHER_SETS)
     GEO = """() => { const b = id => { const e = document.getElementById(id); if (!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return {t: Math.round(r.top + scrollY), b: Math.round(r.bottom + scrollY), h: Math.round(r.height), w: Math.round(r.width)}; };
       const g = document.querySelector('#v-easy .ez-grid').getBoundingClientRect(); return {dr: b('ez41Dr'), bar: b('ez41Bar'), grid: Math.round(g.top + scrollY), y: Math.round(scrollY), H: innerHeight, pos: getComputedStyle(document.getElementById('ez41Dr')).position}; }"""
     W1 = lambda sel: f"() => {{ const e = document.querySelector({sel!r}); return e ? Math.round(e.getBoundingClientRect().width) : -1; }}"
@@ -1659,7 +1661,7 @@ def flow_v46(pg, tag):
     errs = []
     pg.on("pageerror", lambda ex: errs.append("pageerror: " + str(ex)[:200]))
     pg.on("console", lambda m: errs.append("console: " + m.text[:200]) if m.type == "error" else None)
-    BANNED = _re.compile(r"有意|差がある|上回|筆者|行っていない|同等|並んだ|分布の外|FIN-out|VAL-out")
+    BANNED = _re.compile(r"有意|差がある|上回|筆者|行っていない|同等|並んだ|" + OTHER_SETS)
     D46 = lambda s: _re.sub(r"\d+", "#", s)
     inv = json.loads((HERE / "tests" / "INVENTORY-v45.json").read_text(encoding="utf-8"))
     got = {"settings": {}, "body": {}}
@@ -2269,7 +2271,7 @@ def flow_v47(pg, tag):
     pg.click("#ezDemoClose")
     pg.wait_for_timeout(400)
     opened(False)
-    flow_dm15_own(pg, tag)
+    flow_v46_own(pg, tag)
 
     miss_items, bad_def, miss_txt, n_items, n_txt = [], [], [], 0, 0
     for part in ("settings", "body"):
@@ -2323,7 +2325,7 @@ TOILET = ("全国地方公共団体コード,ID,名称,名称_カナ,住所,緯�
           "999999,4,架空図書館前トイレ,カクウトショカンマエトイレ,架空県架空市文町4-2,139.7701,35.6840,03-0000-0004\n"
           "999999,5,架空体育館トイレ,カクウタイイクカントイレ,架空県架空市運町5-8,35.6852,139.7715,03-0000-0005\n")
 
-def flow_dm15_own(pg, tag):
+def flow_v46_own(pg, tag):
     ""
     import time as _t
     for _ in range(120):
@@ -2400,7 +2402,7 @@ def flow_dm15_own(pg, tag):
     want[e2[4] - 1] = "131016"
     check(f"{tag} H2 保存した CSV: 自分で入れた値が入り、ほかの団体コードは今の値のまま（6 けたでない案は入っていない）", vals == want, str(vals))
 
-def flow_dm16(pg, tag):
+def flow_v47b(pg, tag):
     ""
     import time as _t
     errs = []
@@ -2756,7 +2758,7 @@ def flow_v48(pg, tag):
 NEW47 = {"v47", "v47b", "v48"}
 with sync_playwright() as p:
     br = p.chromium.launch(channel="chrome", headless=True)
-    for fn, tag in ((flow_main, "w1280-light"), (flow_compare, "w1600-dark"), (flow_v40, "v40"), (flow_v41, "v41"), (flow_v411, "v411"), (flow_v42, "v42"), (flow_v43, "v43"), (flow_v44, "v44"), (flow_v45, "v45"), (flow_v46, "v46"), (flow_keys, "keys"), (flow_v47, "v47"), (flow_dm16, "v47b"), (flow_v48, "v48")):
+    for fn, tag in ((flow_main, "w1280-light"), (flow_compare, "w1600-dark"), (flow_v40, "v40"), (flow_v41, "v41"), (flow_v411, "v411"), (flow_v42, "v42"), (flow_v43, "v43"), (flow_v44, "v44"), (flow_v45, "v45"), (flow_v46, "v46"), (flow_keys, "keys"), (flow_v47, "v47"), (flow_v47b, "v47b"), (flow_v48, "v48")):
         if __import__("os").environ.get("TEST_ONLY") and tag not in __import__("os").environ["TEST_ONLY"].split(","):
             continue
         ctx = br.new_context(accept_downloads=True)

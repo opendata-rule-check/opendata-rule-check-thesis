@@ -1,0 +1,5 @@
+file	実行した版の md5（頭 16 字）	この置き場の写しの md5（頭 16 字）
+build_evalset.py	37c9-868c-bf51-875f	4418-3c12-a81d-570b
+inject.py	4623-ee99-1871-87b3	a9a6-5b72-3c50-1ff5
+schema.py	7b7d-64bd-f518-cf56	6073-d7ba-576b-ec33
+make_seed.py	fc41-39fa-92ff-6689	c2a9-54b1-684a-1c9b

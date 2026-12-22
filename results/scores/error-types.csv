@@ -1,0 +1,26 @@
+error_type,name,kind,how_it_is_made,layer,count_in_38_problems
+F-FULLWIDTH-ALNUM,英数字が全角,error,値の英数字を全角にする,1,14
+S-FIELD-NEWLINE,セル内の改行,error,値の途中に改行を入れる,1,2
+F-ENV-CHAR,機種依存文字,error,1 桁の数字を丸数字にする（例: 1 → ①）,1,2
+F-HALFWIDTH-KANA,半角カタカナ,error,全角のカタカナを半角にする,1,2
+F-DATE-SLASH,日付の区切りがスラッシュ,error,2026-03-31 を 2026/03/31 か 2026/3/31 にする,1,2
+F-DATE-WAREKI,日付が和暦,error,西暦の日付を和暦にする,1,2
+F-NUMBER,数値に桁区切りか単位,error,"1000 を 1,000 にするか、人・世帯を付ける",1,2
+F-NUMBER-TEXT,数値の列に数でない文,error,数の前に「約」を付ける,1,1
+F-LGCODE-5DIGIT,団体コードが 5 桁,error,6 桁目（検査数字）を落とす,1,2
+F-LGCODE-LEADING-ZERO,団体コードの先頭の 0 が落ちている,error,先頭の 0 を落とす,1,2
+F-ID-CHARSET,ID に使えない文字,error,ID の途中に空白を入れる,1,1
+F-LATLON-NONDEC,緯度・経度が 10 進の数でない,error,度分秒の書き方にする,1,2
+F-VOCAB,決められた語でない,error,「有・無」を「あり・なし」にする,1,2
+V-TRAILING-SPACE,末尾の余分な空白,error,値の末尾に空白を足す,1,2
+X01,住所の連結表記と分けて書いた列の食い違い,error,連結表記の市区町村名を 2 回にするか消す,2,2
+X02,住所が都道府県名から始まらない,error,連結表記の先頭の都道府県名を消す,2,2
+X03,文字が「?」に替わっている,error,住所か名称の 1 字を「?」にする,2,6
+X04,番地の数字の間が全角のハイフン,error,番地の「-」を「－」にする,2,3
+X05,名称のカナが名称と合わない,error,同じ表の別の行のカナに替える,2,3
+X09,総人口が内訳の和と合わない,error,総人口を 1〜9 だけ増減する,2,3
+SYN-LG-CODE-MISMATCH,団体コードが団体名と合わない,error,同じ都道府県の別の団体のコードに替える,3,3
+SYN-LG-NAME-MISMATCH,団体名が団体コードと合わない,error,同じ都道府県の別の団体の名に替える,3,3
+SYN-LATLON-OUTLIER,緯度か経度がほかの行から離れている,error,度の値を 1 だけ増減する,3,6
+F-ID-BLANK,ID が空,error,ID を消す（連番なら前後の行から値が決まり、連番でなければ保留が正解）,3,7
+F-LATLON-PRECISION,小数の桁が少ない緯度・経度,decoy,小数を 4 桁までにする（本研究では誤りに数えない）,,2

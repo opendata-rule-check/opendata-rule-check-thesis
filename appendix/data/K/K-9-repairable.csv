@@ -1,0 +1,5 @@
+scope,subset,files,grp_none,grp_A_only,grp_AB,grp_C1_noC2,grp_C2
+viol,all,62847,5113,6526,3077,1105,47026
+viol,hm,21385,4875,5835,2985,1058,6632
+viol+dev,all,62847,540,4401,9212,1428,47266
+viol+dev,hm,21385,540,4401,8202,1370,6872

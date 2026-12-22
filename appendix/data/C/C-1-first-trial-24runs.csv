@@ -1,0 +1,25 @@
+run,model,dataset,max_repair,rep,exit,seconds,verdict
+1,qwen3:4b,koto_aed.csv,0,1,0,235,"acceptance ok: 246 rows, 246 "
+2,qwen3:4b,koto_aed.csv,0,2,0,166,"acceptance ok: 246 rows, 246 "
+3,qwen3:4b,koto_aed.csv,0,3,0,161,"acceptance ok: 246 rows, 246 "
+4,qwen3:4b,koto_aed.csv,3,1,0,156,"acceptance ok: 246 rows, 246 "
+5,qwen3:4b,koto_aed.csv,3,2,0,163,"acceptance ok: 246 rows, 246 "
+6,qwen3:4b,koto_aed.csv,3,3,0,149,"acceptance ok: 246 rows, 246 "
+7,qwen3:4b,nerima_aed.csv,0,1,1,397,acceptance failed: 0/395 rows have a usable coordi
+8,qwen3:4b,nerima_aed.csv,0,2,1,309,acceptance failed: 0/395 rows have a usable coordi
+9,qwen3:4b,nerima_aed.csv,0,3,1,308,acceptance failed: 0/395 rows have a usable coordi
+10,qwen3:4b,nerima_aed.csv,3,1,1,2627,"acceptance failed: data.rows has 0 row(s), "
+11,qwen3:4b,nerima_aed.csv,3,2,1,2517,"acceptance failed: data.rows has 0 row(s), "
+12,qwen3:4b,nerima_aed.csv,3,3,1,1650,"acceptance failed: data.rows has 0 row(s), "
+13,qwen3:30b-a3b,koto_aed.csv,0,1,0,147,"acceptance ok: 246 rows, 246 "
+14,qwen3:30b-a3b,koto_aed.csv,0,2,0,145,"acceptance ok: 246 rows, 246 "
+15,qwen3:30b-a3b,koto_aed.csv,0,3,0,173,"acceptance ok: 246 rows, 246 "
+16,qwen3:30b-a3b,koto_aed.csv,3,1,0,141,"acceptance ok: 246 rows, 246 "
+17,qwen3:30b-a3b,koto_aed.csv,3,2,0,181,"acceptance ok: 246 rows, 246 "
+18,qwen3:30b-a3b,koto_aed.csv,3,3,0,147,"acceptance ok: 246 rows, 246 "
+19,qwen3:30b-a3b,nerima_aed.csv,0,1,1,158,acceptance failed: 0/395 rows have a usable coordi
+20,qwen3:30b-a3b,nerima_aed.csv,0,2,1,118,acceptance failed: 0/395 rows have a usable coordi
+21,qwen3:30b-a3b,nerima_aed.csv,0,3,1,128,acceptance failed: 0/395 rows have a usable coordi
+22,qwen3:30b-a3b,nerima_aed.csv,3,1,1,717,acceptance failed: 0/395 rows have a usable coordi
+23,qwen3:30b-a3b,nerima_aed.csv,3,2,1,716,acceptance failed: 0/395 rows have a usable coordi
+24,qwen3:30b-a3b,nerima_aed.csv,3,3,1,738,acceptance failed: 0/395 rows have a usable coordi
