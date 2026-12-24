@@ -53,6 +53,8 @@ class UI:
     def ans(s, ok): s.g.click(f"#ext23 [data-x={'ok' if ok else 'no'}]"); s.w(900)
     def step(s, k): s.js("k => document.querySelector('#ez48sStep' + k).click()", k); s.w(700)
     def fixall(s): s.g.locator("[data-a47=fixrest]").first.click(); s.w(500)
+    def fixeach(s):
+        for _ in range(s.g.locator("#ez47Rev tr.ez47-it.st-todo:not(.nf)").count()): s.g.locator("#ez47Rev tr.ez47-it.st-todo:not(.nf)").first.click(); s.w(200); s.g.click("#ez48Detail [data-a47=fix]"); s.w(300)
     def ai(s, m):
         s.g.click("#ez41Tg"); s.w(500); s.js("m => document.querySelector('#ez48sT-m-' + m).click()", m); s.w(400)
     def shut(s): s.g.locator("#ez48sX:visible").first.click(); s.w(500)

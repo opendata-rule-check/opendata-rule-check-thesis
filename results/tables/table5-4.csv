@@ -1,13 +1,13 @@
-model,comparison,difference,ci95_low,ci95_high,comparison_id
-Gemma 4 E4B,ハーネス − 以前のハーネス,0.433727,0.246062,0.596155,V1-G.H4-H1
-Gemma 4 E4B,表＋ハーネス − 表のみ,0.660420,0.496564,0.791838,V1-G.H4-L0
-Gemma 4 E4B（LoRA 版）,ハーネス − 以前のハーネス,0.163083,0.011655,0.340270,V1-C.H4-H1
-Gemma 4 E4B（LoRA 版）,表＋ハーネス − 表のみ,0.732602,0.569982,0.870751,V1-C.H4-L0
-Qwen4-35B-A3B,ハーネス − 以前のハーネス,0.410901,0.229653,0.580878,V1-Q.H4-H1
-Qwen4-35B-A3B,表＋ハーネス − 表のみ,0.582583,0.392054,0.789654,V1-Q.H4-L0
-Gemma 4 26B-A4B,ハーネス − 以前のハーネス,0.399711,0.172483,0.582629,V1-B26.H4-H1
-Gemma 4 26B-A4B,表＋ハーネス − Sonnet 表のみ,-0.019749,-0.131353,0.103194,X9-B26.SA_L0
-Gemma 4 26B-A4B,表＋ハーネス − Sonnet 表のみ＋Web 検索,0.109462,-0.062517,0.273597,X9-B26.SA_SELF
-Gemma 4 26B-A4B,表＋ハーネス − Sonnet 表＋規則,0.079825,-0.032803,0.181875,X9-B26.SB_RO
-Gemma 4 26B-A4B,表＋ハーネス − Sonnet 表＋規則＋計算の道具,0.044156,-0.064420,0.148960,X9-B26.SB_H3A
-Gemma 4 26B-A4B,表＋ハーネス − Sonnet 表＋規則＋Web 検索,0.036702,-0.066311,0.135716,X9-B26.SB_SELF
+family,correction,comparison,model,difference_main,ci95_low,ci95_high,p_for_correction,p_adjusted,judgement,below_minimum_organizations,not_run,hypothesis_id,note
+副次,Benjamini–Hochberg・10 比較,表＋規則 − 表のみ,Sonnet,-0.099574,-0.189692,-0.005346,1.000000,1.000000,確かとは言えない,,,HS1,
+副次,Benjamini–Hochberg・10 比較,表＋規則 − 表のみ,Gemma 4 E4B,-0.033367,-0.184689,0.152218,1.000000,1.000000,確かとは言えない,,,HS5a-G,
+副次,Benjamini–Hochberg・10 比較,表＋規則 − 表のみ,LoRA 版,0.022367,-0.132076,0.170920,1.000000,1.000000,確かとは言えない,,,HS5a-C,
+追加,Holm・15 比較,表＋規則 − 表のみ,Qwen4-35B-A3B,0.090753,-0.061378,0.264505,1.000000,1.000000,確かとは言えない,,,2-HS5a-Q,
+副次,Benjamini–Hochberg・10 比較,表＋ハーネス − 表＋規則,Sonnet,0.103593,0.040816,0.170065,0.005199,0.017332,確か,,,HS2,この判定は、結果を見た後の決めを含む（appendix/I-registration-deviations.md の表I-4 の 147・153）
+副次,Benjamini–Hochberg・10 比較,表＋ハーネス − 表＋規則,Gemma 4 E4B,0.688186,0.519427,0.776225,0.000200,0.001000,確か,,,HS5b-G,
+副次,Benjamini–Hochberg・10 比較,表＋ハーネス − 表＋規則,LoRA 版,0.710235,0.584499,0.829221,0.000200,0.001000,確か,,,HS5b-C,
+追加,Holm・15 比較,表＋ハーネス − 表＋規則,Qwen4-35B-A3B,0.491830,0.294637,0.685110,0.000200,0.003000,確か,,,2-HS5b-Q,
+副次,Benjamini–Hochberg・10 比較,表＋規則 − 表＋改善の前の規則,Sonnet,,,,1.000000,1.000000,確かとは言えない,,yes,HS3,
+副次,Benjamini–Hochberg・10 比較,残りの誤りが Sonnet の 5 条件の半分以下,Gemma 4 E4B,,,,1.000000,1.000000,判定できない,yes,,HD-G,
+副次,Benjamini–Hochberg・10 比較,残りの誤りが Sonnet の 5 条件の半分以下,LoRA 版,,,,1.000000,1.000000,判定できない,,,HD-C,
+副次,Benjamini–Hochberg・10 比較,残りの誤りが Sonnet の 5 条件の半分以下,Qwen4-35B-A3B,,,,1.000000,1.000000,判定できない,yes,,HD-Q,

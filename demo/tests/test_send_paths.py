@@ -32,4 +32,21 @@ with K.ui(APP) as (A, B):
         u.g.click("#btnRun"); u.w(1500); chk(u.dlg() == 1, f"詳しい画面の {nm}: 送る前に確かめの窓が出る")
         if u.dlg(): u.ans(False); u.w(1500); chk(A.sent() == n0, f"詳しい画面の {nm}: 「送らない」では送らない"); u.g.click("#btnRun"); u.w(1500); u.ans(True); live(); chk(A.sent() > n0, f"詳しい画面の {nm}: 「送って点検する」で送る（{A.sent() - n0}）")
         u.g.close()
+
+import os, tempfile, urllib.request
+os.environ["DEMO_RUNS_DIR"] = tempfile.mkdtemp(prefix="guard_")
+sys.path.insert(0, str(APP)); import app
+asked, keep = [], (urllib.request.urlopen, app.H4.installed, app.G.experiment_running)
+def no_net(rq, *a, **k): asked.append(getattr(rq, "full_url", rq)); raise OSError("試し: 繋がない")
+urllib.request.urlopen = no_net
+app.H4.installed = lambda base: asked.append(base) or {m["model"] for m in app.H4.MODELS.values()}
+app.G.experiment_running = lambda *a: (False, [])
+F, Q, stop = "http://127.0.0.1:18434", "http://127.0.0.1:18435", "--allow-real-llm"
+for o, q, real in ((F, None, False), (F, Q, False), (F, "http://127.0.0.1:11435", True), (F, "http://127.0.0.1:11434", True), ("http://127.0.0.1:11434", F, True),
+                   ("http://127.0.0.1:11435", None, True), (F, "http://example.invalid:9000", True), (F, "http://127.0.0.1", True)):
+    app.ARGS.ollama, app.ARGS.ollama_q, app.ARGS.allow_real_llm = o, q, False; asked.clear()
+    st, ls = [app.h4_state(k) for k in ("g", "c", "q")], app.local_state()
+    if real: chk(not any(ok for ok, _ in st) and all(stop in w for _, w in st) and not ls[0] and stop in ls[1] and not asked, f"守り: --ollama {o}・--ollama-q {q} は、--allow-real-llm 無しでは止まる（口へ問うた数 {len(asked)}）")
+    else: chk(all(ok for ok, _ in st) and stop not in ls[1] and asked, f"守り: --ollama {o}・--ollama-q {q} は偽の口＝止めない")
+urllib.request.urlopen, app.H4.installed, app.G.experiment_running = keep
 print("NG の数", chk.ng); sys.exit(1 if chk.ng else 0)

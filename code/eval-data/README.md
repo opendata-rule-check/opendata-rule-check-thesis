@@ -24,7 +24,7 @@ python3 code/eval-data/make_seed.py code/eval-data/seed-organizations.txt
 
 ## 問題を作り直す
 
-基盤表は置いていません。38 問題のうち 17 問題の元の表は、再配布の条件をまだ確かめていない（16）か条件つき（1）だからです。元の表の出典は `eval-data/sources.csv` にあります。基盤表の一覧（`MANIFEST.csv`）と表（`bases/`）を用意した時の実行の引数は、次のとおりです。
+基盤表は置いていません。38 問題のうち 37 問題は、基盤表から取った 20 行に誤りを入れた表が `eval-data/problems/` にあります。残りの 1 問題（北本市）は、元の表の再配布の条件を確かめられないので、表を置いていません。元の表の出典は `eval-data/sources.csv` にあります。基盤表の一覧（`MANIFEST.csv`）と表（`bases/`）を用意した時の実行の引数は、次のとおりです。
 
 ```
 python3 code/eval-data/build_evalset.py build --ground-truth <基盤表の dir> --out <出力の dir> --sets S \

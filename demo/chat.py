@@ -40,10 +40,10 @@ def tool_ja(s) -> str:
 PRESETS = {
     "rule": {"label": "Sonnet＋ルール（チャット）",
              "plain": "Claude アプリと同じく、確定ルールつきの指示と表を 1 通の文で送り、返った文をそのまま読む",
-             "same_as": "段階2 の Sonnet＋ルール（E5）と同じ指示の文・同じ送り方（道具なし・1 往復・考える深さ high・出力の上限 17,000）"},
+             "same_as": "以前の評価の実験の Sonnet＋ルールと同じ指示の文・同じ送り方（道具なし・1 往復・考える深さ high・出力の上限 17,000）"},
     "self": {"label": "Sonnet＋Web 検索＋計算（チャット）",
              "plain": "ルールは渡さず、国の標準の様式の表だと伝え、Sonnet に Web で調べさせる",
-             "same_as": "段階2 の Sonnet＋Web 検索＋計算（G-self）と同じ指示の文・同じ道具（ファイルを読む・コマンドで計算〈網なし〉・"
+             "same_as": "以前の評価の実験の Sonnet＋Web 検索＋計算（G-self）と同じ指示の文・同じ道具（ファイルを読む・コマンドで計算〈網なし〉・"
                         "Web 検索・ページを取る〈元データの置き場は塞ぐ〉）・往復 30・900 秒"},
 }
 
@@ -94,7 +94,8 @@ def build(preset: str, d: dict, A) -> dict:
         text, _ = A.l_prompt(d, "L3P")
         return {"prompt": text, "table": None}
     G = gx_module()
-    text, table = G.prompts(A.sp, d, "G-self", seed=A.SEED)
+    with A.PROMPT_LOCK:
+        text, table = G.prompts(A.sp, d, "G-self", seed=A.SEED)
     return {"prompt": text, "table": table}
 
 def e5_argv(b: Path, system_file: Path) -> list[str]:

@@ -1,5 +1,12 @@
+{"problem": "P04", "row": 6, "column": "名称_カナ", "code": "R2-SUSPECT-KANA", "reason": "同じカナが別の名称に付く", "value": null}
+{"problem": "P04", "row": 19, "column": "名称_カナ", "code": "R2-SUSPECT-KANA", "reason": "同じカナが別の名称に付く", "value": null}
 {"problem": "P07", "row": 16, "column": "経度", "code": "R2-SUSPECT-LATLON", "reason": "塊の中央から遠い", "value": null}
+{"problem": "P08", "row": 24, "column": "緯度", "code": "R2-SUSPECT-LATLON", "reason": "塊の中央から遠い", "value": null}
+{"problem": "P13", "row": 53, "column": "所在地_番地以下", "code": "R2-SUSPECT-ADDR-HYPHEN", "reason": "番地の数字の間が半角ハイフンでない（列のほかの行は半角）", "value": "3410-1"}
 {"problem": "P15", "row": 3, "column": "経度", "code": "R2-SUSPECT-LATLON", "reason": "塊の中央から遠い", "value": null}
+{"problem": "P19", "row": 41, "column": "名称_カナ", "code": "R2-SUSPECT-KANA", "reason": "同じカナが別の名称に付く", "value": null}
+{"problem": "P19", "row": 42, "column": "名称_カナ", "code": "R2-SUSPECT-KANA", "reason": "同じカナが別の名称に付く", "value": null}
+{"problem": "P19", "row": 43, "column": "名称_カナ", "code": "R2-SUSPECT-KANA", "reason": "同じカナが別の名称に付く", "value": null}
 {"problem": "P23", "row": 25, "column": "経度", "code": "R2-SUSPECT-LATLON", "reason": "塊の中央から遠い", "value": null}
 {"problem": "P27", "row": 5, "column": "経度", "code": "R2-SUSPECT-LATLON", "reason": "塊の中央から遠い", "value": null}
 {"problem": "P32", "row": 5, "column": "所在地_連結表記", "code": "R2-SUSPECT-ADDR-HYPHEN", "reason": "番地の数字の間が半角ハイフンでない（列のほかの行は半角）", "value": "田川市川宮1645-2"}
@@ -10,3 +17,5 @@
 {"problem": "P35", "row": 10, "column": "名称_カナ", "code": "R2-SUSPECT-KANA", "reason": "同じカナが別の名称に付く", "value": null}
 {"problem": "P35", "row": 11, "column": "名称_カナ", "code": "R2-SUSPECT-KANA", "reason": "同じカナが別の名称に付く", "value": null}
 {"problem": "P35", "row": 12, "column": "名称_カナ", "code": "R2-SUSPECT-KANA", "reason": "同じカナが別の名称に付く", "value": null}
+{"problem": "P36", "row": 58, "column": "所在地_連結表記", "code": "R2-SUSPECT-ADDR-HYPHEN", "reason": "番地の数字の間が半角ハイフンでない（列のほかの行は半角）", "value": "古川駅南3-11-2"}
+{"problem": "P38", "row": 9, "column": "経度", "code": "R2-SUSPECT-LATLON", "reason": "塊の中央から遠い", "value": null}

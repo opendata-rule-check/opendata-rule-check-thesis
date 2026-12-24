@@ -1,0 +1,120 @@
+name,errors,model,condition,condition_id,pointed,correct
+ID が空,7,Gemma 4 E4B,表のみ,gemma4-e4b/table-only,5,5
+ID が空,7,Gemma 4 E4B,表＋規則,gemma4-e4b/table-rules,7,0
+ID が空,7,Gemma 4 E4B,表＋ハーネス,gemma4-e4b/table-harness,7,2
+ID が空,7,LoRA 版,表のみ,gemma4-e4b-lora/table-only,1,1
+ID が空,7,LoRA 版,表＋規則,gemma4-e4b-lora/table-rules,5,1
+ID が空,7,LoRA 版,表＋ハーネス,gemma4-e4b-lora/table-harness,7,2
+ID が空,7,Qwen4-35B-A3B,表のみ,qwen4-35b-a3b/table-only,2,2
+ID が空,7,Qwen4-35B-A3B,表＋規則,qwen4-35b-a3b/table-rules,6,0
+ID が空,7,Qwen4-35B-A3B,表＋ハーネス,qwen4-35b-a3b/table-harness,7,2
+ID が空,7,Gemma 4 26B-A4B,表＋ハーネス,gemma4-26b-a4b/table-harness,7,2
+ID が空,7,Sonnet,表のみ,claude-sonnet-5-5/table-only,7,7
+ID が空,7,Sonnet,表のみ＋Web 検索,claude-sonnet-5-5/table-only-web,7,7
+ID が空,7,Sonnet,表＋規則,claude-sonnet-5-5/table-rules,7,0
+ID が空,7,Sonnet,表＋規則＋計算の道具,claude-sonnet-5-5/table-rules-tools,7,0
+ID が空,7,Sonnet,表＋規則＋Web 検索,claude-sonnet-5-5/table-rules-web,7,0
+ID が空,7,Sonnet,表＋ハーネス,claude-sonnet-5-5/table-harness,7,2
+ID が空,7,LLM なし,検査プログラムだけ,none/program-only,7,2
+文字が「?」に替わっている,6,Gemma 4 E4B,表のみ,gemma4-e4b/table-only,3,2
+文字が「?」に替わっている,6,Gemma 4 E4B,表＋規則,gemma4-e4b/table-rules,2,1
+文字が「?」に替わっている,6,Gemma 4 E4B,表＋ハーネス,gemma4-e4b/table-harness,6,4
+文字が「?」に替わっている,6,LoRA 版,表のみ,gemma4-e4b-lora/table-only,1,1
+文字が「?」に替わっている,6,LoRA 版,表＋規則,gemma4-e4b-lora/table-rules,3,1
+文字が「?」に替わっている,6,LoRA 版,表＋ハーネス,gemma4-e4b-lora/table-harness,5,4
+文字が「?」に替わっている,6,Qwen4-35B-A3B,表のみ,qwen4-35b-a3b/table-only,2,0
+文字が「?」に替わっている,6,Qwen4-35B-A3B,表＋規則,qwen4-35b-a3b/table-rules,3,1
+文字が「?」に替わっている,6,Qwen4-35B-A3B,表＋ハーネス,qwen4-35b-a3b/table-harness,5,4
+文字が「?」に替わっている,6,Gemma 4 26B-A4B,表＋ハーネス,gemma4-26b-a4b/table-harness,5,4
+文字が「?」に替わっている,6,Sonnet,表のみ,claude-sonnet-5-5/table-only,6,4
+文字が「?」に替わっている,6,Sonnet,表のみ＋Web 検索,claude-sonnet-5-5/table-only-web,6,3
+文字が「?」に替わっている,6,Sonnet,表＋規則,claude-sonnet-5-5/table-rules,6,4
+文字が「?」に替わっている,6,Sonnet,表＋規則＋計算の道具,claude-sonnet-5-5/table-rules-tools,6,4
+文字が「?」に替わっている,6,Sonnet,表＋規則＋Web 検索,claude-sonnet-5-5/table-rules-web,6,4
+文字が「?」に替わっている,6,Sonnet,表＋ハーネス,claude-sonnet-5-5/table-harness,5,4
+文字が「?」に替わっている,6,LLM なし,検査プログラムだけ,none/program-only,5,4
+緯度か経度がほかの行から離れている,6,Gemma 4 E4B,表のみ,gemma4-e4b/table-only,4,1
+緯度か経度がほかの行から離れている,6,Gemma 4 E4B,表＋規則,gemma4-e4b/table-rules,0,0
+緯度か経度がほかの行から離れている,6,Gemma 4 E4B,表＋ハーネス,gemma4-e4b/table-harness,5,5
+緯度か経度がほかの行から離れている,6,LoRA 版,表のみ,gemma4-e4b-lora/table-only,0,0
+緯度か経度がほかの行から離れている,6,LoRA 版,表＋規則,gemma4-e4b-lora/table-rules,0,0
+緯度か経度がほかの行から離れている,6,LoRA 版,表＋ハーネス,gemma4-e4b-lora/table-harness,5,5
+緯度か経度がほかの行から離れている,6,Qwen4-35B-A3B,表のみ,qwen4-35b-a3b/table-only,3,3
+緯度か経度がほかの行から離れている,6,Qwen4-35B-A3B,表＋規則,qwen4-35b-a3b/table-rules,1,1
+緯度か経度がほかの行から離れている,6,Qwen4-35B-A3B,表＋ハーネス,qwen4-35b-a3b/table-harness,6,6
+緯度か経度がほかの行から離れている,6,Gemma 4 26B-A4B,表＋ハーネス,gemma4-26b-a4b/table-harness,5,5
+緯度か経度がほかの行から離れている,6,Sonnet,表のみ,claude-sonnet-5-5/table-only,6,6
+緯度か経度がほかの行から離れている,6,Sonnet,表のみ＋Web 検索,claude-sonnet-5-5/table-only-web,6,6
+緯度か経度がほかの行から離れている,6,Sonnet,表＋規則,claude-sonnet-5-5/table-rules,2,0
+緯度か経度がほかの行から離れている,6,Sonnet,表＋規則＋計算の道具,claude-sonnet-5-5/table-rules-tools,6,4
+緯度か経度がほかの行から離れている,6,Sonnet,表＋規則＋Web 検索,claude-sonnet-5-5/table-rules-web,6,5
+緯度か経度がほかの行から離れている,6,Sonnet,表＋ハーネス,claude-sonnet-5-5/table-harness,6,6
+緯度か経度がほかの行から離れている,6,LLM なし,検査プログラムだけ,none/program-only,5,5
+番地の数字の間が全角のハイフン,3,Gemma 4 E4B,表のみ,gemma4-e4b/table-only,1,1
+番地の数字の間が全角のハイフン,3,Gemma 4 E4B,表＋規則,gemma4-e4b/table-rules,1,0
+番地の数字の間が全角のハイフン,3,Gemma 4 E4B,表＋ハーネス,gemma4-e4b/table-harness,2,2
+番地の数字の間が全角のハイフン,3,LoRA 版,表のみ,gemma4-e4b-lora/table-only,0,0
+番地の数字の間が全角のハイフン,3,LoRA 版,表＋規則,gemma4-e4b-lora/table-rules,0,0
+番地の数字の間が全角のハイフン,3,LoRA 版,表＋ハーネス,gemma4-e4b-lora/table-harness,1,1
+番地の数字の間が全角のハイフン,3,Qwen4-35B-A3B,表のみ,qwen4-35b-a3b/table-only,1,1
+番地の数字の間が全角のハイフン,3,Qwen4-35B-A3B,表＋規則,qwen4-35b-a3b/table-rules,1,1
+番地の数字の間が全角のハイフン,3,Qwen4-35B-A3B,表＋ハーネス,qwen4-35b-a3b/table-harness,2,2
+番地の数字の間が全角のハイフン,3,Gemma 4 26B-A4B,表＋ハーネス,gemma4-26b-a4b/table-harness,2,2
+番地の数字の間が全角のハイフン,3,Sonnet,表のみ,claude-sonnet-5-5/table-only,3,3
+番地の数字の間が全角のハイフン,3,Sonnet,表のみ＋Web 検索,claude-sonnet-5-5/table-only-web,3,3
+番地の数字の間が全角のハイフン,3,Sonnet,表＋規則,claude-sonnet-5-5/table-rules,3,3
+番地の数字の間が全角のハイフン,3,Sonnet,表＋規則＋計算の道具,claude-sonnet-5-5/table-rules-tools,3,3
+番地の数字の間が全角のハイフン,3,Sonnet,表＋規則＋Web 検索,claude-sonnet-5-5/table-rules-web,3,3
+番地の数字の間が全角のハイフン,3,Sonnet,表＋ハーネス,claude-sonnet-5-5/table-harness,3,3
+番地の数字の間が全角のハイフン,3,LLM なし,検査プログラムだけ,none/program-only,1,1
+名称のカナが名称と合わない,3,Gemma 4 E4B,表のみ,gemma4-e4b/table-only,0,0
+名称のカナが名称と合わない,3,Gemma 4 E4B,表＋規則,gemma4-e4b/table-rules,0,0
+名称のカナが名称と合わない,3,Gemma 4 E4B,表＋ハーネス,gemma4-e4b/table-harness,0,0
+名称のカナが名称と合わない,3,LoRA 版,表のみ,gemma4-e4b-lora/table-only,0,0
+名称のカナが名称と合わない,3,LoRA 版,表＋規則,gemma4-e4b-lora/table-rules,1,0
+名称のカナが名称と合わない,3,LoRA 版,表＋ハーネス,gemma4-e4b-lora/table-harness,0,0
+名称のカナが名称と合わない,3,Qwen4-35B-A3B,表のみ,qwen4-35b-a3b/table-only,0,0
+名称のカナが名称と合わない,3,Qwen4-35B-A3B,表＋規則,qwen4-35b-a3b/table-rules,0,0
+名称のカナが名称と合わない,3,Qwen4-35B-A3B,表＋ハーネス,qwen4-35b-a3b/table-harness,3,3
+名称のカナが名称と合わない,3,Gemma 4 26B-A4B,表＋ハーネス,gemma4-26b-a4b/table-harness,3,1
+名称のカナが名称と合わない,3,Sonnet,表のみ,claude-sonnet-5-5/table-only,3,3
+名称のカナが名称と合わない,3,Sonnet,表のみ＋Web 検索,claude-sonnet-5-5/table-only-web,3,3
+名称のカナが名称と合わない,3,Sonnet,表＋規則,claude-sonnet-5-5/table-rules,3,3
+名称のカナが名称と合わない,3,Sonnet,表＋規則＋計算の道具,claude-sonnet-5-5/table-rules-tools,3,3
+名称のカナが名称と合わない,3,Sonnet,表＋規則＋Web 検索,claude-sonnet-5-5/table-rules-web,3,3
+名称のカナが名称と合わない,3,Sonnet,表＋ハーネス,claude-sonnet-5-5/table-harness,3,3
+名称のカナが名称と合わない,3,LLM なし,検査プログラムだけ,none/program-only,0,0
+ほかの 19 種類,51,Gemma 4 E4B,表のみ,gemma4-e4b/table-only,21,14
+ほかの 19 種類,51,Gemma 4 E4B,表＋規則,gemma4-e4b/table-rules,29,24
+ほかの 19 種類,51,Gemma 4 E4B,表＋ハーネス,gemma4-e4b/table-harness,51,51
+ほかの 19 種類,51,LoRA 版,表のみ,gemma4-e4b-lora/table-only,7,4
+ほかの 19 種類,51,LoRA 版,表＋規則,gemma4-e4b-lora/table-rules,10,8
+ほかの 19 種類,51,LoRA 版,表＋ハーネス,gemma4-e4b-lora/table-harness,51,51
+ほかの 19 種類,51,Qwen4-35B-A3B,表のみ,qwen4-35b-a3b/table-only,13,11
+ほかの 19 種類,51,Qwen4-35B-A3B,表＋規則,qwen4-35b-a3b/table-rules,25,24
+ほかの 19 種類,51,Qwen4-35B-A3B,表＋ハーネス,qwen4-35b-a3b/table-harness,51,51
+ほかの 19 種類,51,Gemma 4 26B-A4B,表＋ハーネス,gemma4-26b-a4b/table-harness,51,51
+ほかの 19 種類,51,Sonnet,表のみ,claude-sonnet-5-5/table-only,51,50
+ほかの 19 種類,51,Sonnet,表のみ＋Web 検索,claude-sonnet-5-5/table-only-web,51,50
+ほかの 19 種類,51,Sonnet,表＋規則,claude-sonnet-5-5/table-rules,50,50
+ほかの 19 種類,51,Sonnet,表＋規則＋計算の道具,claude-sonnet-5-5/table-rules-tools,51,50
+ほかの 19 種類,51,Sonnet,表＋規則＋Web 検索,claude-sonnet-5-5/table-rules-web,51,50
+ほかの 19 種類,51,Sonnet,表＋ハーネス,claude-sonnet-5-5/table-harness,51,51
+ほかの 19 種類,51,LLM なし,検査プログラムだけ,none/program-only,51,51
+計,76,Gemma 4 E4B,表のみ,gemma4-e4b/table-only,34,23
+計,76,Gemma 4 E4B,表＋規則,gemma4-e4b/table-rules,39,25
+計,76,Gemma 4 E4B,表＋ハーネス,gemma4-e4b/table-harness,71,64
+計,76,LoRA 版,表のみ,gemma4-e4b-lora/table-only,9,6
+計,76,LoRA 版,表＋規則,gemma4-e4b-lora/table-rules,19,10
+計,76,LoRA 版,表＋ハーネス,gemma4-e4b-lora/table-harness,69,63
+計,76,Qwen4-35B-A3B,表のみ,qwen4-35b-a3b/table-only,21,17
+計,76,Qwen4-35B-A3B,表＋規則,qwen4-35b-a3b/table-rules,36,27
+計,76,Qwen4-35B-A3B,表＋ハーネス,qwen4-35b-a3b/table-harness,74,68
+計,76,Gemma 4 26B-A4B,表＋ハーネス,gemma4-26b-a4b/table-harness,73,65
+計,76,Sonnet,表のみ,claude-sonnet-5-5/table-only,76,73
+計,76,Sonnet,表のみ＋Web 検索,claude-sonnet-5-5/table-only-web,76,72
+計,76,Sonnet,表＋規則,claude-sonnet-5-5/table-rules,71,60
+計,76,Sonnet,表＋規則＋計算の道具,claude-sonnet-5-5/table-rules-tools,76,64
+計,76,Sonnet,表＋規則＋Web 検索,claude-sonnet-5-5/table-rules-web,76,65
+計,76,Sonnet,表＋ハーネス,claude-sonnet-5-5/table-harness,75,69
+計,76,LLM なし,検査プログラムだけ,none/program-only,69,63

@@ -48,4 +48,12 @@ with K.ui(APP) as (A, B):
     over = u.js("document.documentElement.scrollWidth - document.documentElement.clientWidth"); chk(over <= 0, f"横へはみ出さない {over}"); chk(not u.errs, f"JS の誤り {u.errs[:2]}"); u.g.close()
 
     u = K.UI(B, A, "?sample=evac&light=1#demo", size=(W, H)); u.w(4000); chk(u.g.locator(".use49:visible").count() == 0, "研究用の画面を直に開いた時は、釦を出さない"); u.g.close()
+
+    for nm, text in (("CRLF", K.own_csv(APP)), ("LF", K.own_csv(APP).replace("\r\n", "\n"))):
+        u = run(["f0g", "f0s"], text); u.js("() => ezApplyAll()"); u.w(500)
+        with u.g.expect_download(timeout=15000) as d: u.g.click("#ez47Save")
+        raw = Path(d.value.path()).read_bytes(); c, n = raw.count(b"\r\n"), raw.count(b"\n")
+        chk(n > 0 and c == (n if nm == "CRLF" else 0), f"{nm} の表を直して保存: 行の数 {n}・うち CRLF {c}")
+        if nm == "CRLF": chk(u.js("() => ezEol('a\\r\\nb', 'x,\"1\\n2\"\\ny\\n')") == 'x,"1\n2"\r\ny\r\n', "セルの中の改行は、替えない")
+        u.g.close()
 print("NG の数", chk.ng); sys.exit(1 if chk.ng else 0)

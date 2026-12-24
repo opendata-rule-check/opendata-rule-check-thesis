@@ -5,11 +5,13 @@ import glob
 import os
 import re
 import subprocess
+import time
 from pathlib import Path
 
 _SH = r"^(?:\S*/)?(?:ba|z)?sh\s+(?:-\S+\s+)*(?:\S*/)?"
 _PY = r"^(?:\S*/)?python3?(?:\.\d+)?\s+(?:-\S+\s+)*\S*/"
 _END = r"(?:\s|$)"
+_PYX = r"^(?:\S*/)?[Pp]ython[\d.]*\s+(?:\S+\s+)*(?:\S*/)?"
 
 DEFAULT = {"markers": [], "proc_patterns": [], "chain_patterns": [], "lock_pid_globs": [], "pids": []}
 _NEW_KEYS = ("chain_patterns", "lock_pid_globs")
@@ -62,7 +64,19 @@ def settings(cfg: dict | None = None) -> dict:
             c[k] = cfg.get(k, [])
     return c
 
+RECHECK_SEC = 0.4
+_SEEN = [float("-inf")]
+
 def experiment_running(cfg: dict | None = None, runner=subprocess.run, me: int | None = None) -> tuple[bool, list[str]]:
+    on, why = _look(cfg, runner, me)
+    if on and time.monotonic() - _SEEN[0] > 3:
+        time.sleep(RECHECK_SEC)
+        on, why = _look(cfg, runner, me)
+    if on:
+        _SEEN[0] = time.monotonic()
+    return on, why
+
+def _look(cfg: dict | None = None, runner=subprocess.run, me: int | None = None) -> tuple[bool, list[str]]:
     c = settings(cfg)
     me = os.getpid() if me is None else me
     why: list[str] = []

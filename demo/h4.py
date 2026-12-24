@@ -90,8 +90,12 @@ def prepare(d: dict, work: Path) -> dict:
     rows = _jsonl(work / "R4.rule_out.jsonl")
     sus = _jsonl(work / "R4.rule_out.suspect.jsonl")
     return {"rd": rd, "exp_id": d.get("exp_chunk_id"), "chunks": ch, "r4": work / "R4.rule_out.jsonl", "work": work, "sec": round(time.time() - t0, 2),
-            "n_fixed": sum(1 for r in rows if r.get("value") is not None),
+            "n_fixed": sum(1 for r in rows if r.get("value") is not None), "fixed": fixed_of(rows),
             "n_und": sum(1 for r in rows if r.get("value") is None), "n_sus": len(sus)}
+
+def fixed_of(rows: list[dict]) -> list[list]:
+    ""
+    return [[r.get("row"), r.get("column")] for r in rows if r.get("value") is not None]
 
 def split_rows(prep: dict, n: int = PART_ROWS) -> list[dict]:
     ""
@@ -106,17 +110,30 @@ def split_rows(prep: dict, n: int = PART_ROWS) -> list[dict]:
         w = prep["work"] / f"part{i:02d}"
         w.mkdir(parents=True, exist_ok=True)
         for name, xs in (("R4.rule_out.jsonl", r4), ("R4.rule_out.suspect.jsonl", sus)):
-            (w / name).write_text("".join(json.dumps({**x, "chunk_id": cid}, ensure_ascii=False) + "\n"
+
+            tmp = w / f".{name}.{threading.get_ident()}"
+            tmp.write_text("".join(json.dumps({**x, "chunk_id": cid}, ensure_ascii=False) + "\n"
                                           for x in xs if x.get("row") in nos), encoding="utf-8")
+            os.replace(tmp, w / name)
         parts.append({**prep, "rd": {**rd, "chunk_id": cid, "rows": rd["rows"][s:s + n], "row_nos": nos},
                       "r4": w / "R4.rule_out.jsonl", "work": w})
     return parts
+
+def located(f) -> bool:
+    ""
+    try:
+        return isinstance(f, dict) and isinstance(f.get("column"), str) and bool(f["column"].strip()) and int(f.get("row")) is not None
+    except (TypeError, ValueError):
+        return False
 
 def answer_obj(raw) -> dict | None:
     ""
     o = content_obj(raw)
     fs = o.get("findings") if o else None
-    return o if isinstance(fs, list) and all(isinstance(f, dict) for f in fs) else None
+    if not isinstance(fs, list) or not all(isinstance(f, dict) for f in fs):
+        return None
+    ra = o.get("r_answers") if isinstance(o.get("r_answers"), list) else []
+    return o if not fs or any(located(f) for f in [*fs, *ra]) else None
 
 def merge_answers(raws: list) -> tuple[str | None, str]:
     ""

@@ -174,6 +174,9 @@ button.danger{border-color:#b42318;color:#b42318;font-weight:700}
 
 .topbar .steps-in{padding-top:0;padding-bottom:6px}
 #steps{margin:0}#steps li{cursor:pointer}
+#steps li:not(.now):not(.done){color:var(--ink)}
+#scoreBox table.rank th:nth-child(4),#scoreBox table.rank td:nth-child(4){min-width:5em;white-space:nowrap}
+#scoreBox table.rank th:nth-child(3),#scoreBox table.rank td:nth-child(3){min-width:13em}#scoreBox table.rank .mk-fake{white-space:nowrap}
 #v-demo{padding-bottom:230px}
 #v-demo .card{scroll-margin-top:var(--hdr,100px)}
 #v-demo h1{margin-bottom:4px}
@@ -2027,6 +2030,13 @@ body[data-ez47="on"] #ez41Dr .ez41-drh > p { display: none !important; }
   .ez47-bar, .ez47-more, .ez47-act, .ez47-cta, #ez47Main, #ez47Rev, #ez47More, #ez47Steps, #ez47Next, #ez47Fk { display: none !important; }
 }
 
+@media print {
+  body[data-ez47="on"]:is([data-ez47st="res"], [data-ez47st="saved"]) #ez47Rev:not([hidden]) { display: block !important; padding: 0 !important; }
+  body[data-ez47="on"]:is([data-ez47st="res"], [data-ez47st="saved"]):has(#ez47Rev:not([hidden])) :is(#ez4 > :not(#ez47Rev), #ez5, #ez6, #ezSide, #ez48Detail, .ez48u-fullslot, #ez47Rev button:not([aria-pressed])) { display: none !important; }
+  body[data-ez47="on"] #ez47Rev .ez48u-split { display: block !important; }
+  body[data-ez47="on"] #ez47Rev table.ez47-items :is(th, td):nth-child(n) { white-space: normal; max-width: none; overflow-wrap: anywhere; position: static !important; }
+}
+
 .ez47-grp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 17px; font-weight: 700; color: var(--e7-navy); margin-top: 4px; }
 .ez47-same { font-size: 17px; color: var(--e7-sub); }
 .ez47-it.ez47-sub { margin-top: -8px; border-top-left-radius: 0; border-top-right-radius: 0; padding-top: 10px; padding-bottom: 10px; }
@@ -2628,7 +2638,7 @@ body[data-ez47="on"] .ez48-cols { grid-template-columns: minmax(0, 7fr) minmax(3
 @media (max-width: 900px) { body[data-ez47="on"] .ez48-cols { grid-template-columns: minmax(0, 1fr); } }
 
 body[data-ez47="on"] .ez48u-peekwrap .dz-table { width: 100%; }
-body[data-ez47="on"] .ez48u-peekwrap .dz-table thead th:not(.num), body[data-ez47="on"] .ez48u-ftable thead th:not(.num) { white-space: normal; min-width: 4em; vertical-align: bottom; }
+body[data-ez47="on"] .ez48u-peekwrap .dz-table thead th:not(.num), body[data-ez47="on"] .ez48u-ftable thead th:not(.num) { white-space: normal; min-width: 4em; vertical-align: middle; }
 body[data-ez47="on"] .ez48u-ftable { width: 100%; }
 
 body[data-ez47="on"] .dz-btn.ez47-b:not(.dz-btn--s) { font-size: var(--dz-fs-body); height: var(--dz-h-btn); }
@@ -2663,6 +2673,13 @@ body[data-ez47="on"] .dz-status [data-a47="undo"] { flex: none; white-space: now
 body[data-ez47="on"] #ez48sGView { display: none !important; }
 
 body[data-ez47="on"] #ezCmp { display: none !important; }
+body:not([data-ez47="on"]) #ez41Cols .ez-pill { white-space: normal; }
+body:not([data-ez47="on"]) #ez41List td .ez-help { white-space: normal; } #ez41List .ez42-stx.chk { white-space: normal; }
+@media (max-height: 800px) {
+  body[data-ez47="on"] .dz-notice:has(> .ez49-lost) { padding-top: 6px; padding-bottom: 6px; row-gap: 2px; }
+  body[data-ez47="on"] .dz-notice:has(> .ez49-lost) .dz-btn { min-height: 0; padding-top: 3px; padding-bottom: 3px; }
+  body[data-ez47="on"] .ez48u-split > #ez48Detail .ez48-adv { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 
 body[data-ez47="on"] #ez41Back.ez41-back:not([hidden]) {
   display: block !important; position: fixed !important; top: var(--ez48s-top, 48px) !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
@@ -2956,11 +2973,11 @@ body[data-cmp23] #v-demo > :not(#sec6):not(#cmp23Bar), body[data-cmp23] .no23, b
 #cmp23Bar { display: none; gap: 12px; margin: 0 0 12px; } body[data-cmp23] #cmp23Bar { display: flex; }
 #cmp23Bar button { font: inherit; padding: 8px 16px; border: 1px solid #6b7f99; border-radius: 4px; background: #fff; color: #1b4f8c; font-weight: 700; cursor: pointer; } #cmp23Bar button:focus-visible { outline: 2px solid #1b4f8c; outline-offset: 2px; }
 
-body[data-ez47="on"] .ez48u-ftable thead th:not(.num) { min-width: 8em; }
+body[data-ez47="on"] .ez48u-ftable thead th:not(.num), body[data-ez47="on"] .ez48u-peekwrap .dz-table thead th:not(.num) { min-width: 8em; }
 .ez49-th2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; line-height: 1.4; }
 
 .use49 { margin: 6px 0 2px; font-weight: 400; } .use49 button { font: inherit; font-size: 14px; padding: 5px 12px; border: 1px solid #6b7f99; border-radius: 4px; background: #fff; color: #1b4f8c; font-weight: 700; cursor: pointer; white-space: nowrap; }
-.use49 button:disabled { color: #5b6675; border-color: #c3ccd8; background: #f3f5f8; cursor: default; opacity: 1; } .use49 button:focus-visible { outline: 2px solid #1b4f8c; outline-offset: 2px; } .lost49 { margin: 8px 0; } .lost49 > span { display: inline-block; margin: 0 14px 4px 0; } .lost49 .use49 { display: inline-block; margin: 0 0 0 4px; }
+.use49 button:disabled { color: #5b6675; border-color: #c3ccd8; background: #f3f5f8; cursor: default; opacity: 1; } .use49 button:focus-visible { outline: 2px solid #1b4f8c; outline-offset: 2px; } .ez-dm-t thead th .use49 button { display: inline-block; width: auto; border: 1px solid #6b7f99; background: #fff; color: #1b4f8c; padding: 5px 12px; } .ez-dm-t thead th .use49 button:disabled { color: #5b6675; border-color: #c3ccd8; background: #f3f5f8; } .lost49 { margin: 8px 0; } .lost49 > span { display: inline-block; margin: 0 14px 4px 0; } .lost49 .use49 { display: inline-block; margin: 0 0 0 4px; }
 #use49Ask { max-width: 36em; border: 2px solid #6b7f99; border-radius: 6px; padding: 20px 24px; font-size: 16px; line-height: 1.7; } #use49Ask::backdrop { background: rgba(15,23,42,.45); } #use49Ask h2 { font-size: 20px; margin: 0 0 8px; } #use49Ask p { margin: 0 0 10px; } #use49Ask .ext23-b { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; margin-top: 16px; } #use49Ask button { font: inherit; font-weight: 700; padding: 8px 18px; border-radius: 4px; border: 1px solid #1b4f8c; background: #fff; color: #1b4f8c; cursor: pointer; } #use49Ask button[data-x=clear] { background: #1b4f8c; color: #fff; } #use49Ask button:focus-visible { outline: 3px solid #1b4f8c; outline-offset: 2px; }
 
 body[data-ez411show="found"] #ez47Rev .ez47-items :is(th, td):nth-child(5):not([colspan]) { display: none; }
@@ -2968,6 +2985,18 @@ body[data-ez411show="found"] #ez47Rev .ez47-items :is(th, td):nth-child(5):not([
 #own49 table { table-layout: fixed; min-width: calc(var(--own49-n) * 9em + 27em); }
 #own49 col.c-at { width: 13em; } #own49 col.c-val { width: 13em; } #own49 col.c-cmp { width: 9.5em; }
 #own49 td, #own49 th { overflow-wrap: anywhere; } #own49 .val { white-space: pre-wrap; overflow-wrap: anywhere; } #own49 th .hn { min-width: 0; }
+
+#t38Top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 14px; padding: 8px 12px; border: 1px solid #c3ccd8; border-radius: 4px; background: #f7f9fc; font-size: 15px; }
+#t38Top button { font: inherit; font-size: 14px; font-weight: 700; padding: 5px 12px; border: 1px solid #6b7f99; border-radius: 4px; background: #fff; color: #1b4f8c; cursor: pointer; } #t38Top button:focus-visible { outline: 2px solid #1b4f8c; outline-offset: 2px; }
+#t38 { margin-top: 32px; padding: 16px 18px; border: 2px solid #1b4f8c; border-radius: 6px; background: #fff; scroll-margin-top: 80px; } #t38 h2 { font-size: 20px; margin: 0 0 6px; } #t38 p { margin: 0 0 10px; } #t38 .concl-box { margin: 0 0 14px; }
+#sec6 #t38 table { width: 100%; } #sec6 #t38 td { vertical-align: middle; } #sec6 #t38 td:first-child, #sec6 #t38 th:first-child { min-width: 0; width: 3.5em; }
+#t38 .t38-c b { display: block; } #t38 .t38-on { display: inline-block; margin-top: 2px; padding: 0 6px; border: 1px solid #1b4f8c; border-radius: 2px; font-size: 12px; font-weight: 700; color: #1b4f8c; background: #fff; }
+#sec6 #t38 .t38-b { width: 34%; min-width: 200px; } #t38 .t38-bar { position: relative; display: block; height: 16px; background: #e8edf3; } #t38 .t38-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #9db4d0; } #t38 .k-harness .t38-bar i { background: #1b4f8c; } #t38 .k-prog .t38-bar i { background: #6b7280; }
+#t38 .t38-bar s { position: absolute; top: 7px; height: 2px; background: #d97706; } #t38 .t38-bar s::before, #t38 .t38-bar s::after { content: ""; position: absolute; top: -4px; width: 2px; height: 10px; background: #d97706; } #t38 .t38-bar s::before { left: 0; } #t38 .t38-bar s::after { right: 0; }
+#t38 .t38-k { display: inline-block; width: 1em; height: .8em; margin: 0 .3em 0 .8em; background: #9db4d0; } #t38 .t38-k.h { background: #1b4f8c; margin-left: 0; } #t38 .t38-k.p { background: #6b7280; }
+
+#scoreBox .mk-fake { margin-right: 5px; } #scoreBox .mk.sm:not(:has(+ .mk-fake)) { margin-right: 5px; }
+.t38-note { margin: 0 0 14px; padding: 8px 12px; border: 1px solid #c3ccd8; border-radius: 4px; background: #f7f9fc; font-size: 15px; line-height: 1.7; }
 
 </style>
 </head>
@@ -3146,10 +3175,10 @@ body[data-ez411show="found"] #ez47Rev .ez47-items :is(th, td):nth-child(5):not([
   <h2>① 表を選ぶ</h2>
   <div class="row"><button id="btnSample">見本の表を使う</button><input type="file" id="file" accept=".csv,.tsv,.txt">
     <label>データの種類 <select id="family"><option value="">自動で判定</option></select></label><span class="muted small" id="famNote"></span></div>
-  <div class="ownline row" id="ownDir"><span>自分の表の置き場（Finder）: <code>~/Documents/demo-tables/</code></span><button class="tip" type="button" title="Finder で ⇧⌘G（フォルダへ移動）にこの場所を貼ると開きます。見本 2 つの写しと、表の形の説明（README.md）があります。" aria-label="説明" aria-expanded="false">?</button><span class="tipt">Finder で ⇧⌘G（フォルダへ移動）にこの場所を貼ると開きます。見本 2 つの写しと、表の形の説明（README.md）があります。</span></div>
+  <div class="ownline row" id="ownDir"><span>自分の表は、上のファイル選びから読み込むか、下の欄に貼り付けます。</span><button class="tip" type="button" title="見本の表の CSV は、このデモの samples フォルダに在ります。" aria-label="説明" aria-expanded="false">?</button><span class="tipt">見本の表の CSV は、このデモの samples フォルダに在ります。</span></div>
   <div class="ownline" id="ownCan">自分の表でも ▶ 実行ができます。⚡ は、一度 ▶ で本物の実行をした表（同じ中身・同じモデル・同じ設定）なら使えます。正解との比べは答えのある表（見本）だけです。</div>
   <textarea id="csv" placeholder="1 行目は列名・100 行まで（CSV か TSV・UTF-8）"></textarea>
-  <div class="muted small">見本は研究の確かめ用の問題 2 つ（公開されている避難場所の表から 20 行を選び、まちがいを入れた表・CC BY 4.0 の表を加工）。見本 1 は実験の記録から約 10 秒で出し、見本 2 はその場で AI に送ります。</div>
+  <div class="muted small">見本は研究の確かめ用の問題 2 つ（公開されている避難場所の表から 20 行を選び、まちがいを入れた表・CC BY 4.0 の表を加工）。見本 1 は実験の記録から約 10 秒で出し、見本 2 はその場で AI に送ります。最終検証の 38 問題のうち、表＋ハーネスの Qwen4 と検査プログラムだけの差が最も大きい 1 問です。違いが見える例として、実験の記録を見て選びました。</div>
 </section>
 
 <section class="card" id="sec2">
@@ -3172,7 +3201,7 @@ body[data-ez411show="found"] #ez47Rev .ez47-items :is(th, td):nth-child(5):not([
   <div id="custom" hidden class="row"></div>
   <div class="mgrp">組み合わせ（R と LLM〈ローカル・Sonnet〉）<button class="tip" type="button" title="検査プログラム R と、ローカルの LLM・Sonnet（システム）の結果を組み合わせます。R→L は R が決められないセルだけを LLM に 1 つずつ問います（Sonnet なら 1 セル＝1 本・5 セルまで）。記号の意味は「この研究について」の用語にあります。" aria-label="説明" aria-expanded="false">?</button><span class="tipt">検査プログラム R と、ローカルの LLM・Sonnet（システム）の結果を組み合わせます。R→L は R が決められないセルだけを LLM に 1 つずつ問います（Sonnet なら 1 セル＝1 本・5 セルまで）。記号の意味は「この研究について」の用語にあります。</span></div>
   <div class="row"><label class="tg"><input type="checkbox" id="kRL" checked> <span data-arm="R→L">R→L</span></label><label class="tg"><input type="checkbox" id="kLR" checked> <span data-arm="L→R">L→R</span></label><label class="tg"><input type="checkbox" id="kU" checked> <span data-arm="R∪L">R∪L</span></label><label class="tg"><input type="checkbox" id="kI" checked> <span data-arm="R∩L">R∩L</span></label><label class="tg"><input type="checkbox" id="kM"> 多数決</label></div>
-  <div class="mgrp">Claude アプリと同じ使い方（チャット・比べ用）<button class="tip" type="button" title="段階2 と同じ指示の文・同じ送り方で Sonnet に 1 通送り、会話をそのまま ④ に出します。R とは組みません（Claude アプリで使う時と同じ）。1 回で Sonnet の 1 日の上限を 1 本使います。" aria-label="説明" aria-expanded="false">?</button><span class="tipt">段階2 と同じ指示の文・同じ送り方で Sonnet に 1 通送り、会話をそのまま ④ に出します。R とは組みません（Claude アプリで使う時と同じ）。1 回で Sonnet の 1 日の上限を 1 本使います。</span></div>
+  <div class="mgrp">Claude アプリと同じ使い方（チャット・比べ用）<button class="tip" type="button" title="以前の評価の実験と同じ指示の文・同じ送り方で Sonnet に 1 通送り、会話をそのまま ④ に出します。R とは組みません（Claude アプリで使う時と同じ）。1 回で Sonnet の 1 日の上限を 1 本使います。" aria-label="説明" aria-expanded="false">?</button><span class="tipt">以前の評価の実験と同じ指示の文・同じ送り方で Sonnet に 1 通送り、会話をそのまま ④ に出します。R とは組みません（Claude アプリで使う時と同じ）。1 回で Sonnet の 1 日の上限を 1 本使います。</span></div>
   <div id="chatRows"></div>
   </div></div>
 </section>
@@ -3495,8 +3524,8 @@ const ROLE_JA = {"top1": "1 位", "top2": "2 位", "top3": "3 位", "e4b-base": 
 const roleJa = r => ROLE_JA[String(r || "").replace(/-(L3P|L0)$/, "")] || "";
 
 const PJ = {L3P: "確定ルールつき", L0: "表だけ"};
-const pj = p => PJ[p] ? `${PJ[p]}（${p}）` : p;
-const PJS = {L3P: "＋ルール（L3P）", L0: "表だけ（L0）"};
+const pj = p => p === "L3P" ? PJ.L3P : PJ[p] ? `${PJ[p]}（${p}）` : p;
+const PJS = {L3P: "＋確定ルール", L0: "表だけ（L0）"};
 
 const lightModels = (all) => (META.candidates || []).filter(c => (all ? /(:4b-|:e4b-it-qat$)/ : /:e4b-it-qat$/).test(c.model)).map(c => ({model: c.model, prompt: "L3P", think: "on", light: true}));
 function renderPresetNote(){
@@ -3521,7 +3550,7 @@ function renderRoles(){
   pre.value = "light";
   const c = R.combo;
   if (c){ const el = document.querySelector(`[data-arm="${c.arm}"]`); if (el) el.textContent = `${c.arm}（選ばれた組み合わせ）`; }
-  $("rolesNote").textContent = R.note + (c ? `・選ばれた組み合わせ: ${c.arm}（${c.label}・${c.prompt}・推論 ${c.think === "off" ? "OFF" : "ON"}）` : R.combo_hidden ? "・選ばれた組み合わせは盲の間は伏せた" : "・組み合わせの役は無い")
+  $("rolesNote").textContent = R.note + (c ? `・選ばれた組み合わせ: ${c.arm}（${c.label}・${pj(c.prompt)}・推論 ${c.think === "off" ? "OFF" : "ON"}）` : R.combo_hidden ? "・選ばれた組み合わせは盲の間は伏せた" : "・組み合わせの役は無い")
     + (R.skipped && R.skipped.length ? `・画面で実行できない役: ${R.skipped.join("・")}` : "");
 }
 
@@ -3641,7 +3670,12 @@ function srcOf(a, slot, run){
   return normMode(run && run.mode) || normMode(a.source) || slot;
 }
 const isPaused = (a, src) => a.paused || (src === "bg" && a.status === "stopped" && /実験/.test(a.why || ""));
-function isFake(a, run){ return (a.kind === "llm" && (a.fake || run.test_backend)) || (a.kind === "sonnet" && run.sonnet_fake) || (a.kind === "chat" && (a.fake || run.sonnet_fake)); }
+
+const isExpRec = a => !!a.rec_fin || (a.source === "record" && /^実験の記録（/.test(a.note || ""));
+const isAi = a => a.kind === "llm" || a.kind === "sonnet" || a.kind === "chat";
+function isFake(a, run){ if (!isAi(a)) return false; if (a.fake) return true; if (isExpRec(a)) return false; return !!(a.kind === "llm" ? run.test_backend : run.sonnet_fake); }
+
+const onlyExpRec = d => { const m = ((d && d.arms) || []).filter(a => isAi(a) && !a.hidden); return m.length > 0 && m.every(a => isExpRec(a) && !a.fake); };
 function mark(a, slot, run, small){
   const src = srcOf(a, slot, run), sm = small ? " sm" : "";
   const fake = isFake(a, run) ? '<span class="mk-fake">試験用</span>' : "";
@@ -3680,6 +3714,7 @@ function runElapsed(s){
 
 const isActive = a => a.status === "running" || (a.status === "waiting" && !!a.progress && !["queued", "waiting", "done", "stopped"].includes(a.progress.phase));
 const stView = a => isActive(a) ? "running" : a.status;
+const cutJa = a => a.status === "length" && a.cut ? "途中で切れた（検査プログラムの指摘だけ）" : "";
 function progLine(a, s){
   if (!isActive(a)) return "";
   const p = normProg(a.progress, s.data), at = s.at;
@@ -3702,6 +3737,7 @@ function progLine(a, s){
   return `<div class="pline">${p.phase === "stalled" ? "" : '<span class="spin" aria-hidden="true"></span>'}${parts.join("")}</div>`;
 }
 function matchCell(a){
+  if (a.unreplayable) return ` <span class="match" data-match="none">再現できない</span><div class="small">${esc(a.match_why)}</div>`;
   if (a.match === true) return ' <span class="match ok" data-match="ok">✓ 記録と一致</span>';
   if (a.match === false) return ` <span class="match bad" data-match="bad">✗ 違う${a.diff_cells ? `（${a.diff_cells} セル）` : ""}</span>` + (a.match_why ? `<div class="small">${esc(a.match_why)}</div>` : "");
   return "";
@@ -3721,7 +3757,7 @@ const visibleArms = () => {
     for (const a of s.data.arms || []) if (!a.hidden) out.push({a, s, uid: k + ":" + a.key}); }
   return out;
 };
-const hasResult = a => a.status === "ok";
+const hasResult = a => a.status === "ok" || !!(a.status === "length" && a.cut);
 function msgBar(x){
   const a = x.a;
   if (!a.why || DISMISSED.has(x.uid)) return a.note ? `<span class="small muted">${esc(a.note)}</span>` : "";
@@ -3739,7 +3775,7 @@ function replayBox(){
   const bad = r.table_ok === false || (d.done && r.n_total && r.n_match !== r.n_total) || r.record_md5_ok === false;
   let h = `<div class="rbanner${bad ? " bad" : ""}" id="rbanner"><span class="mk mk-replay">再現</span> ${esc(r.record_t0)} に本物で実行した記録（<span class="md5">${esc(fnameJa(r.record_file))}</span>・照合の符号（md5 の頭） <span class="md5">${esc(hexShow((r.record_md5 || "").slice(0, 12)))}</span>${md5ok}）${head}${tally}`;
   if (r.table_ok === false) h += `<div class="match bad">✗ 表が記録と違うので止めました</div>`;
-  if ((d.arms || []).some(a => a.source === "record")) h += `<div class="small">v${esc(r.record_version || "2.1")} の記録: 生の答えが無いので、L・Sonnet・組み合わせは 📄 記録のまま 出しています（R・R+・Z だけ通し直した）。</div>`;
+  if ((d.arms || []).some(a => a.source === "record")) h += `<div class="small">v${esc(r.record_version || "2.1")} の記録: 通し直せない列（生の答えが無い列など）は 📄 記録のまま 出しています（ほかの列は通し直した）。</div>`;
   if ((r.code_diff || []).length) h += `<div class="small">手順の版が記録と違う file: ${r.code_diff.map(esc).join("・")}（結果が違えばここが理由の候補）</div>`;
   if (d.steps) h += `<ol class="steps">${d.steps.map(x => `<li class="s-${esc(x.state)}">${x.state === "done" ? "✓" : x.state === "running" ? '<span class="spin" aria-hidden="true"></span>' : x.state === "error" ? "✗" : "·"} ${esc(x.name)}${x.sec != null ? ` ${esc(x.sec)} 秒` : ""}</li>`).join("")}</ol>`;
   return h + "</div>";
@@ -3892,14 +3928,14 @@ function bundleHead(B){
   return h;
 }
 function stageGroup(id){ const p = String(id || "").split("-")[0]; return GROUPS.find(g => g[0] === p) ? p : "other"; }
-const T51_ROWS = [["Gemma 4 E4B", "表のみ", "0.210", "", "", "0.210046"], ["Gemma 4 E4B", "表＋規則", "0.177", "", "", "0.176678"], ["Gemma 4 E4B", "表＋ハーネス", "0.864865", "0.790419", "0.931818", "0.864865"], ["Gemma 4 E4B（LoRA 版）", "表のみ", "0.136", "", "", "0.136364"], ["Gemma 4 E4B（LoRA 版）", "表＋規則", "0.159", "", "", "0.158730"], ["Gemma 4 E4B（LoRA 版）", "表＋ハーネス", "0.868966", "0.791043", "0.936508", "0.868966"], ["Qwen4-35B-A3B", "表＋ハーネス", "0.888889", "0.818182", "0.947368", "0.888889"], ["Gemma 4 26B-A4B（探索）", "表＋ハーネス", "0.844156", "0.753425", "0.925373", "0.844156"], ["Claude Sonnet 5.5", "表のみ", "0.864", "", "", "0.863905"], ["Claude Sonnet 5.5", "表のみ＋Web 検索", "0.735", "", "", "0.734694"], ["Claude Sonnet 5.5", "表＋規則", "0.764", "", "", "0.764331"], ["Claude Sonnet 5.5", "表＋規則＋計算の道具", "0.800", "", "", "0.800000"], ["Claude Sonnet 5.5", "表＋規則＋Web 検索", "0.807", "", "", "0.807453"], ["Claude Sonnet 5.5", "表＋ハーネス", "0.868", "", "", "0.867925"]];
+let T51_ROWS = [];
 async function showResults(){
   $("bundleHead").innerHTML = ""; $("resStage").hidden = true; $("resStage").innerHTML = ""; $("resList").hidden = false;
   $("resList").innerHTML = `<div class="stpage"><section class="card" id="tab51"><h2>確証用データでの総合 F1 値（卒業論文の表5-1）</h2>`
     + `<p>確証用データは、38 の自治体の表から 20 行ずつ取った 38 問題で、入れた誤りは 76 個。総合 F1 値は、誤りのセルを指して正しい値に直した指摘と、正しい値が決まらない誤りで値を出さずに保留した指摘だけを正解と数えた F1 値で、0〜1 の値をとり、大きいほど良い。</p>`
     + `<div class="scroll tall"><table id="t51"><thead><tr><th>モデル</th><th>条件</th><th class="num">総合 F1 値</th><th class="num">95% 信頼区間</th></tr></thead><tbody>`
     + T51_ROWS.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="num"><b>${(+r[2]).toFixed(3)}</b></td><td class="num">${r[3] ? `${(+r[3]).toFixed(3)}〜${(+r[4]).toFixed(3)}` : "—"}</td></tr>`).join("")
-    + `</tbody></table></div><p class="small muted">信頼区間は、表＋ハーネスのオープンモデルだけに示す。ほかの条件は点推定だけを示す（—）。「（探索）」は、検定に使わず参考に示す条件。この表の値の大小だけでは、条件どうしの確かな差は言えない。差の区間と検定の判定は、論文の表5-2・表5-3 にある。値は小数 3 桁に丸めた。元の値は、公開リポジトリの results/tables/table5-1.csv。</p></section></div>`;
+    + `</tbody></table></div><p class="small muted">「（探索）」は、検定に使わず参考に示す条件。この表の値の大小だけでは、条件どうしの確かな差は言えない。差の区間は論文の表5-2、検定の判定は表5-3 と表5-4 にある。値は小数 3 桁に丸めた。元の値は、公開リポジトリの results/tables/table5-1.csv。</p></section></div>`;
 }
 const asList = v => Array.isArray(v) ? v : (v == null || v === "" ? [] : [v]);
 function evClass(ev){
@@ -4251,7 +4287,7 @@ function scoreHtml(same, RUN, ans, key){
     + `</tbody></table></div>`;
 
   h += `<h3>順位（${MJ} の大きい順・同じ値は同じ順位で、時間の短い順に並べる）</h3><div class="scroll"><table class="rank"><thead><tr><th class="num">No.</th><th class="num">順位</th><th>条件</th><th>出どころ</th>${fixOk.size ? `<th class="num">総合 F1</th>` : ""}<th class="num">検出の F1</th><th class="num">正しく直した</th><th class="num">適合率</th><th class="num">再現率</th><th class="num">見つけた</th><th class="num">見逃し</th><th class="num">誤検出</th><th class="num">所要（秒）</th></tr></thead><tbody>`
-    + ord.map(r => `<tr class="${r.rank === 1 ? "rk1" : ""}"><td class="num">${r.no}</td><td class="num">${r.rank}</td><td>${mark(r.x.a, r.x.s.slot, r.x.s.data, true)}${esc(r.x.a.label)}${cut(r.x) ? `<div class="small muted">答えが途中で切れた（指摘 0 と数える）</div>` : ""}${plainH(r.x.a)}</td><td class="small">${src(r)}</td>${fixOk.size ? `<td class="num"><b>${f4(r.all)}</b></td>` : ""}<td class="num">${f4(r.f)}</td><td class="num">${r.hc == null ? "—" : `${r.hc}／${truth.length}`}</td><td class="num">${f4(r.p)}</td><td class="num">${f4(r.r)}</td><td class="num">${r.tp}</td><td class="num">${r.fn}</td><td class="num">${r.fp}</td><td class="num">${r.sec == null ? "—" : r.sec}${r.base != null ? `<div class="small muted">元の条件 ${r.base} 秒を含む</div>` : ""}</td></tr>`).join("")
+    + ord.map(r => `<tr class="${r.rank === 1 ? "rk1" : ""}"><td class="num">${r.no}</td><td class="num">${r.rank}</td><td>${mark(r.x.a, r.x.s.slot, r.x.s.data, true)}${esc(r.x.a.label)}${cut(r.x) ? `<div class="small muted">${r.x.a.cut ? "AI の答えは途中で切れた（検査プログラムの指摘は数える）" : "答えが途中で切れた（指摘 0 と数える）"}</div>` : ""}${plainH(r.x.a)}</td><td class="small">${src(r)}</td>${fixOk.size ? `<td class="num"><b>${f4(r.all)}</b></td>` : ""}<td class="num">${f4(r.f)}</td><td class="num">${r.hc == null ? "—" : `${r.hc}／${truth.length}`}</td><td class="num">${f4(r.p)}</td><td class="num">${f4(r.r)}</td><td class="num">${r.tp}</td><td class="num">${r.fn}</td><td class="num">${r.fp}</td><td class="num">${r.sec == null ? "—" : r.sec}${r.base != null ? `<div class="small muted">元の条件 ${r.base} 秒を含む</div>` : ""}</td></tr>`).join("")
     + `</tbody></table></div><div class="small muted">${fixOk.size ? "総合 F1＝誤りの場所を指し、正しい値に直した指摘だけを正解と数えた F1（論文の主の指標・0〜1・大きいほど良い）。" : ""}検出の F1＝場所を指せたかだけで数えた F1（直す値は問わない）。適合率と再現率は検出の値。適合率は、何も指さなかった条件では決まらない（—）。1 つの表の値で、論文の値（38 の表の合計）とは別。</div>`;
 
   const W = 760, L = 200, top = 22, X = v => L + (v || 0) * (W - L - 240);
@@ -4385,7 +4421,7 @@ function renderDetail(RUN, same, ans, key){
   DSIG = sig;
   tabs.innerHTML = xs.map(x => `<button type="button" data-dsel="${esc(x.uid)}" aria-pressed="${x.uid === DSEL}">${mark(x.a, x.s.slot, x.s.data, true)}${esc(shortLabel(x.a.label))}</button>`).join("");
   const x = xs.find(y => y.uid === DSEL), a = x.a;
-  let h = `<div><b>${esc(a.label)}</b>${plainH(a)} <span class="st-${esc(a.status)}">${esc(ST[a.status] || a.status)}</span>${a.why ? ` <span class="small muted">${esc(a.why)}</span>` : ""}</div>`;
+  let h = `<div><b>${esc(a.label)}</b>${plainH(a)} <span class="st-${esc(a.status)}">${esc(cutJa(a) || ST[a.status] || a.status)}</span>${a.why ? ` <span class="small muted">${esc(a.why)}</span>` : ""}</div>`;
   h += chatHtml(a, x.s.data);
   if (hasResult(a)) h += judgeHtml(x, RUN, ans, key);
   if (APRES.has(x.uid)) h += applyHtml(x.uid, APRES.get(x.uid), x.s.data);
@@ -4441,7 +4477,7 @@ function render(){
   bgPanel();
   if (!RUN){ counters(); return; }
   $("runMeta").innerHTML = `データの種類: ${esc(RUN.family_name)}・出力の上限 ${Number(RUN.num_predict).toLocaleString()}（${esc(RUN.num_predict_from)} から）・Sonnet は ${esc(RUN.sonnet_via)}・実行系の版 ${esc(RUN.sonnet_version)}・モデル ${esc(RUN.sonnet_model)}`
-    + (RUN.test_backend ? "・<b>ローカルの LLM は試験用</b>" : "") + (RUN.sonnet_fake ? "・<b>Sonnet は偽物</b>" : "") + (RUN.error ? `<div class="errbar">${esc(String(RUN.error).replace("全部回す", "全部の実行"))}</div>` : "");
+    + (RUN.test_backend && !onlyExpRec(RUN) ? "・<b>ローカルの LLM は試験用</b>" : "") + (RUN.sonnet_fake && !onlyExpRec(RUN) ? "・<b>Sonnet は偽物</b>" : "") + (RUN.error ? `<div class="errbar">${esc(String(RUN.error).replace("全部回す", "全部の実行"))}</div>` : "");
   $("replayBox").innerHTML = replayBox();
   $("playRow").hidden = !playSource();
   const xs = visibleArms();
@@ -4451,7 +4487,7 @@ function render(){
     const pl = progLine(a, s);
     return g + `<tr data-src="${esc(srcOf(a, s.slot, s.data))}" data-uid="${esc(x.uid)}">
     <td>${mark(a, s.slot, s.data)}<div>${esc(a.label)}</div>${plainH(a)}${a.inst ? instLine(a) : ""}${a.model_ids?.length ? `<div class="small muted mid">答えたモデル: ${esc(a.model_ids.join("・"))}</div>` : ""}</td>
-    <td class="st-${esc(stView(a))}">${isActive(a) ? '<span class="spin" aria-hidden="true"></span> ' : ""}${esc((s.slot === "live" && stopTxt(a)) || ST[stView(a)] || a.status)}${hasResult(a) ? matchCell(a) : ""}</td>
+    <td class="st-${esc(stView(a))}">${isActive(a) ? '<span class="spin" aria-hidden="true"></span> ' : ""}${esc((s.slot === "live" && stopTxt(a)) || cutJa(a) || ST[stView(a)] || a.status)}${hasResult(a) ? matchCell(a) : ""}</td>
     <td>${timeCell(a, s)}</td><td>${esc(a.think)}</td>
     <td>${hasResult(a) ? a.cells.length : "—"}</td><td>${hasResult(a) ? (a.dropped || 0) : "—"}</td><td>${msgBar(x)}</td></tr>`
     + (pl ? `<tr class="prog" data-prog="${esc(x.uid)}"><td colspan="7">${pl}</td></tr>` : ""); }).join("");
@@ -4551,8 +4587,9 @@ async function init(){
   if (q.get("mono") === "1") document.body.classList.add("mono");
   if (q.get("slide") === "1") document.body.classList.add("slide");
   META = await api("/api/meta");
+  T51_ROWS = (META.t51 || []).map(r => [r.model, r.condition, r.f1, r.lo, r.hi, r.f1]);
   $("family").innerHTML += META.families.map(f => `<option value="${esc(f.id)}">${esc(f.name)}</option>`).join("");
-  $("sonPrompts").innerHTML = META.prompts.map(p => `<div class="mrow"><span class="mname">Sonnet＋${esc(SPJ[p] || p)}（システム） <span class="sub">${esc(p)}</span></span>`
+  $("sonPrompts").innerHTML = META.prompts.map(p => `<div class="mrow"><span class="mname">Sonnet＋${esc(SPJ[p] || p)}（システム） <span class="sub">${esc(p === "L3P" ? "確定ルール" : p)}</span></span>`
     + `<label class="tg"><input type="checkbox" class="sp" value="${p}"> ▶ 実行</label><span class="mest" data-est="sonnet|${esc(p)}"></span>`
     + tipH(p === "L3P" ? "確定ルールつきの指示（L3P）で表を渡します。記号は記録・結果の束と同じです。" : p === "L0" ? "表だけの指示（L0）で表を渡します。" : `指示の記号 ${p}（記録・結果の束と同じ）で表を渡します。`) + `</div>`).join("");
   $("sonNote").textContent = `${META.sonnet.via}・${META.sonnet.model}・版 ${META.sonnet.version || "不明"}・考える深さ ${META.sonnet.effort || "既定"}（推論は切れない）。`
@@ -4616,8 +4653,8 @@ function ezSay(t){ const el = $("ezLive"); el.textContent = ""; setTimeout(() =>
 const EZ_SAMPLES = {
   evac: {name: "見本 1 避難場所の表（実験の記録）", rows: 20, err: "まちがい 4 つ", rec: true,
     desc: "公開されている避難場所の表から 20 行を選び、まちがいを 4 つ入れた問題（研究の確かめ用）。4 つの AI と 3 つのやり方の 12 とおりを実験で回した記録から、約 10 秒で結果を出します。出典: 福岡県川崎町「川崎町指定緊急避難場所一覧」（CC BY 4.0）を加工。"},
-  evac2: {name: "見本 2 避難場所の表（その場で実行）", rows: 20, err: "まちがい 5 つ（ほかに、まちがいに見えて正しい所 1 つ）",
-    desc: "公開されている避難場所の表から 20 行を選び、まちがいを 5 つと、まちがいに見えて正しい値を 1 つ入れた問題（研究の確かめ用）。押すたびに AI へ送り、毎回新しく答えを作ります。出典: 福岡県みやま市「みやま市指定緊急避難場所データ」（CC BY 4.0）を加工。"},
+  evac2: {name: "見本 2 避難場所の表（その場で実行）", rows: 20, err: "まちがい 4 つ", made: "最終検証の 38 問題のうち、表＋ハーネスの Qwen4 と検査プログラムだけの差が最も大きい 1 問です。違いが見える例として、実験の記録を見て選びました。", how: "ここでの値は、今その場で回した結果です。実験の記録の値とは違うことがあります。",
+    desc: "公開されている避難場所の表から 20 行を選び、まちがいを 4 つ入れた問題（研究の確かめ用）。最終検証の 38 問題のうち、表＋ハーネスの Qwen4 と検査プログラムだけの差が最も大きい 1 問です。違いが見える例として、実験の記録を見て選びました。押すたびに AI へ送り、毎回新しく答えを作ります。出典: 佐賀県多久市「多久市　指定緊急避難場所一覧」（CC BY 4.0）を加工。"},
 };
 
 const EZ_CONDS = [
@@ -4890,9 +4927,11 @@ function ezCondHtml(c, withModel){
     + (withModel ? `<span class="ez-cmodel">使うモデル: ${esc(ezModelTxt(c))}</span><span class="ez-cdesc">決まりの使い方: ${esc(c.rule)}</span>` : "")
     + `<span class="ez-ctag">研究の札: ${esc(c.tag(EZ.lname))}</span>${ok ? "" : `<span class="ez-cwhy">${esc(why)}</span>`}</div>`;
 }
-function ezReady(){
+const ezLasting = id => /今日使える回数|入っていない|使わない設定|行まで|古い版/.test(ezWhyJa(ezCan(ezCond(id))[1]));
+function ezReady(keep){
 
-  const want = EZ.sel.length ? EZ.sel.slice() : ["h4g"], no = EZ.status ? want.filter(id => !ezCond(id) || !ezCan(ezCond(id))[0]) : [];
+  const want = EZ.sel.length ? EZ.sel.slice() : ["h4g"], stay = keep || (EZ.sel.length && EZ.mine === want.join()), no = EZ.status ? want.filter(id => !ezCond(id) || !ezCan(ezCond(id))[0] && !(stay && !ezLasting(id))) : [];
+  if (EZ.mine === want.join()) EZ.mine = want.filter(id => !no.includes(id)).join();
   EZ.sel = want.filter(id => !no.includes(id));
   if (!EZ.sel.length) EZ.sel = [ezCan(ezCond("h4g"))[0] ? "h4g" : "rv"];
   if (no.length) EZ.swap = {out: no.filter(ezCond).map(id => `「${ezWayName(id, want)}」`).join("と"), why: [...new Set(no.filter(ezCond).map(id => ezWhyJa(ezCan(ezCond(id))[1])))].join("・"), to: EZ.sel.join()};
@@ -4953,7 +4992,7 @@ function ezWhyJa(why, st){
 function ezWayName(id, ids){ const c = ezCond(id), n = ezWayStaff(c); return (ids || []).some(x => x !== id && ezWayStaff(ezCond(x)) === n) ? c.name : n; }
 const EZ_SETJA = "「点検のしかたを変える（詳細設定）」";
 function ezLostJa(ids){
-  return (ids || []).map(id => [id, ezArmOf(EZ.data || {}, id)]).filter(([, a]) => !a || a.status !== "ok").map(([id, a]) => [ezWayName(id, ids), ezWhyJa(a && a.why, a ? a.status : "error"), a ? a.status : ""]); }
+  return (ids || []).map(id => [id, ezArmOf(EZ.data || {}, id)]).filter(([, a]) => !a || !hasResult(a)).map(([id, a]) => [ezWayName(id, ids), ezWhyJa(a && a.why, a ? a.status : "error"), a ? a.status : ""]); }
 function ezNoResult(ids){
   const xs = ezLostJa(ids), w = xs.length ? xs[0][1] : "途中で止まった", cut = xs.some(x => x[2] === "length"), bad = xs.length > 0 && xs.every(x => x[1] === "答えが読めなかった");
   const what = xs.length > 1 ? `どのやり方も、結果を出せませんでした。${xs.map(x => `「${x[0]}」は${x[1]}`).join("、")}。`
@@ -4971,7 +5010,9 @@ function ezNoStart(what, next){
   ezSteps(); ezMsg("ezMsg2", "err", what, next);
 }
 function ezSwapJa(){
-  const s = EZ.swap; if (!s || EZ.sel.join() !== s.to) return null;
+  const s = EZ.swap; if (!s || EZ.sel.join() !== s.to){
+    const no = EZ.status && EZ.table && !EZ.picks && !EZ.running && !$("ezMsg2").innerHTML.trim() ? EZ.sel.filter(id => !ezCan(ezCond(id))[0]) : [];
+    return no.length ? ["いまは使えないやり方がある", `${no.map(id => `「${ezWayName(id, EZ.sel)}」`).join("と")}は使えない（${[...new Set(no.map(id => ezWhyJa(ezCan(ezCond(id))[1])))].join("・")}）。選び方は替えていません。`] : null; }
   const to = EZ.sel.map(id => `「${ezWayName(id, EZ.sel)}」`).join("と");
   return s.out ? ["選び方を替えた", `${s.out}は使えない（${s.why}）。いまの選びは${to}。`] : ["選び方を戻した", `表を替えたので、いまの選びは${to}。`];
 }
@@ -4983,7 +5024,9 @@ async function ezGo(){
   await ezWaitMeta(); await ezRefreshStatus();
   if (EZ.down) return ezNoStart(EZ_LOST[0], "表と選び方は、そのまま残っています。" + EZ_LOST[1]);
   const bad = EZ.sel.filter(id => !ezCan(ezCond(id))[0]);
-  if (bad.length){ ezReady(); const w = EZ.swap || {}; EZ.swap = null;
+  if (bad.length && !bad.some(ezLasting)) return ezNoStart(`${bad.map(id => `「${ezWayName(id, EZ.sel)}」`).join("と")}は、いまは使えません（${[...new Set(bad.map(id => ezWhyJa(ezCan(ezCond(id))[1])))].join("・")}）。`,
+    `選び方は替えていません。少し待って、もう一度押してください。続く時は、${EZ_SETJA}で、ほかのやり方を選んでください。`);
+  if (bad.length){ ezReady(true); const w = EZ.swap || {}; EZ.swap = null;
     return ezNoStart(`${w.out}は、いまは使えません（${w.why}）。`, `選び方を${EZ.sel.map(id => `「${ezWayName(id, EZ.sel)}」`).join("と")}に替えました。このままでよければ、もう一度押してください。ほかのやり方は、${EZ_SETJA}で選べます。`); }
   const extOut = !EZ.sid && EZ.sel.some(id => ezCond(id).model === "ext");
   if (extOut && !(await ezAskExt(`「${EZ.name}」（${num(EZ.table.rows.length)} 行）`))){ go.disabled = false; if (!EZ.picks) ezReady(); EZ.fail = "no"; return ezMsg("ezMsg2", "info", "外部へは送っていません。", "このパソコンの中だけで点検する時は、詳細設定で AI を選び直してください。"); }
@@ -5010,15 +5053,15 @@ const ezSecTxt = s => s == null ? "" : s < 1 ? "1 秒未満" : `${Math.round(s)}
 function ezArmOf(d, id){ return (d.arms || []).find(a => a.key === ezCond(id).key(EZ.lk)) || null; }
 async function ezTick(){
   if (!EZ.run) return;
-  let d;
-  try{ d = await api("/api/run/" + EZ.run); }
-  catch(e){ if (++EZ.miss >= 15){ clearInterval(EZ.poll); EZ.poll = null; EZ.running = false; ezReady(); ezSteps(); ezMsg("ezMsg2", "err", "この画面のもとになるプログラムとの、つながりが切れました。", "表と選び方は、そのまま残っています。" + EZ_LOST[1]); } return; }
+  let d; const id = EZ.run;
+  try{ d = await api("/api/run/" + id); if (EZ.run !== id || !EZ.running) return; }
+  catch(e){ if (EZ.run !== id || !EZ.running) return; if (++EZ.miss >= 15){ clearInterval(EZ.poll); EZ.poll = null; EZ.running = false; ezReady(); ezSteps(); ezMsg("ezMsg2", "err", "この画面のもとになるプログラムとの、つながりが切れました。", "表と選び方は、そのまま残っています。" + EZ_LOST[1]); } return; }
   EZ.miss = 0; EZ.data = d;
   const arms = d.arms || [], R = arms.find(a => a.key === "R" || a.key === "R+");
   const sec = (Date.now() - EZ.t0) / 1000, tot = EZ.run_sel.some(x => x !== "r" && x !== "rp") ? 2 : 1;
   const ph = (!R || ["waiting", "running"].includes(R.status)) ? 1 : Math.min(2, tot);
-  $("ezArms").innerHTML = EZ.run_sel.map(id => { const a = ezArmOf(d, id), st = a ? a.status : "waiting", m = EZ_ST[st] || ["bad", "✗", "結果なし"];
-    return `<li class="ez-arm st-${esc(m[0])}"><span class="ez-pill ${m[0]}"><span aria-hidden="true">${m[1]}</span> ${esc(m[2])}</span> ${esc(ezCond(id).name)}`
+  $("ezArms").innerHTML = EZ.run_sel.map(id => { const a = ezArmOf(d, id), st = a ? a.status : "waiting", m = EZ_ST[st] || (a && a.cut ? ["todo", "!", "途中で切れた"] : ["bad", "✗", "結果なし"]);
+    return `<li class="ez-arm st-${esc(m[0])}"><span class="ez-pill ${m[0]}"><span aria-hidden="true">${m[1]}</span> ${esc(m[2])}</span> ${esc(document.body.dataset.ez47 === "on" ? ezWayName(id, EZ.run_sel) : ezCond(id).name)}`
       + `${st === "ok" && a.sec != null ? `<span class="ez-help">（${ezSecTxt(ezSec(d, a))}・直すところ ${(a.cells || []).length} か所）</span>` : ""}</li>`; }).join("");
   if (!d.done){
     $("ezNow").innerHTML = `<span class="spin" aria-hidden="true"></span>${EZ.stopping ? "やめています…" : `いま: ${esc(EZ_PH[ph - 1])}（${ph}／${tot}）`}`;
@@ -5038,7 +5081,7 @@ async function ezStop(){
 }
 function ezPickArm(d, id){
   const a = ezArmOf(d, id);
-  if (a && a.status === "ok") return {a, partial: false};
+  if (a && hasResult(a)) return {a, partial: false};
   if (id === "rl" || id === "ru"){ const R = (d.arms || []).find(x => x.key === "R" && x.status === "ok"); if (R) return {a: R, partial: true}; }
   return {a: null, partial: false, why: a ? (a.why || a.status) : ""};
 }
@@ -5047,7 +5090,7 @@ function ezDone(d){
   ezReady(); $("ezGo").textContent = EZ.sel.length > 1 ? `もう一度 比べて確かめる（${EZ.sel.length} つ）` : "もう一度確かめる"; $("ezGo").classList.remove("pri", "go"); $("ezGoHelp").hidden = true;
   if (EZ.stopping){ EZ.stopping = false; EZ.fail = "stop"; ezSteps(); return ezMsg("ezMsg2", "info", "点検をやめました。", "もう一度「確かめる」を押すと、はじめからやり直します。"); }
   const picks = EZ.run_sel.map(id => ({id, ...ezPickArm(d, id)}));
-  const first = picks.find(p => p.a && /^h4/.test(p.id)) || picks.find(p => p.a);
+  const first = picks.find(p => p.a && !p.a.cut && /^h4/.test(p.id)) || picks.find(p => p.a && /^h4/.test(p.id)) || picks.find(p => p.a);
   if (!first){ ezSteps(); return ezMsg("ezMsg2", "err", ...ezNoResult(EZ.run_sel)); }
   EZ.picks = picks;
   ezRunSum(d, picks);
@@ -5055,7 +5098,7 @@ function ezDone(d){
   ezArmPick();
   ezShowOne(first.id);
   ezAfterChange(true);
-  $("ezFoot").textContent = d.test_backend || d.sonnet_fake ? "（いまは試しの接続で動いています。結果は動きを見せるための見本で、本物のモデルの答えではありません。）" : "";
+  $("ezFoot").textContent = (d.test_backend || d.sonnet_fake) && !onlyExpRec(d) ? "（いまは試しの接続で動いています。結果は動きを見せるための見本で、本物のモデルの答えではありません。）" : "";
   ezGoStep(4);
   const n = (first.a.cells || []).length;
   ezSay(n ? `点検が終わりました。直すところが ${n} か所あります。` : "点検が終わりました。直すところは見つかりませんでした。");
@@ -5083,9 +5126,11 @@ function ezArmPick(){
     const i = EZ.picks.indexOf(p);
     return `<button type="button" class="ez-btn sm" data-ezone="${p.id}" aria-pressed="false">方法 ${i + 1}: ${esc(ezCond(p.id).name)}</button>`; }).join("");
 }
+const ezCutJa = (a, tail = "候補は検査プログラムの指摘だけ") => a.cut.n < a.cut.of ? `Excel ${a.cut.rows.map(x => [...new Set(x.match(/\d+/g).map(n => +n + 1))].join("〜") + " 行目").join("と ")}は検査プログラムの指摘だけ` : tail;
 function ezShowOne(id){
   const p = EZ.picks.find(x => x.id === id); if (!p || !p.a) return;
   EZ.arm = p.a; EZ.armId = id; EZ.partial = p.partial;
+  if (p.a.cut && !EZ.log.some(x => x.run === EZ.run && x.arm === id)){ ezLogAdd(`AI の答えは途中で切れた（${ezWayName(id, EZ.picks.map(x => x.id))}）。${ezCutJa(p.a)}`, []); const x = EZ.log[EZ.log.length - 1]; if (x) Object.assign(x, {run: EZ.run, arm: id}); }
   document.querySelectorAll("[data-ezone]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ezone === id)));
   ezRender();
   ezDock();
@@ -5157,6 +5202,13 @@ function ezMapHtml(cs){
     + `</tbody></table></div>`;
 }
 const ezDeep = r => /セルの問い|推論 ?(ON|OFF)|L3P|L0|QAT|fix→/.test(String(r || ""));
+
+function ezAiUse(c, arm){
+  const a = arm || EZ.arm || {};
+  if (c.from === "AI" || (/^(llm|sonnet|chat)$/.test(a.kind || "") && !/^H4\|/.test(a.key || ""))) return "found";
+  if (((a.h4_r4 || {}).fixed || []).some(([r, k]) => r === c.row && k === c.column)) return "";
+  return typeof c.fix === "string" && (c.reasons || []).includes(`AI の答え: 直す（${c.fix}）`) ? "fix" : "";
+}
 const ezWhy = r => ezDeep(r) ? "" : String(r || "").replace(/^\s*(R\+?|Z|L|LLM)\s*[:：]\s*/, "").replace(/\[[A-Z0-9_-]+\]\s*/g, "").replace(/統制語彙/g, "決まった書き方の一覧").trim();
 function ezCells(arm){
   const cols = EZ.data.table.columns;
@@ -5304,7 +5356,7 @@ function ezDiff(){
     + (onlyC && js.length < cols.length ? `<div class="ez-help">ほかの ${cols.length - js.length} 列は替わっていません（「替わった列だけを見る」を外すと全部の列を見られます）。</div>` : "");
 }
 function ezLogAdd(op, items){
-  if (!items.length && op !== "保存") return;
+  if (!items.length && op !== "保存" && !/^AI の答えは途中で切れた/.test(op)) return;
   const t = ezNow(), named = items.map(x => ({...x, name: EZ.data ? ezRowName(x.row) : ""}));
   EZ.log.push({t, op, items: named});
   ezLogRender(); ezPersist();
@@ -5683,7 +5735,9 @@ function ez40Dialog(){
   d.querySelector(".ez-demo-tabs").addEventListener("keydown", e => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const ks = tabs.map(t => t[0]);
     const cur = ks.indexOf(d.querySelector("[aria-selected='true']").dataset.tab), nx = ks[(cur + (e.key === "ArrowRight" ? 1 : ks.length - 1)) % ks.length]; ez40Tab(nx); $("ezTab-" + nx).focus(); });
   $("ezDemoR").onclick = () => d.close();
-  $("ezPane-run").addEventListener("change", ez40Count); $("ezPane-run").addEventListener("click", e => { if (e.target.id === "ezDmGo") ez40Run(); });
+  $("ezPane-run").addEventListener("change", () => { const old = EZ40.pick || {d: [], c: []}, v = n => [...document.querySelectorAll(`#ezPane-run input[name="${n}"]`)].filter(x => x.checked || (x.disabled && old[n].includes(x.value))).map(x => x.value);
+    EZ40.pick = {d: v("d"), c: v("c")}; ez40Count(); });
+  $("ezPane-run").addEventListener("click", e => { if (e.target.id === "ezDmGo") ez40Run(); });
   $("ezPane-diff").addEventListener("click", e => { const b = e.target.closest("[data-sortr]"); if (!b) return; const k = b.dataset.sortr;
     EZ40.sortR = {k, d: EZ40.sortR.k === k ? -EZ40.sortR.d : (k === "acc" || k === "n" ? -1 : 1)}; ez40Diff(); $("ezPane-diff").querySelector(`[data-sortr="${k}"]`).focus(); });
   $("ezPane-rank").addEventListener("change", ez40Rank);
@@ -5698,6 +5752,7 @@ function ez40Tab(k){
 async function ez40Open(){
   ez40Dialog(); await ezWaitMeta(); await ezRefreshStatus();
   if (!$("ezPane-run").innerHTML) ez40RunPane();
+  else if (!EZ40.busy){ const g = $("ezDmProg").innerHTML; ez40RunPane(); $("ezDmProg").innerHTML = g; }
   $("ezDemoFoot").textContent = EZ.status && (EZ.status.test_backend || EZ.status.sonnet_fake) ? "いまは試しの接続で動いています（走らせた結果は動きを見せる見本です）。" : "";
   $("ezDemo").showModal();
 }
@@ -5709,8 +5764,8 @@ function ez40RunPane(){
   const grp = (id, h, items) => `<fieldset class="ez-dm-g" id="${id}"><legend>${h}</legend>${items}</fieldset>`;
   const chk = (name, v, lab, sub, on, dis) => `<label class="ez-dm-c${dis ? " dis" : ""}"><input type="checkbox" name="${name}" value="${esc(v)}"${on ? " checked" : ""}${dis ? " disabled" : ""}><span><b>${esc(lab)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span></label>`;
   $("ezPane-run").innerHTML = `<p class="ez-dm-lead">データとやり方をいくつでも選び、まとめて走らせます。結果は「結果の違い」で並べて比べられます。</p><div class="ez-dm-grid">`
-    + grp("ezDmData", "1. データ（見本の表）", Object.entries(EZ_SAMPLES).map(([k, s], i) => chk("d", k, s.name, `${s.rows} 行・${s.err}`, true)).join(""))
-    + grp("ezDmCond", "2. やり方", EZ_CONDS.filter(c => ez23(c.id)).map(c => { const [ok, why] = ezCan(c); return chk("c", c.id, c.name, ok ? c.rule : why, ok && ["rv", "h4g"].includes(c.id), !ok); }).join(""))
+    + grp("ezDmData", "1. データ（見本の表）", Object.entries(EZ_SAMPLES).map(([k, s], i) => chk("d", k, s.name, `${s.rows} 行・${s.err}`, EZ40.pick ? EZ40.pick.d.includes(k) : true)).join(""))
+    + grp("ezDmCond", "2. やり方", EZ_CONDS.filter(c => ez23(c.id)).map(c => { const [ok, why] = ezCan(c); return chk("c", c.id, c.name, ok ? c.rule : why, ok && (EZ40.pick ? EZ40.pick.c : ["rv", "h4g"]).includes(c.id), !ok); }).join(""))
     + grp("ezDmTime", "3. かかる時間の目安と、表の送り先", `<div id="ezDmEst"></div>`)
     + `</div><div class="ez-dm-bar"><button type="button" class="ez-btn pri" id="ezDmGo">まとめて走らせる</button><span id="ezDmN" class="ez-dm-n" role="status" aria-live="polite"></span></div>`
     + `<ol class="ez-dm-prog" id="ezDmProg" aria-label="走らせた進み"></ol>`;
@@ -6137,7 +6192,7 @@ ezSteps();
 if (!EZ.table) ez41Open(-1);
 
 const EZ411 = {show: "fix", split: true, apply: "pick", fmt: "csv", name: "pre", keep: false};
-const ez411Sure = c => canFix(c) && !(c.reasons || []).some(ezDeep);
+const ez411Sure = c => canFix(c) && !ezAiUse(c) && !(c.reasons || []).some(ezDeep);
 const ez411Ext = () => EZ411.fmt === "xlsx" ? "xlsx" : "csv";
 function ez411Name(kind){
   const b = ezBase(), e = ez411Ext();
@@ -6197,15 +6252,25 @@ function ez411Body(){
   document.body.dataset.ez411split = EZ411.split ? "1" : "0";
   document.body.dataset.ez411apply = EZ411.apply;
 }
-function ez411Auto(){
-  const sure = (EZ.cur || []).filter(c => ez411Sure(c) && ezState(c).st !== "on");
+
+async function ez411Auto(due){
+  const my = ez411Auto.n = (ez411Auto.n || 0) + 1, Z = window.EZ47, run = EZ.run, mode = EZ411.apply;
+  const was = due || {run, applied: new Map(EZ.applied), keep: new Set(Z ? Z.keep : [])};
+  if (Z){
+    let p;
+    do { p = Z.validate(); await p; if (my !== ez411Auto.n || EZ.run !== run || !EZ.picks || EZ411.apply !== mode) return; } while (p !== Z.vwait);
+    if (Z.vstate !== "ok"){ Z.autoDue = was; ezAfterChange(); return; }
+    Z.autoDue = null;
+  }
+  const mine = k => EZ.applied.get(k) !== was.applied.get(k) || (!!Z && Z.keep.has(k) !== was.keep.has(k));
+  const sure = (EZ.cur || []).filter(c => ez411Sure(c) && ezState(c).st !== "on" && (!Z || Z.fixOk(c)) && !mine(EZK(c.row, c.column)));
   if (!sure.length){ ezSay("自動で当てられる確かな所は、ありませんでした。"); ezAfterChange(); return; }
   ezOp("自動で当てる（確かな所）", m => sure.forEach(c => m.set(EZK(c.row, c.column), ezEntry(c))), "⑤ の設定で、確かな所を自動で当てました");
 }
 
 function ez411Stage(d){
   const sel = EZ.run_sel || [], arms = d.arms || [];
-  const hasR = sel.some(id => ["r", "rl", "ru", "rp"].includes(id)), hasM = sel.some(id => ["rl", "l", "ru", "s"].includes(id));
+  const hasR = sel.some(id => ["r", "rl", "ru", "rp"].includes(id)), hasM = sel.some(id => ["rl", "l", "ru", "s"].includes(id) || ezIs23(id));
   const isR = a => a.key === "R" || a.key === "R+", fin = a => !["waiting", "running"].includes(a.status);
   const Rs = arms.filter(isR), Ms = arms.filter(a => !isR(a));
   const ph = [];
@@ -6213,7 +6278,7 @@ function ez411Stage(d){
   let k = ph.length - 1, txt = "結果をまとめています";
   if (hasR && !(Rs.length && Rs.every(fin))){ k = ph.indexOf("r"); txt = "表の値が、決まりに合っているかを確かめています"; }
   else if (hasM && !(Ms.length && Ms.every(fin))){ k = ph.indexOf("m");
-    txt = Ms.some(a => a.status === "running") ? "迷うところを、モデルにくわしく聞いています" : "モデルの用意をしています"; }
+    txt = Ms.some(a => a.status === "running") ? (sel.some(ezIs23) ? "AI の答えを待っています" : "迷うところを、モデルにくわしく聞いています") : "モデルの用意をしています"; }
   return {k: k + 1, n: ph.length, txt};
 }
 
@@ -6259,6 +6324,7 @@ function ez411Xlsx(rows){
     {name: "xl/_rels/workbook.xml.rels", text: `${H}<Relationships xmlns="${NS}/package/2006/relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`},
     {name: "xl/worksheets/sheet1.xml", text: sheet}]);
 }
+const ezEol = (src, csv) => /\r\n/.test(src || "") ? csv.replace(/"(?:[^"]|"")*"|\n/g, m => m === "\n" ? "\r\n" : m) : csv;
 function ez411Down(rows, csvText, fname){
   if (EZ411.fmt !== "xlsx") return ezDownload(csvText, fname);
   const url = URL.createObjectURL(ez411Xlsx(rows)), el = document.createElement("a");
@@ -6271,7 +6337,7 @@ async function ez411Save(){
   try{
     const res = await api("/api/apply", {columns: d.table.columns, rows: d.table.rows, fixes, family: d.family});
     const fname = ez411Name("fix"), rows = ez411CsvParse(res.csv);
-    ez411Down(rows, res.csv, fname);
+    res.csv = ezEol(EZ.csv, res.csv); ez411Down(rows, res.csv, fname);
     let kept = "";
     if (EZ411.keep){
       kept = ez411Name("orig");
@@ -6513,21 +6579,21 @@ ez40RankSel = function(){
   $("ezPane-rank").innerHTML = `<p class="ez-dm-lead">卒業論文の表5-1（確証用データ 38 問題）の総合 F1 値を、モデルと条件の組み合わせごとに並べます。値は 0〜1 で、1 に近いほど、まちがいを見つけて正しく直せたことを表します。</p>`
     + `<div class="ez-rk-sort" role="group" aria-label="並び替え"><span class="ez-help">並び替え:</span>`
     + [["val", "総合 F1 値"], ["model", "モデル"], ["cond", "条件"]].map(([k, l]) => `<button type="button" class="ez-btn sm" data-sortk="${k}">${l}</button>`).join("") + `</div><ol class="ez-rk-l" id="ezRkList"></ol>`
-    + `<p class="ez-help ez-rk-foot">棒の上の細い線は 95% 信頼区間です。区間は、表＋ハーネスのオープンモデルだけに示します。「（探索）」は、検定に使わず参考に示す条件です。この値の大小だけでは、条件どうしの確かな差は言えません。</p>`;
+    + `<p class="ez-help ez-rk-foot">棒の上の細い線は 95% 信頼区間です。「（探索）」は、検定に使わず参考に示す条件です。この値の大小だけでは、条件どうしの確かな差は言えません。</p>`;
 };
 ez40Rank = function(){
   if (!$("ezRkList")) ez40RankSel();
-  const MC = r => /LoRA/.test(r[0]) ? "lora" : /26B/.test(r[0]) ? "g26" : /Qwen/.test(r[0]) ? "qwen" : /Sonnet/.test(r[0]) ? "sonnet" : "gstar", uniq = i => [...new Set(T51_ROWS.map(r => r[i]))], mo = uniq(0), co = uniq(1);
+  const MC = r => /LoRA/.test(r[0]) ? "lora" : /26B/.test(r[0]) ? "g26" : /Qwen/.test(r[0]) ? "qwen" : /Sonnet/.test(r[0]) ? "sonnet" : /LLM なし/.test(r[0]) ? "prog" : "gstar", uniq = i => [...new Set(T51_ROWS.map(r => r[i]))], mo = uniq(0), co = uniq(1);
   if (!["val", "model", "cond"].includes(EZ40.sortK.k)) EZ40.sortK = {k: "val", d: -1};
   document.querySelectorAll("#ezPane-rank [data-sortk]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sortk === EZ40.sortK.k)));
   const {k, d} = EZ40.sortK, key = {val: r => +r[5], model: r => mo.indexOf(r[0]), cond: r => co.indexOf(r[1])}[k], best = Math.max(...T51_ROWS.map(r => +r[5]));
   $("ezRkList").innerHTML = T51_ROWS.slice().sort((a, b) => (key(a) - key(b)) * d || b[5] - a[5]).map((r, i) => { const v = +r[5], lo = r[3] === "" ? null : +r[3], hi = +r[4];
-    return `<li class="m-${MC(r)}${v === best ? " top" : ""}" data-val="${esc(r[5])}"><span class="ez-rk-n">${i + 1}</span><span class="ez-rk-lab"><b>${esc(r[0])}</b><small class="ez42-diff"><b>${esc(r[1])}</b></small></span>`
+    return `<li class="m-${MC(r)}${v === best ? " top" : ""}" data-val="${esc(r[5])}"><span class="ez-rk-n">${k === "val" && d < 0 ? 1 + T51_ROWS.filter(x => +x[5] > v).length : i + 1}</span><span class="ez-rk-lab"><b>${esc(r[0])}</b><small class="ez42-diff"><b>${esc(r[1])}</b></small></span>`
       + `<span class="ez-rk-bar"><i style="width:${(v * 100).toFixed(1)}%"></i>${lo == null ? "" : `<s style="left:${(lo * 100).toFixed(1)}%;width:${((hi - lo) * 100).toFixed(1)}%"></s>`}</span>`
       + `<span class="ez-rk-v">${v.toFixed(3)}<small>${lo == null ? "点推定だけ" : `95% 信頼区間 ${lo.toFixed(3)}〜${hi.toFixed(3)}`}</small></span></li>`; }).join("");
 };
 
-const EZ42_ST = {stopped: "途中で止まりました", no_result: "答えがありませんでした", error: "誤りで止まりました", none: "結果がありません", waiting: "始まりませんでした", running: "終わりませんでした"};
+const EZ42_ST = {length: "AI の答えが長すぎて途中で切れました", stopped: "途中で止まりました", no_result: "答えがありませんでした", error: "誤りで止まりました", none: "結果がありません", waiting: "始まりませんでした", running: "終わりませんでした"};
 ez40Count = function(){
   const p = ez40Pick(), cb = ez40Combos(p), n = p.ds.length * cb.length, needM = false;
   if ($("ezDmEst")) $("ezDmEst").innerHTML = n ? p.ds.map(sid => { const e = ez40Est(sid, p.cs); return `<p class="ez-help"><b>${esc(EZ_SAMPLES[sid].name)}</b><br>${esc(e.t)}<br>${e.out ? '<span class="ez-pill bad">外部のサービスへ送ります</span>' : '<span class="ez-pill done">このパソコンの外に出ません</span>'}</p>`; }).join("") : '<p class="ez-help">データとやり方を選ぶと出ます。</p>';
@@ -6544,11 +6610,11 @@ function ez40Est(sid, ids){
 }
 ez40Run = async function(){
   const p = ez40Pick(), combos = ez40Combos(p); if (!p.ds.length || !combos.length || EZ40.busy) return;
-  EZ40.busy = true; EZ40.runs = []; ez40Count();
+  EZ40.busy = true; EZ40.runs = []; EZ40.res = {}; ez40Count();
   const prog = $("ezDmProg"); prog.innerHTML = p.ds.map(sid => `<li id="ezDmP-${sid}"><span class="ez-pill todo">○ 待っています</span> ${esc(EZ_SAMPLES[sid].name)}</li>`).join("");
   const t0 = Date.now();
   for (const sid of p.ds){
-    const li = $("ezDmP-" + sid), say = (cls, t, tail) => { li.innerHTML = `<span class="ez-pill ${cls}">${t}</span> ${esc(EZ_SAMPLES[sid].name)}${tail ? `<span class="ez-help">${tail}</span>` : ""}`; };
+    const t1 = Date.now(), li = $("ezDmP-" + sid), say = (cls, t, tail) => { li.innerHTML = `<span class="ez-pill ${cls}">${t}</span> ${esc(EZ_SAMPLES[sid].name)}${tail ? `<span class="ez-help">${tail}</span>` : ""}`; };
     try{
       say("run", '<span class="spin" aria-hidden="true"></span> 走らせています');
       const csv = (await api("/api/sample/" + sid)).csv, t = await api("/api/table", {csv, family: ""});
@@ -6560,12 +6626,13 @@ ez40Run = async function(){
       if (!d || !d.done) throw new Error("終わりませんでした");
       EZ40.ans[sid] = (d.sample_answers || []).map(x => EZK(x.row, x.column));
       const ans = new Set(EZ40.ans[sid]);
+      EZ40.res[sid] = {d, csv, ids: combos.map(x => x[0]), ms: Date.now() - t1};
       let got = 0;
       for (const [id, m] of combos){
-        const c = ezCond(id), a = (d.arms || []).find(x => x.key === c.key(m ? llmKey(m) : "")), ok = a && a.status === "ok", cells = ok ? (a.cells || []) : [];
+        const c = ezCond(id), a = (d.arms || []).find(x => x.key === c.key(m ? llmKey(m) : "")), ok = a && hasResult(a), cells = ok ? (a.cells || []) : [];
         if (ok) got++;
         EZ40.runs.push({sid, data: EZ_SAMPLES[sid].name, cid: id, cond: ezIs23(id) ? (id[0] === "h" ? "表＋ハーネス" : id[1] === "0" ? "表のみ" : "表＋規則") : c.name, model: ezIs23(id) ? EZ_H4_NM["h4" + id[2]] : "モデルなし", usesModel: ezIs23(id),
-          st: a ? a.status : "none", ok: !!ok, n: ok ? cells.length : null, fx: ok ? cells.filter(canFix).length : null, found: ok ? cells.filter(x => ans.has(EZK(x.row, x.column))).length : null, total: ans.size,
+          st: a ? a.status : "none", cut: !!(a && a.cut), ok: !!ok, n: ok ? cells.length : null, fx: ok ? cells.filter(canFix).length : null, found: ok ? cells.filter(x => ans.has(EZK(x.row, x.column))).length : null, total: ans.size,
           sec: ok ? ezSec(d, a) : null, keys: cells.map(x => EZK(x.row, x.column))});
       }
       say(got === combos.length ? "done" : "half", got === combos.length ? "✓ 済み" : "! 一部だけ結果あり", `（${combos.length} 通りのうち ${got} 通りに結果）`);
@@ -6590,7 +6657,7 @@ ez40Diff = function(){
     + `<div class="ez-dm-sc"><table class="ez-dm-t" id="ezDmTable"><thead><tr><th scope="col">#</th>`
     + th("data", "データ") + th("cond", "確かめ方") + th("model", "モデル") + `<th scope="col">状態</th>` + th("n", "直す所") + th("acc", "見本のまちがいを見つけた") + th("sec", "時間") + `</tr></thead><tbody>`
     + rs.map((r, i) => `<tr class="${r.ok ? "" : "ez42-na"}"><td>${i + 1}</td><td>${esc(r.data)}</td><td>${esc(r.cond)}</td><td>${esc(r.model)}</td>`
-      + `<td class="st">${r.ok ? '<span class="ez-pill done">✓ 済み</span>' : '<span class="ez-pill todo">結果なし</span>'}</td>`
+      + `<td class="st">${r.cut ? '<span class="ez-pill todo" title="AI の答えは途中で切れた。検査プログラムの指摘だけを数える">途中で切れた</span>' : r.ok ? '<span class="ez-pill done">✓ 済み</span>' : '<span class="ez-pill todo">結果なし</span>'}</td>`
       + (r.ok ? `<td class="num">${r.n} か所</td>`
         + `<td class="acc">${r.total ? `<span class="ez-dm-bar1" aria-hidden="true"><i style="width:${Math.round(ez40Acc(r) * 100)}%"></i></span><b>${r.found}</b> ／ ${r.total}` : "見本に答えがありません"}</td>`
         + `<td class="num">${r.sec == null ? "測っていません" : esc(ezSecTxt(r.sec))}</td>`
@@ -6601,7 +6668,7 @@ ez40Diff = function(){
     h += `<div class="ez-dm-mx"><div class="ez-dm-h">${esc(EZ_SAMPLES[sid].name)}: どのマスを指したか<span class="ez-help">（✓＝指した・空き＝指さなかった・左端は見本に入れたまちがい）</span></div>`
       + (nn.length ? `<p class="ez42-dmnote">結果のない ${nn.length} 通り（${nn.map(r => esc(`${r.cond}・${r.model}`)).join("／")}）は、この表に入れていません。</p>` : "")
       + `<div class="ez-dm-sc"><table class="ez-dm-t mx"><thead><tr><th scope="col">行・列</th><th scope="col">見本のまちがい</th>`
-      + rr.map(r => `<th scope="col"><span>${esc(r.cond)}</span><small>${esc(r.model)}</small></th>`).join("") + `</tr></thead><tbody>`
+      + rr.map(r => `<th scope="col"><span>${esc(r.cond)}</span><small>${esc(r.model)}</small>${window.USE49 ? USE49.batchBtn(r) : ""}</th>`).join("") + `</tr></thead><tbody>`
       + ks.map(x => { const [row, col] = x.split("\u0001"), all = rr.every(r => r.keys.includes(x)), none = !rr.some(r => r.keys.includes(x));
         return `<tr class="${all ? "same" : "dif"}"><th scope="row">${row} 件目「${esc(col)}」</th><td class="${ans.has(x) ? "y" : ""}">${ans.has(x) ? "●" : ""}</td>`
           + rr.map(r => `<td class="${r.keys.includes(x) ? "y" : none ? "" : "n"}">${r.keys.includes(x) ? "✓" : ""}</td>`).join("") + `</tr>`; }).join("")
@@ -7293,8 +7360,8 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
   if (!$("ez41Dr") || !$("ez4") || !$("ez41Bar") || window.EZ47) return;
 
   if (new URLSearchParams(location.search).get("ez47") === "0"){ document.body.dataset.ez47 = "off"; return; }
-  const VER = "4.9";
-  const S = window.EZ47 = {v: "4.9", ver: VER, keep: new Set(), more: false, key: "", bad: new Set(), vkey: "", vstate: "", edit: null, faq: false, use: {}, sel: null, filt: "all", adv: ""};
+  const VER = "4.10";
+  const S = window.EZ47 = {v: "4.11", ver: VER, keep: new Set(), more: false, key: "", bad: new Set(), vkey: "", vstate: "", edit: null, faq: false, use: {}, sel: null, filt: "all", adv: ""};
   const B = document.body;
   B.dataset.ez47 = "on";
   B.dataset.ez47ver = VER;
@@ -7317,8 +7384,9 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
   const fake = () => !!(EZ.status && (EZ.status.test_backend || EZ.status.sonnet_fake));
 
   const condTxt = c => !c ? "" : c.model === "none" ? "書き方の点検だけ（AI は使わない）" : /^h4/.test(c.id) ? "プログラムで検査 → AI が見る → AI の答えも検査" : /^f0/.test(c.id) ? "AI に表だけを渡す" + (ezRecKeys() ? "（実験の記録）" : "") : /^f4/.test(c.id) ? "AI に表と規則を渡す" + (ezRecKeys() ? "（実験の記録）" : "") : "書き方の点検 → 迷う所だけ AI に質問";
-  const aiTxt = () => { const cs = conds(); if (!cs.some(c => c.model !== "none")) return "使わない"; if (fake()) return "AI（見本の答え）";
+  const aiTxt = () => { const cs = conds(); if (!cs.some(c => c.model !== "none")) return "使わない";
     if ((typeof ezRecAll === "function" && ezRecAll(sel()))) return "実験で回した AI の答えの記録（いま AI には送らない）";
+    if (fake()) return "AI（見本の答え）";
     if (!cs.some(c => /^h4/.test(c.id))) return cs.some(c => c.model === "ext") ? "外部の大きな AI" : "このパソコンの中の AI";
 
     const nl = cs.filter(c => c.model !== "none" && c.model !== "ext").length, ne = cs.filter(c => c.model === "ext").length;
@@ -7398,12 +7466,12 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
 
   const peekHtml = () => { const t = EZ.table, cols = t && (t.columns || (t.table && t.table.columns)); if (!cols || !t.rows) return "";
     return `<section class="dz-panel ez47-peek ez48u-peek" aria-labelledby="ez48PeekH"><div class="dz-panel__head" id="ez48PeekH">表の中身（はじめの 5 行）<span class="ez48u-fullmeta">全 ${num(t.rows.length)} 行・${cols.length} 列</span></div>`
-      + `<div class="ez48u-peekwrap"><table class="dz-table"><thead><tr><th class="num" scope="col">Excel 行</th>${cols.map(c => `<th scope="col">${E(c)}</th>`).join("")}</tr></thead><tbody>`
+      + `<div class="ez48u-peekwrap"><table class="dz-table"><thead><tr><th class="num" scope="col">Excel 行</th>${cols.map(c => `<th scope="col" data-tip48="列: ${E(c)}"><span class="ez49-th2">${E(c)}</span></th>`).join("")}</tr></thead><tbody>`
       + t.rows.slice(0, 5).map((r, i) => `<tr><th class="num" scope="row">${i + 2}</th>${r.map(v => `<td>${E(v)}</td>`).join("")}</tr>`).join("") + `</tbody></table></div></section>`; };
   const exRows = [["ｶﾀｶﾅ", "カタカナ", "半角のカタカナ"], ["０３", "03", "全角の数字"], ["␣東町", "東町", "前の空白"]];
 
   const snHtml = (sid, k) => { const x = (typeof EZ_SAMPLES !== "undefined" && EZ_SAMPLES[sid]) || null;
-    return x ? `<span class="ez48g-sn" id="ez48gSn${k}">直す表: <b>${E(x.name)}</b>${x.rows ? `（${num(x.rows)} 行）` : ""}</span>` : ""; };
+    return x ? `<span class="ez48g-sn" id="ez48gSn${k}">直す表: <b>${E(x.name)}</b>${x.rows ? `（${num(x.rows)} 行）` : ""}${x.made ? `<br><span class="t38-made">${E(x.made)}</span>` : ""}</span>` : ""; };
 
   const ico = {
     folder: `<svg class="ez48g-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2h8.7A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
@@ -7522,7 +7590,7 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
     const ph = recOnly ? 1 : h4only ? ((!cp || cp.phase === "prep" || cp.phase === "queued") && !H4r.some(a => !["running", "waiting"].includes(a.status)) ? 1 : 2)
       : (!R || ["waiting", "running"].includes(R.status)) ? 1 : Math.min(2, tot);
     const what = recOnly ? "実験の記録を読み込んでいる（AI には送らない）" : ph === 1 ? "全角・半角・空白・番号のけたを点検中"
-      : h4only ? `AI が、表と書き方の点検の結果を確かめている（${cp ? cp.phase_ja : "ほかの AI の結果を待っている"}）` : "書き方で決まらない所を、AI に質問中";
+      : h4only ? `AI が、表と書き方の点検の結果を見ている（${cp ? cp.phase_ja : "ほかの AI の結果を待っている"}）` : "書き方で決まらない所を、AI に質問中";
     const frac = Math.min(0.95, Math.max((ph - 1) / tot + 0.03, s / Math.max(1, all)));
     const html = `<div class="dz-pagehead"><h1 class="ez47-h">点検中</h1><span class="dz-pagehead__meta ez48-t2">${E(EZ.name || "")}</span></div>`
       + `<section class="dz-panel"><div class="dz-panel__body">`
@@ -7580,30 +7648,44 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
     const rr = c.reasons || [], deep = rr.filter(ezDeep), rule = rr.filter(r => !ezDeep(r));
 
     const aiFix = deep.some(r => { const m = String(r).match(/fix→\s*(.*)$/); return m && String(c.fix == null ? "" : c.fix).trim() === m[1].trim(); });
-    const ai = !deep.length ? "" : !rule.length ? "found" : aiFix && fixOk(c) ? "fix" : "";
-    return {plain: ps.join(""), note: ns.join(""), raw: rs.map(r => r.replace(/^決まりに合いません[:：]\s*/, "")).join("・"), ai, deep: deep.length > 0};
+    const use = ezAiUse(c), ai = use === "found" || (use === "fix" && fixOk(c)) ? use : !deep.length ? "" : !rule.length ? "found" : aiFix && fixOk(c) ? "fix" : "";
+    return {plain: ps.join(""), note: ns.join(""), raw: rs.map(r => r.replace(/^決まりに合いません[:：]\s*/, "")).join("・"), ai, deep: deep.length > 0 || !!use};
   };
 
   const AIMSG = {found: "元の資料と見比べてから選ぶ。", fix: "元の資料と見比べてから選ぶ。"};
   const AITAG = {found: "AI が見つけた所", fix: "AI の案"};
 
-  const fixOk = c => canFix(c) && !S.bad.has(K(c));
-  async function validate(){
+  const fixOk = S.fixOk = c => canFix(c) && S.vstate !== "na" && !S.bad.has(K(c));
+
+  let line = Promise.resolve();
+  S.recheck = (d, cs, live = () => true) => {
+    const one = async () => {
+      try{
+        const res = await api("/api/apply", {columns: d.table.columns, rows: d.table.rows, family: d.family,
+          fixes: cs.map(c => ({row: c.row, column: c.column, fix: c.fix, src: "check"}))});
+        const rc = res && res.recheck;
+        if (!rc || rc.error || !Array.isArray(rc.cells)) return null;
+        const after = new Set(rc.cells.map(x => EZK(x.row, x.column))); return new Set(cs.map(K).filter(k => after.has(k)));
+      }catch(e){ return null; }
+    };
+    return line = line.then(async () => (live() ? await one() : null) || (live() ? await one() : null));
+  };
+
+  function validate(again){
     const d = EZ.data, cs = (EZ.cur || []).filter(canFix);
     const key = [EZ.run, EZ.armId, cs.map(c => K(c) + "=" + c.fix).join(";")].join("|");
-    if (key === S.vkey) return;
+    if (key === S.vkey && S.vwait && !again) return S.vwait;
     S.vkey = key; S.bad = new Set();
-    if (!d || !cs.length){ S.vstate = "ok"; return; }
+    if (!d || !cs.length){ S.vstate = "ok"; return S.vwait = Promise.resolve(); }
     S.vstate = "wait";
-    try{
-      const res = await api("/api/apply", {columns: d.table.columns, rows: d.table.rows, family: d.family,
-        fixes: cs.map(c => ({row: c.row, column: c.column, fix: c.fix, src: "check"}))});
-      if (key !== S.vkey) return;
-      const rc = res && res.recheck;
-      if (!rc || rc.error || !Array.isArray(rc.cells)) S.vstate = "na";
-      else { const after = new Set(rc.cells.map(x => EZK(x.row, x.column))); cs.forEach(c => { if (after.has(K(c))) S.bad.add(K(c)); }); S.vstate = "ok"; }
-    }catch(e){ if (key === S.vkey) S.vstate = "na"; }
-    if (key === S.vkey) renderAll();
+    const me = S.vwait = (async () => {
+      const live = () => me === S.vwait && key === S.vkey;
+      const bad = await S.recheck(d, cs, live); if (!live()) return;
+      S.bad = bad || new Set(); S.vstate = bad ? "ok" : "na";
+      renderAll();
+      if (bad && S.autoDue && S.autoDue.run === EZ.run && EZ411.apply === "auto") ez411Auto(S.autoDue);
+    })();
+    return me;
   }
   S.validate = validate;
   const stOf = c => {
@@ -7692,8 +7774,10 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
     const chip = (k, v, out) => `<li class="dz-cond-chip"><span class="dz-cond-chip__k">${k}:</span> <span class="dz-cond-chip__v${out ? " ez48-out" : ""}">${E(v)}</span></li>`;
     const cond = `<div class="dz-cond-line ez48-t3" role="group" aria-labelledby="ez48CondLH"><span class="dz-cond-line__h" id="ez48CondLH">点検の条件</span><ul class="dz-cond-chips">`
       + chip("点検のしかた", condTxt(cn)) + chip("AI", aiTxt().replace(/^AI（(.+)）$/, "$1")) + chip("表の送り先", sendTxt(), outNow()) + `</ul></div>`;
-    const lostJa = multi ? ezLostJa(EZ.picks.map(p => p.id)) : [], lostTx = lostJa.length ? `<div class="ez49-lost"><b>結果なし</b> ${lostJa.map(x => `「${E(AI(x[0]))}」は結果を出せなかった（${E(x[1])}）。`).join("")}</div>` : "";
-    const cmpNote49 = multi ? `<div class="dz-notice dz-notice--info ez47-note"><b>表示中</b> 「${E(AI(ezWayStaff(cn)))}」の結果。 <button type="button" class="dz-btn" data-a47="cmp">${EZ.picks.length} つの結果を比べる</button>${lostTx}</div>` : "";
+    const lostJa = multi ? ezLostJa(EZ.picks.map(p => p.id)) : [], lostTx = lostJa.length ? `<div class="ez49-lost"><b>結果なし</b> ${lostJa.map(x => `「${E(AI(x[0]))}」は結果を出せなかった（${E(x[1])}）。`).join("")}</div>` : "",
+      cutOth = multi ? EZ.picks.filter(p => p.a && p.a.cut && p.id !== EZ.armId) : [],
+      cutTx = cutOth.length ? `<div class="ez49-lost"><b>途中で切れた</b> ${cutOth.map(p => `「${E(AI(ezWayName(p.id, EZ.picks.map(x => x.id))))}」の結果${p.a.cut.n < p.a.cut.of ? "のうち" : "は"}、${E(ezCutJa(p.a, "検査プログラムの指摘だけ"))}。`).join("")}</div>` : "";
+    const cutNote = EZ.arm && EZ.arm.cut ? `<div class="dz-notice dz-notice--warn ez47-note" id="ez50Cut" role="status"><b>AI の答えは途中で切れた</b> ${E(ezCutJa(EZ.arm, cs.length ? "下の候補は検査プログラムの指摘だけ" : "検査プログラムだけの結果"))}。</div>` : "", cmpNote49 = cutNote + (!multi ? "" : `<div class="dz-notice dz-notice--info ez47-note"><b>表示中</b> 「${E(AI(ezWayStaff(cn)))}」の結果。 <button type="button" class="dz-btn" data-a47="cmp">${EZ.picks.length} つの結果を比べる</button>${lostTx}${cutTx}</div>`);
     if (!cs.length){ S.revHtml = "";
       rev.innerHTML = `<div class="ez47-rhead ok"><div class="dz-pagehead"><h1 class="ez47-h" id="ez47RevH">直す所なし</h1><span class="dz-pagehead__meta ez48-t2">${E(nRows())} 行を点検</span></div>` + cmpNote49
         + `<div class="dz-panel"><div class="dz-empty"><b>直す所はありません</b><span>この点検（${E(condTxt(cn))}）では、直す所なし。保存は不要。</span></div></div>`
@@ -7716,7 +7800,7 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
         + `<button type="button" class="dz-link ez47-link" data-a47="save">同じ表をもう一度保存する</button></div></div>` : "")
       + ((() => { const sa = (EZ.sid && EZ.data && EZ.data.sample_answers) || [], miss = sa.filter(a => !cs.some(x => x.row === a.row && x.column === a.column));
           return sa.length && miss.length ? `<div class="dz-notice dz-notice--info ez47-miss"><b>見本の注</b> 入れたまちがい ${sa.length} つのうち、この点検で見つからなかった ${miss.length} つ: ${miss.map(a => where({row: a.row, column: a.column}) + "（" + E(a.what || "まちがい") + "）").join("・")}。元の資料と見比べると分かる。</div>` : ""; })())
-      + cmpNote49 + `</div>`;
+      + cmpNote49 + (S.vstate === "na" && !EZ.saved ? `<div class="dz-notice dz-notice--warn ez47-note" id="ez53Na" role="status">直した後の値を確かめられなかったので、直す値を出していない。 <button type="button" class="dz-btn dz-btn--s" data-a47="vagain">もう一度確かめる</button></div>` : "") + `</div>`;
 
     const fl = S.filt, nSel = decided;
     const toolbar = `<div class="dz-toolbar"><div class="dz-filter" role="group" aria-label="絞り込み">`
@@ -7732,7 +7816,7 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
       return `<tr class="ez47-it st-${s}${fixOk(x) ? "" : " nf"}${j === i ? " is-sel" : ""}" data-i47="${j}" tabindex="0" aria-selected="${j === i}">`
         + `<td class="num">${x.row + 1}</td><td>${nm ? E(nm) : "—"}</td><td>${E(x.column)}</td>`
         + `<td><span class="dz-val dz-val--old">${a}</span></td>`
-        + `<td>${pend ? `<span class="ez48-t3">確かめ中…</span>` : s === "self" || s === "other" ? `<span class="dz-val dz-val--new">${ezDiffPair(x.value, EZ.applied.get(K(x)).after)[1]}</span>` : fx ? `<span class="dz-val dz-val--new">${b}</span>` : `<span class="ez48-none">値なし</span>`}${px.ai && !pend ? ` <span class="dz-tag dz-tag--warn">${AITAG[px.ai]}</span>` : ""}</td>`
+        + `<td>${pend ? `<span class="ez48-t3">確かめ中…</span>` : s === "self" || s === "other" || (s === "fix" && S.vstate === "na") ? `<span class="dz-val dz-val--new">${ezDiffPair(x.value, EZ.applied.get(K(x)).after)[1]}</span>` : fx ? `<span class="dz-val dz-val--new">${b}</span>` : `<span class="ez48-none">値なし</span>`}${px.ai && !pend ? ` <span class="dz-tag dz-tag--warn">${AITAG[px.ai]}</span>` : ""}</td>`
         + `<td><span class="dz-tag dz-tag--${st[0]} ez48u-st">${E(stagTxt(x, s))}</span></td></tr>`;
     }).join("");
     const table = `<div class="dz-table-wrap"><table class="dz-table ez47-items" aria-label="直す候補（行を押すと右に詳細）"><thead><tr><th class="num">Excel 行</th><th>名称</th><th>列</th><th>今の値</th><th>直した後</th><th>どうするか</th></tr></thead>`
@@ -7741,16 +7825,16 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
     const g = groupOf(i), gtodo = g.filter(x => stOf(cs[x]) === "todo").length, s = stOf(c), p = plain(c), e = EZ.applied.get(K(c)), ed = S.edit === K(c);
     const pend = wait && canFix(c), fx = fixOk(c) && !pend, rej = canFix(c) && S.bad.has(K(c));
     const pos = order.indexOf(i), prev = order[pos - 1], next = order[pos + 1];
-    const [oa, ob] = fx ? ezDiffPair(c.value, c.fix) : [E(ezShow(c.value)), ""];
+    const oth = (s === "other" || (s === "fix" && S.vstate === "na")) && !!e, [oa, ob] = oth ? ezDiffPair(c.value, e.after) : fx ? ezDiffPair(c.value, c.fix) : [E(ezShow(c.value)), ""];
     const nm = ezRowName(c.row);
     const cmp = `<div class="dz-cmp ez47-vals" role="group" aria-label="値"><div class="dz-cmp__row dz-cmp__row--old"><span class="dz-cmp__label">今の値</span><span class="dz-val dz-val--old ez47-old">${oa}</span></div>`
-      + (noPlan ? "" : pend ? `<div class="dz-cmp__row"><span class="dz-cmp__label">直した後</span><span class="ez47-wait ez48-t3">直した後の値を確かめています…</span></div>`
-        : fx ? `<div class="dz-cmp__row dz-cmp__row--new"><span class="dz-cmp__label">直した後</span><span class="dz-val dz-val--new ez47-new">${ob}</span></div>`
+      + (noPlan ? "" : pend && !oth ? `<div class="dz-cmp__row"><span class="dz-cmp__label">直した後</span><span class="ez47-wait ez48-t3">直した後の値を確かめています…</span></div>`
+        : fx || oth ? `<div class="dz-cmp__row dz-cmp__row--new"><span class="dz-cmp__label">直した後</span><span class="dz-val dz-val--new ez47-new">${ob}</span></div>`
         : `<div class="dz-cmp__row"><span class="dz-cmp__label">直した後</span><span class="ez48-none">値なし</span></div>`) + `</div>`;
     const why = `<dl class="dz-dl"><dt>わけ</dt><dd><span class="ez47-why">${whyHtml(c, p, fx)}</span>${p.note && !pend ? `<span class="ez48-note ez48-t3">${E(p.note)}</span>` : ""}</dd></dl>`;
-    const notes = (look ? `<div class="dz-notice dz-notice--info ez49-look"><b>見るだけの設定</b> 直す時は、詳細設定の「直す範囲」を替える。</div>` : "") + (fx || pend || noPlan || look ? "" : `<div class="dz-notice dz-notice--warn ez47-nofix"><b>直した後の値なし</b> ${rej ? "出た案は、この列の書き方に合わない。" : ""}正しい値は「自分で直す」で入れる。</div>`)
+    const notes = (look ? `<div class="dz-notice dz-notice--info ez49-look"><b>見るだけの設定</b> 直す時は、詳細設定の「直す範囲」を替える。</div>` : "") + (fx || oth || pend || noPlan || look ? "" : `<div class="dz-notice dz-notice--warn ez47-nofix"><b>直した後の値なし</b> ${rej ? "出た案は、この列の書き方に合わない。" : ""}正しい値は「自分で直す」で入れる。</div>`)
       + (p.ai && !pend ? `<div class="dz-notice dz-notice--warn ez47-ai"><b>${AITAG[p.ai]}</b> ${AIMSG[p.ai]}</div>` : "");
-    const stt = {fix: `✓ 直した表に「${E(ezShow(c.fix))}」が入る`, other: `✓ 直した表に「${E(ezShow(e && e.after))}」が入る（ほかのやり方の値）`,
+    const stt = {fix: `✓ 直した表に「${E(ezShow(c.fix))}」が入る`, other: `✓ 直した表に「${E(ezShow(e && e.after))}」が入る（ほかのやり方の値）。いま表示中のやり方の案は${pend ? "確かめ中" : fx ? `「${E(ezShow(c.fix))}」` : "値なし"}`,
       self: `✓ 直した表に「${E(ezShow(e && e.after))}」が入る（自分で入れた値）`, keep: `今の値「${E(ezShow(c.value))}」のまま`, todo: ""}[s];
     const ap = s2 => `aria-pressed="${s2}"`, priFix = o.todo > 0 && s === "todo";
     const act = EZ.saved || look ? "" : `<div class="dz-actions ez47-act" role="group" aria-label="${E(where(c).replace(/<[^>]+>/g, ""))}をどうするか">`
@@ -7780,7 +7864,7 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
       + `<div class="dz-status__counts ez47-sm"><span>直す <b>${o.fix}</b></span><span>自分で直す <b>${o.self}</b></span><span>そのまま <b>${o.keep}</b></span><span class="todo">まだ <b>${o.todo}</b></span></div>`
       + `<span class="dz-status__sep"></span>${EZ.undo && EZ.undo.length && !EZ.saved && !look ? `<button type="button" class="dz-link ez47-link" data-a47="undo">1 つ前に戻す</button>` : ""}`
       + (can ? `<span class="ez48u-rec ez48-t3" id="ez48uRec" data-tip48s="直した所の数と列"><b class="ez48u-recn">直した所 ${EZ.applied.size} 件</b><span class="ez48u-recc">${E(recTxt(false))}</span></span>` : "")
-      + `<div class="dz-status__right"><span class="ez47-sfile ez48-t3">${can ? `保存の名前: ${E(fileName())}` : look ? "見るだけの設定なので、表は元のまま" : noPlan ? "「自分で直す」で 1 件でも直すと保存できる" : "「直す」を 1 件でも選ぶと保存できる"}</span>`
+      + `<div class="dz-status__right"><span class="ez47-sfile ez48-t3">${can ? `保存の名前: ${E(fileName())}` : look ? "見るだけの設定なので、表は元のまま" : noPlan || S.vstate === "na" ? "「自分で直す」で 1 件でも直すと保存できる" : "「直す」を 1 件でも選ぶと保存できる"}</span>`
       + `<button type="button" class="dz-btn${saveMain ? " dz-btn--primary pri" : ""}" data-a47="save" id="ez47Save"${can ? "" : " disabled"}>直した表を保存</button></div></div>`;
     const html = head + `<div class="dz-split ez48-split ez48u-split"><section class="ez48-list" aria-label="直す候補の一覧">${toolbar}${restWhy}${table}${cond}</section>${detail}<div class="ez48u-fullslot" id="ez48FullSlot"></div></div>`
       + status;
@@ -7816,7 +7900,15 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
     ezOp("自分で直す", m => { same.forEach(x => m.delete(K(x))); chg.forEach(x => m.set(K(x), selfEntry(x, v))); }, gs.length > 1 ? `${gs.length} か所を、自分で入れた値にしました` : "自分で入れた値にしました");
   }
   const pickRow = (j, focusRow) => { if (j == null || !(EZ.cur || [])[j]) return; S.sel = j; S.adv = ""; S.edit = null; S.jump = "box";   renderAll(); if (focusRow){ const r = rev.querySelector(`tr.ez47-it[data-i47="${j}"]`); if (r) r.focus({preventScroll: false}); } };
-  rev.addEventListener("click", e => {
+
+  const decide = S.decide = f => { const was = S.was = new Set(S.keep), n = EZ.undo.length; try { f(); } finally { S.was = null; }
+    if (EZ.undo.length === n && (was.size !== S.keep.size || [...was].some(k => !S.keep.has(k)))){ const m = new Map(EZ.applied); m.keep = was; EZ.undo.push(m); EZ.redo = []; renderAll(); } };
+  const _op47 = ezOp, back = (from, to, f) => function () { const t = EZ[from][EZ[from].length - 1]; if (!t) return f(); const now = new Set(S.keep); if (t.keep) S.keep = new Set(t.keep);
+    if (ezDiffMaps(EZ.applied, t).length) f(); else { EZ[from].pop(); EZ[to].push(new Map(EZ.applied)); S.adv = ""; renderAll(); ezSay("「そのまま」の印を元に戻しました。"); }
+    EZ[to][EZ[to].length - 1].keep = now; };
+  ezOp = function () { const was = S.was || new Set(S.keep), n = EZ.undo.length, r = _op47.apply(this, arguments); if (EZ.undo.length > n) EZ.undo[EZ.undo.length - 1].keep = was; return r; };
+  ezUndo = back("undo", "redo", ezUndo); ezRedo = back("redo", "undo", ezRedo); $("ezUndo").onclick = () => ezUndo(); $("ezRedo").onclick = () => ezRedo();
+  const onPick = e => {
     const tr = e.target.closest("tr.ez47-it"); if (tr && !e.target.closest("button,input,a")){ pickRow(+tr.dataset.i47, false); return; }
     const fc = e.target.closest("td[data-cell48]"); if (fc){ pickRow(+fc.dataset.cell48, false); return; }
     const b = e.target.closest("[data-a47]"); if (!b || b.disabled) return;
@@ -7850,8 +7942,10 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
     else if (a === "log") $("ezSaveLog").click();
     else if (a === "recheck"){ const r = $("ezRecheck"); if (r && !r.hidden && !r.disabled) r.click(); else ezSay("先に直した表を保存すると、もう一度点検できる。"); }
     else if (a === "again") ezAgain();
+    else if (a === "vagain"){ validate(true); renderAll(); }
     else if (a === "cmp") ezOpenCmp();
-  });
+  };
+  rev.addEventListener("click", e => decide(() => onPick(e)));
   rev.addEventListener("change", e => { const t = e.target; if (t.id && t.id.startsWith("ez47All")) S.editAll = t.checked; });
   rev.addEventListener("keydown", e => {
     const t = e.target;
@@ -7863,14 +7957,14 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
       return;
     }
     if (!t.classList || !t.classList.contains("ez47-in")) return;
-    if (e.key === "Enter"){ e.preventDefault(); selfOk(+t.dataset.i47); }
+    if (e.key === "Enter"){ e.preventDefault(); decide(() => selfOk(+t.dataset.i47)); }
     else if (e.key === "Escape"){ e.preventDefault(); S.edit = null; renderAll(); }
   });
 
   const _tog = ezToggle;
-  ezToggle = function (i){ const c = EZ.cur && EZ.cur[i]; if (c && S.bad.has(K(c)) && ezState(c).st !== "on"){ ezSay("この直しの案は、この列の書き方に合わない。正しい値は「自分で直す」で入れる。"); return; } return _tog.apply(this, arguments); };
+  ezToggle = function (i){ const c = EZ.cur && EZ.cur[i]; if (c && canFix(c) && S.vstate === "na" && ezState(c).st !== "on"){ ezSay("直した後の値を確かめられなかったので、直す値を出していない。"); return; } if (c && S.bad.has(K(c)) && ezState(c).st !== "on"){ ezSay("この直しの案は、この列の書き方に合わない。正しい値は「自分で直す」で入れる。"); return; } return _tog.apply(this, arguments); };
   const _aa = ezApplyAll;
-  ezApplyAll = function (){ if (!S.bad.size) return _aa.apply(this, arguments);
+  ezApplyAll = function (){ if (S.vstate === "na") return ezSay("直した後の値を確かめられなかったので、直す値を出していない。"); if (!S.bad.size) return _aa.apply(this, arguments);
     const fx = (EZ.cur || []).filter(fixOk); if (!fx.length) return ezSay("この列の書き方に合う直しの案なし。");
     ezOp(`全部を適用（${ezWayStaff(ezCond(EZ.armId))}）`, m => fx.forEach(c => m.set(K(c), ezEntry(c))), "直しを全部適用しました"); };
   if ($("ezApplyAll")) $("ezApplyAll").onclick = ezApplyAll;
@@ -7927,6 +8021,7 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
     ["#ezCondsCancel", () => ["やめて戻る: 選び直しを捨て、前の点検のしかたに戻す"]],
     ["#ez45All", b => [b.getAttribute("aria-pressed") === "true" ? "説明をたたむ: 出した説明を全部畳む" : "説明をすべて出す: この中の全部の段の説明を、その場に出す"]],
     [".ez45-q", b => [b.getAttribute("aria-expanded") === "true" ? "？: この段の説明を畳む" : "？: この段の説明を、その場に出す"]],
+    ['[data-a47="vagain"]', () => ["もう一度確かめる: 直した後の値が決まりに合うかを、もう一度確かめる", "合った値だけを「直した後」に出す"]],
   ];
   const TIPSEL = TIPS.map(t => t[0]).join(",");
   const tipK = el => TIPS.findIndex(([s]) => el.matches(s));
@@ -8029,7 +8124,7 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
   const _sync = ez41Sync;
   ez41Sync = function () { const r = _sync.apply(this, arguments); renderAll(); return r; };
   const _reset = ezResetResult;
-  ezResetResult = function () { S.keep = new Set(); S.bad = new Set(); S.vkey = ""; S.vstate = ""; S.edit = null; S.sel = null; S.filt = "all"; S.adv = ""; setMore(false); S.key = ""; return _reset.apply(this, arguments); };
+  ezResetResult = function () { S.keep = new Set(); S.bad = new Set(); S.vkey = ""; S.vstate = ""; S.vwait = S.autoDue = null; S.edit = null; S.sel = null; S.filt = "all"; S.adv = ""; setMore(false); S.key = ""; return _reset.apply(this, arguments); };
   const _ms = ezMsg;
   ezMsg = function (id) { const r = _ms.apply(this, arguments);
     const el = $(id); if (el) { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()){ const v = sayFix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } }
@@ -8310,7 +8405,7 @@ init().catch(e => { $("badges").innerHTML = badge("画面を始められませ�
     if (kind === "c" && !ms.length && z0) return mk23(["g"], [v]).concat([NO]);
     const a = kind === "m" ? tog23(ms, v) : ms.length ? ms : ["g"], b = kind === "c" ? tog23(cs, v) : cs.length ? cs : ["h"];
     return mk23(MODELS23.map(x => x[0]).filter(x => a.includes(x)), CONDS23.map(x => x[0]).filter(x => b.includes(x))).concat(z0 ? [NO] : []); };
-  const why23 = (kind, v) => { const n = pick23(kind, v); if (!n.length) return "1 つは選ぶ"; if (n.length > 4) return "並べて比べられるのは 4 つまで"; const b = n.map(id => can(id)).find(x => !x[0]); return b ? b[1] : ""; };
+  const why23 = (kind, v) => { const n = pick23(kind, v); if (!n.length) return "1 つは選ぶ"; if (n.length > 4) return "並べて比べられるのは 4 つまで"; const b = n.filter(id => !curSel().includes(id)).map(id => can(id)).find(x => !x[0]); return b ? b[1] : ""; };
   const aiOf = id => { const c = cond(id); return c ? c.model : "none"; };
   const curSel = () => { const z = EZo(); return z && Array.isArray(z.sel) ? z.sel : []; };
   const wayOf = id => { for (const k of Object.keys(WAYS)){ const w = WAYS[k].find(x => x[0] === id); if (w) return w; } return null; };
@@ -8773,7 +8868,7 @@ const parts = typeof ezEstParts === "function" ? ezEstParts(sel) : "";
 
 window.EZ48Q = {byId: {
 
-  "ez47FkB": "AI の答えは練習用の見本",
+  "ez47FkB": "AI の答えは練習用の見本。「記録」の列は、本物の実験の答えです。",
   "ez47Research": "やり方を並べて比べる（ふだんは不要）",
   "ez41Tg": "AI・点検のしかた・保存の形を変える",
 
@@ -8812,6 +8907,7 @@ window.EZ48Q = {byId: {
   "ez47A-recheck": "保存した表をもう一度点検",
   "ez47A-log": "直した所の一覧を保存",
   "ez47A-again": "はじめの画面で別の表へ",
+  "ez47A-vagain": "直した後の値をもう一度確かめる",
   "ez47A-save": "同じ表をもう一度保存",
 
   "ez48gSwapSave": "前の表を保存してから替える",
@@ -8869,7 +8965,7 @@ window.EZ48Q = {byId: {
     fkb.onclick = null; fkb.removeAttribute("aria-expanded"); fkb.removeAttribute("aria-controls");
     if (S.fkSet) S.fkSet(false);
     const k = S.tipK ? S.tipK(fkb) : -1;
-    if (k >= 0) S.TIPS[k][1] = () => ["見本の答えで動作中: 試しの接続（練習用の動き）。AI の答えの所は見本の答え", "全角・半角・空白などで見つけた所は本物の点検"];
+    if (k >= 0) S.TIPS[k][1] = () => ["見本の答えで動作中: 試しの接続（練習用の動き）。AI の答えの所は見本の答え", "全角・半角・空白などで見つけた所は本物の点検。「記録」の列は、本物の実験の答えです。"];
   }
 
   const TSEL = () => "[data-tip48]" + (S.TIPS && S.TIPS.length ? "," + S.TIPS.map(t => t[0]).join(",") : "");
@@ -9249,17 +9345,20 @@ window.EZ48Q = {byId: {
   window.use49 = a => {
     if (!inCmp()) return "";
     const p = pickOf(a), n = p ? (p.a.cells || []).length : 0, why = !p ? (a.status === "length" ? "答えが途中で切れた" : "結果が出ていない") : !n ? "直す所なし" : "";
-    return `<div class="use49"><button type="button" data-use49="${esc(p ? p.id : "")}"${why ? " disabled" : ""}>この結果で直す</button>${why ? `<div class="small muted">${why}</div>` : ""}</div>`;
+    return `<div class="use49"><button type="button" data-use49="${esc(p ? p.id : "")}"${why ? " disabled" : ""}>この結果で直す</button>${why || a.cut ? `<div class="small muted">${why || "AI の答えは途中で切れた"}</div>` : ""}</div>`;
   };
 
   window.lost49 = xs => !inCmp() || !xs.length ? "" : `<div class="small lost49">結果の出なかったやり方: ${xs.map(x => `<span><b>${esc(shortLabel(x.a.label))}</b>（${esc(ezWhyJa(x.a.why, x.a.status))}）<span class="use49"><button type="button" disabled>この結果で直す</button></span></span>`).join(" ")}</div>`;
+
+  const batchBtn = r => { const why = !r.n ? "直す所なし" : ""; return `<div class="use49"><button type="button" data-use50="${esc(r.sid)}|${esc(r.cid)}"${why ? " disabled" : ""}>この結果で直す</button>${why ? `<div class="small muted">${why}</div>` : ""}</div>`; };
   const nDec = () => EZ.applied.size + (window.EZ47 && EZ47.keep ? EZ47.keep.size : 0);
 
-  function ask(from, to) {
+  const ask = (from, to) => box(`<h2 id="use49H">前に決めた ${nDec()} 件をどうするか</h2><p>いまは「${esc(from)}」の結果で ${nDec()} 件を決めています。これから「${esc(to)}」の結果で直します。</p>`
+        + `<p>残すと、保存する表に 2 つのやり方の直しが混ざります。</p><div class="ext23-b"><button type="button" data-x="">やめる</button><button type="button" data-x="keep">残したまま替える</button><button type="button" data-x="clear" autofocus>外して替える</button></div>`);
+  function box(html) {
     return new Promise(res => {
       const d = document.createElement("dialog"); d.id = "use49Ask"; d.setAttribute("aria-labelledby", "use49H");
-      d.innerHTML = `<h2 id="use49H">前に決めた ${nDec()} 件をどうするか</h2><p>いまは「${esc(from)}」の結果で ${nDec()} 件を決めています。これから「${esc(to)}」の結果で直します。</p>`
-        + `<p>残すと、保存する表に 2 つのやり方の直しが混ざります。</p><div class="ext23-b"><button type="button" data-x="">やめる</button><button type="button" data-x="keep">残したまま替える</button><button type="button" data-x="clear" autofocus>外して替える</button></div>`;
+      d.innerHTML = html;
       const end = v => { d.close(); d.remove(); res(v); };
       d.addEventListener("cancel", e => { e.preventDefault(); end(""); });
       d.addEventListener("click", e => { const b = e.target.closest("[data-x]"); if (b) end(b.dataset.x); });
@@ -9271,15 +9370,27 @@ window.EZ48Q = {byId: {
     if (id !== EZ.armId) {
       const v = nDec() ? await ask(nameOf(EZ.armId), nameOf(id)) : "none";
       if (!v) return;
-      if (v === "clear") { if (EZ47.keep) EZ47.keep = new Set(); if (EZ.applied.size) ezOp("ほかの結果で直すため、前の直しを外した", m => m.clear(), "前の直しを外しました"); }
+      if (v === "clear") EZ47.decide(() => { EZ47.keep = new Set(); if (EZ.applied.size) ezOp("ほかの結果で直すため、前の直しを外した", m => m.clear(), "前の直しを外しました"); });
       Object.assign(EZ47, {sel: null, edit: null, adv: "", filt: "all", view48: null}); EZ.saved = false;
       ezShowOne(id); ezAfterChange();
     }
     $("cmp23Back").click();
     setTimeout(() => { const h = $("ez47RevH"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({preventScroll: true}); } window.scrollTo(0, 0); ezSay(`「${nameOf(id)}」の結果で直します。`); }, 150);
   }
-  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-use49]"); if (b && !b.disabled && b.dataset.use49) use(b.dataset.use49); });
-  window.USE49 = {use, nDec};
+
+  async function batch(sid, id) {
+    const x = (EZ40.res || {})[sid]; if (!x || !x.ids.includes(id)) return;
+    if (EZ.running) return void await box(`<h2 id="use49H">いまは点検中です</h2><p>はじめの画面の点検が終わってから、もう一度押してください。</p><div class="ext23-b"><button type="button" data-x="" autofocus>閉じる</button></div>`);
+    if (nDec() && !EZ.saved && !(await box(`<h2 id="use49H">前の表「${esc(EZ.name)}」の決め ${nDec()} 件は消えます</h2><p>まだ保存していません。残す時は、「やめる」を押して、先に直した表を保存してください。</p><div class="ext23-b"><button type="button" data-x="" autofocus>やめる</button><button type="button" data-x="clear">替える</button></div>`))) return;
+    $("ezDemo").close(); if (EZ.table) ezResetResult();
+    await ezLoad(x.csv, EZ_SAMPLES[sid].name, sid); if (EZ.sid !== sid) return;
+    const sel = x.ids.length > 4 ? [id] : x.ids.slice();
+    Object.assign(EZ, {sel, mine: sel.join(), swap: null, run_sel: x.ids.slice(), est: ezEstSec(x.ids), miss: 0, run: x.d.id, data: x.d, t0: Date.now() - x.ms, stopping: false, fail: ""});
+    ezDone(x.d); ezShowOne(id); ezAfterChange();
+    setTimeout(() => { const h = $("ez47RevH"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({preventScroll: true}); } window.scrollTo(0, 0); ezSay(`「${EZ_SAMPLES[sid].name}」を「${nameOf(id)}」の結果で直します。`); }, 150);
+  }
+  document.addEventListener("click", e => { const t = e.target.closest ? e.target : null, b = t && t.closest("[data-use49]"), c = t && t.closest("[data-use50]"); if (b && !b.disabled && b.dataset.use49) use(b.dataset.use49); if (c && !c.disabled) batch(...c.dataset.use50.split("|")); });
+  window.USE49 = {use, nDec, batch, batchBtn};
 })();
 </script>
 <script id="ez49cjs">
@@ -9289,20 +9400,40 @@ window.EZ48Q = {byId: {
   const _score = scoreHtml, _view = ezCmpView, h2 = document.querySelector("#sec6 h2"), H2 = h2 ? h2.innerHTML : "";
   const own = RUN => document.body.dataset.cmp23 === "1" && !(RUN.sample_answers || []).length;
   const NONE = "\u0000none";
-  const planOf = c => canFix(c) ? c.fix : NONE;
+
+  const MEMO = new Map(); let last = null;
+  function chkOf(a, RUN) {
+    const cs = (a.cells || []).filter(canFix), k = [RUN.id, a.key, cs.map(c => EZK(c.row, c.column) + "=" + c.fix).join(";")].join("|");
+    if (!MEMO.has(k)) {
+      const m = {k, run: RUN.id, st: "ok", bad: new Set()}; MEMO.set(k, m);
+      if (cs.length && window.EZ47) { m.st = "wait"; EZ47.recheck(RUN, cs).then(b => { m.st = b ? "ok" : "na"; m.bad = b || m.bad; redraw(); }); }
+    }
+    return MEMO.get(k);
+  }
+  function redraw() {
+    const el = document.getElementById("own49"); if (!el || !last || !own(last[1])) return;
+    const f = el.contains(document.activeElement) ? document.activeElement.dataset.use49 : null;
+    el.outerHTML = ownHtml(...last); markScroll();
+    if (f) { const b = document.querySelector(`#own49 [data-use49="${f}"]`); if (b) b.focus({preventScroll: true}); }
+  }
+  document.addEventListener("click", e => { if (!e.target.closest("[data-own49again]")) return; MEMO.forEach((m, k) => { if (m.st === "na") MEMO.delete(k); }); redraw(); });
+  const has = c => canFix(c) && !c.off;
+  const planOf = c => has(c) ? c.fix : NONE;
 
   function kindOf(cs) {
-    const hit = cs.filter(Boolean), plans = new Set(hit.map(planOf));
+    const hit = cs.filter(Boolean), plans = new Set(hit.map(planOf)), un = hit.length > 1 && hit.find(c => c.off === "wait" || c.off === "na");
+    if (un) return un.off;
     if (plans.size > 1) return "diff";
     if (hit.length < cs.length) return "part";
     return plans.has(NONE) ? "none" : "same";
   }
   const label = (k, n) => ({same: '<span class="ok-c">✓ 同じ案</span>', diff: '<span class="fp-c">≠ 案が違う</span>',
-    part: `<b>${n === 2 ? "片方だけ" : "一部だけ"}</b>`, none: "<b>直す値なし</b>"})[k];
+    part: `<b>${n === 2 ? "片方だけ" : "一部だけ"}</b>`, none: "<b>直す値なし</b>", wait: '<span class="muted">確かめ中…</span>', na: "<b>比べられない</b>"})[k];
 
   function ownHtml(same, RUN, key) {
     const ok = same.filter(x => hasResult(x.a)), bad = same.filter(x => !hasResult(x.a)), n = ok.length, cols = RUN.table.columns, ni = ezNameIdx(cols);
-    const by = ok.map(x => new Map((x.a.cells || []).map(c => [key(c.row, c.column), c]))), all = new Map();
+    last = [same, RUN, key]; const st = ok.map(x => chkOf(x.a, RUN));
+    const by = ok.map((x, i) => new Map((x.a.cells || []).map(c => [key(c.row, c.column), {...c, off: !canFix(c) ? "" : st[i].st !== "ok" ? st[i].st : st[i].bad.has(EZK(c.row, c.column)) ? "bad" : ""}]))), all = new Map();
     by.forEach(m => m.forEach((c, k) => { if (!all.has(k)) all.set(k, {k, row: c.row, column: c.column}); }));
     const rows = [...all.values()].sort((p, q) => p.row - q.row || cols.indexOf(p.column) - cols.indexOf(q.column));
     rows.forEach(r => { r.cs = by.map(m => m.get(r.k)); r.kind = kindOf(r.cs); });
@@ -9311,8 +9442,8 @@ window.EZ48Q = {byId: {
     const cnt = k => rows.filter(r => r.kind === k).length, only = n < 2;
     const sum = !rows.length ? (only ? "このやり方では、直す所は見つかりませんでした。" : "どのやり方も、直す所を見つけませんでした。")
       : `指した所は、合わせて <b>${rows.length}</b> か所。` + (only ? "結果が 1 つだけなので、比べられません。"
-        : [["same", "同じ案"], ["diff", "案が違う"], ["part", n === 2 ? "片方だけ" : "一部だけ"], ["none", "直す値なし"]].filter(([k]) => k !== "none" || cnt(k)).map(([k, t]) => `${t} <b>${cnt(k)}</b>`).join("・") + "。");
-    let h = `<div id="own49" style="--own49-n:${n}"><div class="concl-box">${sum}</div>${lost}`;
+        : [["same", "同じ案"], ["diff", "案が違う"], ["part", n === 2 ? "片方だけ" : "一部だけ"], ["none", "直す値なし"], ["wait", "確かめ中"], ["na", "比べられない"]].filter(([k]) => !["none", "wait", "na"].includes(k) || cnt(k)).map(([k, t]) => `${t} <b>${cnt(k)}</b>`).join("・") + "。");
+    let h = `<div id="own49" style="--own49-n:${n}"><div class="concl-box">${sum}</div>${st.some(m => m.st === "na") ? `<div class="dz-notice dz-notice--warn ez47-note" id="own49Na" role="status">直した後の値を確かめられなかったので、直す値を出していない。 <button type="button" class="dz-btn dz-btn--s" data-own49again>もう一度確かめる</button></div>` : ""}${lost}`;
     h += `<h3>やり方ごとの、指した所と直す案</h3><div class="small muted">この表には正解が無いので、どれが正しいかは出しません。元の資料と見比べて決めてください。</div>`;
     if (!rows.length) return h.replace(/<h3>[\s\S]*$/, "") + `<div class="small muted">点検したやり方: ${ok.map(x => esc(shortLabel(x.a.label))).join("／")}</div></div>`;
     h += `<div class="scroll"><table aria-label="やり方ごとの、指した所と直す案"><colgroup><col class="c-at"><col class="c-val">${only ? "" : '<col class="c-cmp">'}${ok.map(() => "<col>").join("")}</colgroup>`
@@ -9321,11 +9452,11 @@ window.EZ48Q = {byId: {
       const line = RUN.table.rows[r.row - 1] || [], nm = ni >= 0 && cols[ni] !== r.column ? String(line[ni] ?? "").trim() : "", hit = r.cs.filter(Boolean).length;
       h += `<tr data-own49="${r.kind}"><td>Excel ${r.row + 1} 行・${esc(r.column)}${nm ? `<div class="small muted">${esc(nm)}</div>` : ""}</td><td>${vis(ezShow(line[cols.indexOf(r.column)]))}</td>`
         + (only ? "" : `<td>${label(r.kind, n)}${n > 2 ? `<div class="small muted">指した ${hit}／${n}</div>` : ""}</td>`)
-        + r.cs.map(c => !c ? '<td class="muted">指していない</td>' : canFix(c) ? `<td>→ ${vis(ezShow(c.fix))}</td>` : "<td>指した（直す値なし）</td>").join("") + "</tr>";
+        + r.cs.map(c => !c ? '<td class="muted">指していない</td>' : c.off === "wait" ? '<td class="muted">確かめ中…</td>' : has(c) ? `<td>→ ${vis(ezShow(c.fix))}</td>` : "<td>指した（直す値なし）</td>").join("") + "</tr>";
     }
     const foot = only ? 2 : 3;
     return h + `<tr><th colspan="${foot}">指した所（か所）</th>${by.map(m => `<td class="num">${m.size}</td>`).join("")}</tr>`
-      + `<tr><th colspan="${foot}">そのうち、直す値のある所（か所）</th>${by.map(m => `<td class="num">${[...m.values()].filter(canFix).length}</td>`).join("")}</tr></tbody></table></div></div>`;
+      + `<tr><th colspan="${foot}">そのうち、直す値のある所（か所）</th>${by.map((m, i) => `<td class="num">${st[i].st === "wait" ? "確かめ中…" : [...m.values()].filter(has).length}</td>`).join("")}</tr></tbody></table></div></div>`;
   }
 
   scoreHtml = function (same, RUN, ans, key) {
@@ -9340,6 +9471,47 @@ window.EZ48Q = {byId: {
     return r;
   };
   window.EZ49C = {kindOf, own};
+})();
+</script>
+<script id="t38js">
+
+(function () {
+  if (typeof scoreHtml !== "function") return;
+  const _score = scoreHtml, f3 = v => (+v).toFixed(3);
+  const MD = {g: "gemma4-e4b", c: "gemma4-e4b-lora", q: "qwen4-35b-a3b", s: "claude-sonnet-5-5"}, CD = {h4: "table-harness", f0: "table-only", f4: "table-rules"};
+  const cidOf = id => id === "rv" ? "none/program-only" : MD[id[2]] && CD[id.slice(0, 2)] ? `${MD[id[2]]}/${CD[id.slice(0, 2)]}` : "";
+  const kind = r => /table-harness$/.test(r.id) ? "harness" : /program-only$/.test(r.id) ? "prog" : "llm";
+  const name = r => `${r.model}・${r.condition}`;
+
+  function html(same) {
+    const T = (META.t51 || []).map(r => ({...r, rank: 1 + META.t51.filter(x => +x.f1 > +r.f1).length}));
+    if (!T.length) return `<section id="t38"><h2>38 問の合計</h2><p>論文の表5-1 の値（table5-1.csv）を読めなかったので、出していません。</p></section>`;
+    const here = new Set((EZ.picks || []).filter(p => p.a && same.some(x => x.a.key === p.a.key)).map(p => cidOf(p.id)));
+    const rows = T.slice().sort((a, b) => a.rank - b.rank), tops = rows.filter(r => r.rank === 1), prog = rows.find(r => kind(r) === "prog"), N = META.t51_n, tie = prog ? rows.filter(r => r !== prog && r.rank === prog.rank) : [];
+    const line = `38 問の合計では <b>${tops.map(r => esc(name(r))).join("」と「")}</b> が${tops.length > 1 ? "同じく" : ""}最も高い（総合 F1 ${f3(tops[0].f1)}）。`
+      + (prog && prog.rank > 1 ? `AI を使わない「検査プログラムだけ」は ${f3(prog.f1)} で${tie.length ? `、${tie.map(r => esc(name(r))).join("と")} と同じ` : ""} ${prog.rank} 位。` : "");
+    return `<section id="t38" aria-labelledby="t38H"><h2 id="t38H" tabindex="-1">38 問の合計（卒業論文の表5-1 の値）</h2>`
+      + `<p>ここから下は、見本 1 だけの結果ではなく、論文の確証用データ 38 問（入れた誤り ${N} 個）を合計した値です。見本 1 は、この 38 問のうちの 1 問です。</p>`
+      + `<div class="concl-box" id="t38Concl">${line}</div>`
+      + `<div class="scroll"><table id="t38Tbl" aria-label="38 問の合計の順位"><thead><tr><th class="num">順位</th><th>条件</th><th class="t38-b">総合 F1（0〜1）</th><th class="num">総合 F1</th><th class="num">95% 信頼区間</th><th class="num">正しく扱った誤り</th><th class="num">誤検出</th></tr></thead><tbody>`
+      + rows.map(r => `<tr class="k-${kind(r)}" data-cid="${esc(r.id)}"><td class="num">${r.rank}</td><td class="t38-c"><b>${esc(r.model)}</b>${esc(r.condition)}${here.has(r.id) ? ' <span class="t38-on">上の表に在る条件</span>' : ""}</td>`
+        + `<td class="t38-b"><span class="t38-bar" aria-hidden="true"><i style="width:${(+r.f1 * 100).toFixed(1)}%"></i><s style="left:${(+r.lo * 100).toFixed(1)}%;width:${((r.hi - r.lo) * 100).toFixed(1)}%"></s></span></td>`
+        + `<td class="num"><b>${f3(r.f1)}</b></td><td class="num">${f3(r.lo)}〜${f3(r.hi)}</td><td class="num">${esc(r.correct)}／${N}</td><td class="num">${esc(r.false_alarms)}</td></tr>`).join("")
+      + `</tbody></table></div><div class="small muted"><span class="t38-k h"></span>表＋ハーネス<span class="t38-k"></span>表のみ・表＋規則など<span class="t38-k p"></span>検査プログラムだけ（AI なし）。棒の上の細い線は 95% 信頼区間。`
+      + `「正しく扱った誤り」＝正しい値に直した誤りと、正しい値が決まらないので値を出さずに人の確認に回した誤りの数。「（探索）」は、検定に使わず参考に示す条件。</div>`
+      + `<div class="small muted">順位は値の大小だけで付けた。条件どうしの確かな差は、この順位だけでは言えない。差の区間は論文の表5-2、検定の判定は表5-3 と表5-4 にある。</div></section>`;
+  }
+
+  scoreHtml = function (same, RUN) {
+    const h = _score.apply(this, arguments);
+    if (document.body.dataset.cmp23 !== "1") return h;
+    const sm = EZ_SAMPLES[EZ.sid];
+    if (sm && sm.made && (RUN.sample_answers || []).length) return `<div id="t38Made" class="t38-note"><b>見本 2 について</b> ${esc(sm.made)}${esc(sm.how.replace("{n}", RUN.sample_answers.length).replace("{h}", RUN.sample_answers.filter(a => /^決まりに書けない/.test(a.group || "")).length))}</div>` + h;
+    if (!RUN.t38) return h;
+    return `<div id="t38Top"><span>はじめに、<b>見本 1 の 1 表だけの結果</b>（20 行・入れた誤り ${(RUN.sample_answers || []).length} 個）。</span><button type="button" id="t38Go">38 問の合計を見る ↓</button></div>` + h + html(same);
+  };
+  document.addEventListener("click", e => { if (!(e.target.closest && e.target.closest("#t38Go"))) return; $("t38").scrollIntoView({block: "start"}); $("t38H").focus({preventScroll: true}); });
+  window.T38 = {cidOf};
 })();
 </script>
 </body>

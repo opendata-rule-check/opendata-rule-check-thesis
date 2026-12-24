@@ -12,83 +12,83 @@
 
 [5] デジタル庁, 『令和6年度 地方公共団体へのオープンデータの取組に関するアンケート結果』, 2025-02-10 公表. [Online]. Available: https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/ea851c04-54d0-43ab-b352-4cb537ee5347/96a8e63f/20250210_resources_data_questionnaire_outline_01.pdf （参照 2026-10-19）
 
-[6] tonoi株式会社, 『地方公共団体のオープンデータ取組支援ツールの実現可能性調査 調査報告書（詳細版）』, デジタル庁委託事業, 2024.（実施 2023-12-18〜2024-02-29） [Online]. Available: https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/82a1ea56-128f-4cf6-bbd5-9ef6d4b7bafc/eac3f1cd/20240612_policies_budget_entrustment_deliverables_report_01.pdf
+[6] tonoi株式会社, 『地方公共団体のオープンデータ取組支援ツールの実現可能性調査 調査報告書（詳細版）』, デジタル庁委託事業, 2024.（実施 2023-12-18〜2024-02-29） [Online]. Available: https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/82a1ea56-128f-4cf6-bbd5-9ef6d4b7bafc/eac3f1cd/20240612_policies_budget_entrustment_deliverables_report_01.pdf （参照 2026-12-22）
 
-[7] デジタル庁, 『行政データにおける機械可読性に関するルール』, 令和8年3月31日決定. [Online]. Available: https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/256dcba6-b936-4031-b88d-3abb27e27f9b/f7af0ca4/20260331_meeting_executive_outline_06.pdf
+[7] 各府省庁DX推進連絡会議・デジタル社会推進会議幹事会, 『行政データにおける機械可読性に関するルール』, 令和8年3月31日決定. [Online]. Available: https://www.cas.go.jp/jp/seisaku/digital_gyozaikaikaku/pdf/gyouseidata_rule.pdf （参照 2026-12-22）
 
-[8] デジタル庁, `digital-go-jp/machine_readability_rule`（公式サンプル実装。ツールは MIT License、ルールの表と文書は公共データ利用規約（第1.0版））. [Online]. Available: https://github.com/digital-go-jp/machine_readability_rule
+[8] デジタル庁, `digital-go-jp/machine_readability_rule`（デジタル庁のサンプル実装。ツールは MIT License、ルールの表と文書は公共データ利用規約（第1.0版））, v0.1.0（commit 516bd2c0）. [Online]. Available: https://github.com/digital-go-jp/machine_readability_rule （参照 2026-08-20）
 
-[9] 公益財団法人九州先端科学技術研究所（ISIT）, 『BODIK Utility バリデータ（自治体標準オープンデータセット向け）』. [Online]. Available: https://utility.bodik.jp/msds/validator （参照 2026-08-20）
+[9] 公益財団法人九州先端科学技術研究所（ISIT）, 『BODIK MSDS バリデータ』. [Online]. Available: https://utility.bodik.jp/msds/validator ; 機能の説明 https://www.bodik.jp/blog/development/9395/ ; 今の版の説明 https://www.bodik.jp/blog/development/10025/ ; 表計算ソフトによる値の変化と編集の道具の説明 https://www.bodik.jp/blog/16794/ （参照 2026-12-24）
 
 [10] L. Chen, M. Zaharia, and J. Zou, "How is ChatGPT's behavior changing over time?" *Harvard Data Science Review*, vol. 6, no. 2, Mar. 2024. doi: 10.1162/99608f92.5317da47.
 
 [11] 個人情報保護委員会, 『生成AIサービスの利用に関する注意喚起等』, 2023-06-02. [Online]. Available: https://www.ppc.go.jp/files/pdf/230602_alert_generative_AI_service.pdf （参照 2026-12-11）
 
-[12] P. Liang, R. Bommasani, T. Lee, D. Tsipras, D. Soylu, M. Yasunaga, Y. Zhang, D. Narayanan, Y. Wu, A. Kumar, B. Newman, B. Yuan, B. Yan, C. Zhang, C. Cosgrove, C. D. Manning, C. Re, D. Acosta-Navas, D. A. Hudson, E. Zelikman, E. Durmus, F. Ladhak, F. Rong, H. Ren, H. Yao, J. Wang, K. Santhanam, L. Orr, L. Zheng, M. Yuksekgonul, M. Suzgun, N. Kim, N. Guha, N. S. Chatterji, O. Khattab, P. Henderson, Q. Huang, R. A. Chi, S. M. Xie, S. Santurkar, S. Ganguli, T. Hashimoto, T. Icard, T. Zhang, V. Chaudhary, W. Wang, X. Li, Y. Mai, Y. Zhang, and Y. Koreeda, "Holistic evaluation of language models," *Transactions on Machine Learning Research*, 2023. [Online]. Available: https://openreview.net/forum?id=iO4LZibEqW
+[12] P. Liang, R. Bommasani, T. Lee, D. Tsipras, D. Soylu, M. Yasunaga, Y. Zhang, D. Narayanan, Y. Wu, A. Kumar, B. Newman, B. Yuan, B. Yan, C. Zhang, C. Cosgrove, C. D. Manning, C. Ré, D. Acosta-Navas, D. A. Hudson, E. Zelikman, E. Durmus, F. Ladhak, F. Rong, H. Ren, H. Yao, J. Wang, K. Santhanam, L. Orr, L. Zheng, M. Yuksekgonul, M. Suzgun, N. Kim, N. Guha, N. S. Chatterji, O. Khattab, P. Henderson, Q. Huang, R. A. Chi, S. M. Xie, S. Santurkar, S. Ganguli, T. Hashimoto, T. Icard, T. Zhang, V. Chaudhary, W. Wang, X. Li, Y. Mai, Y. Zhang, and Y. Koreeda, "Holistic evaluation of language models," *Transactions on Machine Learning Research*, 2023. [Online]. Available: https://openreview.net/forum?id=iO4LZibEqW
 
 [13] X. Wu, J. Yang, L. Chai, G. Zhang, J. Liu, X. Du, D. Liang, D. Shu, X. Cheng, T. Sun, T. Li, Z. Li, and G. Niu, "TableBench: A comprehensive and complex benchmark for table question answering," in *Proc. AAAI Conf. on Artificial Intelligence*, vol. 39, no. 24, 2025, pp. 25497–25506. doi: 10.1609/aaai.v39i24.34739.
 
 [14] R. Y. Wang and D. M. Strong, "Beyond accuracy: What data quality means to data consumers," *Journal of Management Information Systems*, vol. 12, no. 4, pp. 5–33, Mar. 1996. doi: 10.1080/07421222.1996.11518099.
 
-[15] International Organization for Standardization, *Data quality — Part 8: Information and data quality concepts and measuring*, ISO 8000-8:2015, 2015.
+[15] International Organization for Standardization, *Data quality — Part 8: Information and data quality: Concepts and measuring*, ISO 8000-8:2015, 2015.
 
-[16] World Wide Web Consortium, *Data on the Web Best Practices*, W3C Recommendation, 31 Jan. 2017. [Online]. Available: https://www.w3.org/TR/dwbp/
+[16] World Wide Web Consortium, *Data on the Web Best Practices*, W3C Recommendation, 31 Jan. 2017. [Online]. Available: https://www.w3.org/TR/dwbp/ （参照 2026-12-22）
 
 [17] *CSV Lint*. [Online]. Available: https://csvlint.io/ ; 実装 https://github.com/Data-Liberation-Front/csvlint.rb （参照 2026-10-17）
 
-[18] J. Tennison and G. Kellogg, Eds., *Model for Tabular Data and Metadata on the Web*, W3C Recommendation, 17 Dec. 2015. [Online]. Available: https://www.w3.org/TR/tabular-data-model/
+[18] J. Tennison and G. Kellogg, Eds., *Model for Tabular Data and Metadata on the Web*, W3C Recommendation, 17 Dec. 2015. [Online]. Available: https://www.w3.org/TR/tabular-data-model/ （参照 2026-12-22）
 
 [19] Frictionless Data, *Table Schema*, Data Package Standard v2.0. [Online]. Available: https://datapackage.org/standard/table-schema/ （参照 2026-10-18）
 
 [20] Government of Canada, "Registry operations guide: Uploading open data and information," *Open Government Portal*. [Online]. Available: https://open.canada.ca/en/registry-operations-guide/upload-data （参照 2026-08-20）
 
-[21] Frictionless Data, *ckanext-validation*, GitHub repository (README). [Online]. Available: https://github.com/frictionlessdata/ckanext-validation （参照 2026-08-20）
+[21] CKAN, *ckanext-validation*, GitHub repository (README). [Online]. Available: https://github.com/ckan/ckanext-validation （参照 2026-12-22）
 
-[22] Great Expectations, ~~*Changelog v1.21.0*~~ *Changelog*（撤去の記録は v1.5.1。v1.21.0 は該当語が無いことを確かめた版）. [Online]. Available: https://docs.greatexpectations.io/docs/core/changelog/ （参照 2026-08-20）
+[22] P. McMinn, C. J. Wright, and G. M. Kapfhammer, "The effectiveness of test coverage criteria for relational database schema integrity constraints," *ACM Transactions on Software Engineering and Methodology*, vol. 25, no. 1, pp. 1–49, Dec. 2015. doi: 10.1145/2818639.
 
-[23] TensorFlow, "TensorFlow Data Validation," TFX guide. [Online]. Available: https://www.tensorflow.org/tfx/guide/tfdv （参照 2026-08-20）
+[23] P. McMinn, C. J. Wright, C. J. McCurdy, and G. M. Kapfhammer, "Automatic detection and removal of ineffective mutants for the mutation analysis of relational database schemas," *IEEE Transactions on Software Engineering*, vol. 45, no. 5, pp. 427–463, May 2019. doi: 10.1109/TSE.2017.2786286.
 
-[24] P. McMinn, C. J. Wright, and G. M. Kapfhammer, "The effectiveness of test coverage criteria for relational database schema integrity constraints," *ACM Transactions on Software Engineering and Methodology*, vol. 25, no. 1, pp. 1–49, Dec. 2015. doi: 10.1145/2818639.
+[24] P. McMinn, G. M. Kapfhammer, and C. J. Wright, "Virtual mutation analysis of relational database schemas," in *Proc. 11th Int. Workshop on Automation of Software Test (AST@ICSE 2016)*, May 2016, pp. 36–42. doi: 10.1145/2896921.2896933.
 
-[25] P. McMinn, C. J. Wright, C. J. McCurdy, and G. M. Kapfhammer, "Automatic detection and removal of ineffective mutants for the mutation analysis of relational database schemas," *IEEE Transactions on Software Engineering*, vol. 45, no. 5, pp. 427–463, May 2019. doi: 10.1109/TSE.2017.2786286.
+[25] A. Vetrò, L. Canova, M. Torchiano, C. Orozco Minotas, R. Iemma, and F. Morando, "Open data quality measurement framework: Definition and application to Open Government Data," *Government Information Quarterly*, vol. 33, no. 2, pp. 325–337, Apr. 2016. doi: 10.1016/j.giq.2016.02.001.
 
-[26] P. McMinn, G. M. Kapfhammer, and C. J. Wright, "Virtual mutation analysis of relational database schemas," in *Proc. 11th Int. Workshop on Automation of Software Test (AST@ICSE 2016)*, May 2016, pp. 36–42. doi: 10.1145/2896921.2896933.
+[26] A. Nikiforova, "Open data quality," in *Conference Forum and Doctoral Consortium of Baltic DB&IS 2018* (CEUR Workshop Proceedings, vol. 2158), Trakai, Lithuania, 2018, pp. 151–160. [Online]. Available: https://ceur-ws.org/Vol-2158/paper16dc4.pdf （参照 2026-12-22）. arXiv:2007.06540.
 
-[27] A. Vetrò, L. Canova, M. Torchiano, C. Orozco Minotas, R. Iemma, and F. Morando, "Open data quality measurement framework: Definition and application to Open Government Data," *Government Information Quarterly*, vol. 33, no. 2, pp. 325–337, Apr. 2016. doi: 10.1016/j.giq.2016.02.001.
+[27] S. Neumaier, J. Umbrich, and A. Polleres, "Automated quality assessment of metadata across open data portals," *Journal of Data and Information Quality*, vol. 8, no. 1, pp. 1–29, 2016. doi: 10.1145/2964909.
 
-[28] A. Nikiforova, "Open data quality," in *Conference Forum and Doctoral Consortium of Baltic DB&IS 2018* (CEUR Workshop Proceedings, vol. 2158), Trakai, Lithuania, 2018, pp. 151–160. [Online]. Available: https://ceur-ws.org/Vol-2158/paper16dc4.pdf. arXiv:2007.06540.
+[28] J. Mitlöhner, S. Neumaier, J. Umbrich, and A. Polleres, "Characteristics of open data CSV files," in *Proc. 2016 2nd Int. Conf. on Open and Big Data (OBD)*, Aug. 2016, pp. 72–79. doi: 10.1109/OBD.2016.18.
 
-[29] S. Neumaier, J. Umbrich, and A. Polleres, "Automated quality assessment of metadata across open data portals," *Journal of Data and Information Quality*, vol. 8, no. 1, pp. 1–29, 2016. doi: 10.1145/2964909.
+[29] M. Ziemann, Y. Eren, and A. El-Osta, "Gene name errors are widespread in the scientific literature," *Genome Biology*, vol. 17, no. 1, art. 177, 2016. doi: 10.1186/s13059-016-1044-7.
 
-[30] J. Mitlöhner, S. Neumaier, J. Umbrich, and A. Polleres, "Characteristics of open data CSV files," in *Proc. 2016 2nd Int. Conf. on Open and Big Data (OBD)*, Aug. 2016, pp. 72–79. doi: 10.1109/OBD.2016.18.
+[30] M. Abeysooriya, M. Soria, M. S. Kasu, and M. Ziemann, "Gene name errors: Lessons not learned," *PLOS Computational Biology*, vol. 17, no. 7, art. e1008984, Jul. 2021. doi: 10.1371/journal.pcbi.1008984.
 
-[31] M. Ziemann, Y. Eren, and A. El-Osta, "Gene name errors are widespread in the scientific literature," *Genome Biology*, vol. 17, no. 1, art. 177, 2016. doi: 10.1186/s13059-016-1044-7.
+[31] A. Narayan, I. Chami, L. Orr, and C. Ré, "Can foundation models wrangle your data?" *Proceedings of the VLDB Endowment*, vol. 16, no. 4, pp. 738–746, Dec. 2022. doi: 10.14778/3574245.3574258.
 
-[32] M. Abeysooriya, M. Soria, M. S. Kasu, and M. Ziemann, "Gene name errors: Lessons not learned," *PLOS Computational Biology*, vol. 17, no. 7, art. e1008984, Jul. 2021. doi: 10.1371/journal.pcbi.1008984.
+[32] W. Ni, K. Zhang, X. Miao, X. Zhao, Y. Wu, Y. Wang, and J. Yin, "ZeroED: Hybrid zero-shot error detection through large language model reasoning," in *Proc. 2025 IEEE 41st Int. Conf. on Data Engineering (ICDE)*, May 2025, pp. 3126–3139. doi: 10.1109/ICDE65448.2025.00234. arXiv:2504.05345.
 
-[33] A. Narayan, I. Chami, L. Orr, and C. Ré, "Can foundation models wrangle your data?" *Proceedings of the VLDB Endowment*, vol. 16, no. 4, pp. 738–746, Dec. 2022. doi: 10.14778/3574245.3574258.
+[33] H. Zhang, Y. Dong, C. Xiao, and M. Oyamada, "Jellyfish: Instruction-tuning local large language models for data preprocessing," in *Proc. 2024 Conf. on Empirical Methods in Natural Language Processing (EMNLP 2024)*, Miami, FL, USA, Nov. 2024, pp. 8754–8782. doi: 10.18653/v1/2024.emnlp-main.497.
 
-[34] W. Ni, K. Zhang, X. Miao, X. Zhao, Y. Wu, Y. Wang, and J. Yin, "ZeroED: Hybrid zero-shot error detection through large language model reasoning," in *Proc. 2025 IEEE 41st Int. Conf. on Data Engineering (ICDE)*, May 2025, pp. 3126–3139. doi: 10.1109/ICDE65448.2025.00234. arXiv:2504.05345.
+[34] M. Hulsebos, K. Hu, M. Bakker, E. Zgraggen, A. Satyanarayan, T. Kraska, Ç. Demiralp, and C. Hidalgo, "Sherlock: A deep learning approach to semantic data type detection," in *Proc. 25th ACM SIGKDD Int. Conf. on Knowledge Discovery & Data Mining (KDD '19)*, Jul. 2019, pp. 1500–1508. doi: 10.1145/3292500.3330993.
 
-[35] H. Zhang, Y. Dong, C. Xiao, and M. Oyamada, "Jellyfish: Instruction-tuning local large language models for data preprocessing," in *Proc. 2024 Conf. on Empirical Methods in Natural Language Processing (EMNLP 2024)*, Miami, FL, USA, Nov. 2024, pp. 8754–8782. doi: 10.18653/v1/2024.emnlp-main.497.
+[35] B. Feuer, Y. Liu, C. Hegde, and J. Freire, "ArcheType: A novel framework for open-source column type annotation using large language models," *Proceedings of the VLDB Endowment*, vol. 17, no. 9, pp. 2279–2292, May 2024. doi: 10.14778/3665844.3665857.
 
-[36] M. Hulsebos, K. Hu, M. Bakker, E. Zgraggen, A. Satyanarayan, T. Kraska, Ç. Demiralp, and C. Hidalgo, "Sherlock: A deep learning approach to semantic data type detection," in *Proc. 25th ACM SIGKDD Int. Conf. on Knowledge Discovery & Data Mining (KDD '19)*, Jul. 2019, pp. 1500–1508. doi: 10.1145/3292500.3330993.
+[36] K. Korini and C. Bizer, "Column type annotation using ChatGPT," in *Joint Proc. Workshops at the 49th Int. Conf. on Very Large Data Bases (VLDBW 2023), TaDA*, CEUR Workshop Proceedings, vol. 3462, 2023. [Online]. Available: https://ceur-ws.org/Vol-3462/TADA1.pdf （参照 2026-12-22）. arXiv:2306.00745.
 
-[37] B. Feuer, Y. Liu, C. Hegde, and J. Freire, "ArcheType: A novel framework for open-source column type annotation using large language models," *Proceedings of the VLDB Endowment*, vol. 17, no. 9, pp. 2279–2292, May 2024. doi: 10.14778/3665844.3665857.
+[37] Y. Sui, M. Zhou, M. Zhou, S. Han, and D. Zhang, "Table meets LLM: Can large language models understand structured table data? A benchmark and empirical study," in *Proc. 17th ACM Int. Conf. on Web Search and Data Mining (WSDM '24)*, Mar. 2024, pp. 645–654. doi: 10.1145/3616855.3635752.
 
-[38] K. Korini and C. Bizer, "Column type annotation using ChatGPT," in *Joint Proc. Workshops at the 49th Int. Conf. on Very Large Data Bases (VLDBW 2023), TaDA*, CEUR Workshop Proceedings, vol. 3462, 2023. [Online]. Available: https://ceur-ws.org/Vol-3462/TADA1.pdf. arXiv:2306.00745.
+[38] M. Wang, J. Wang, Q. Liu, X. Xu, Z. Xing, L. Zhu, M. Bain, and W. Zhang, "Ensembling LLM-induced decision trees for explainable and robust error detection," in *Proc. 32nd ACM SIGKDD Conf. on Knowledge Discovery and Data Mining V.2 (KDD '26)*, Aug. 2026, pp. 4963–4974. doi: 10.1145/3770855.3817642. arXiv:2512.07246.
 
-[39] Y. Sui, M. Zhou, M. Zhou, S. Han, and D. Zhang, "Table meets LLM: Can large language models understand structured table data? A benchmark and empirical study," in *Proc. 17th ACM Int. Conf. on Web Search and Data Mining (WSDM '24)*, Mar. 2024, pp. 645–654. doi: 10.1145/3616855.3635752.
+[39] Y. Wang, R. Zhang, Y. He, Y. Su, B. Bhargava, and C. Liu, "TabClean: Reusable LLM-synthesized programs for tabular data cleaning," arXiv preprint arXiv:2606.25388, Jun. 2026.
 
 [40] T. Zhang, X. Yue, Y. Li, and H. Sun, "TableLlama: Towards open large generalist models for tables," in *Proc. 2024 Conf. of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)*, 2024, pp. 6024–6044. doi: 10.18653/v1/2024.naacl-long.335.
 
 [41] S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. Narasimhan, and Y. Cao, "ReAct: Synergizing reasoning and acting in language models," in *Proc. 11th Int. Conf. on Learning Representations (ICLR 2023)*, 2023. arXiv:2210.03629.
 
-[42] T. Schick, J. Dwivedi-Yu, R. Dessi, R. Raileanu, M. Lomeli, E. Hambro, L. Zettlemoyer, N. Cancedda, and T. Scialom, "Toolformer: Language models can teach themselves to use tools," in *Advances in Neural Information Processing Systems 36 (NeurIPS 2023)*, 2023, pp. 68539–68551. doi: 10.52202/075280-2997.
+[42] T. Schick, J. Dwivedi-Yu, R. Dessì, R. Raileanu, M. Lomeli, E. Hambro, L. Zettlemoyer, N. Cancedda, and T. Scialom, "Toolformer: Language models can teach themselves to use tools," in *Advances in Neural Information Processing Systems 36 (NeurIPS 2023)*, 2023, pp. 68539–68551. doi: 10.52202/075280-2997.
 
-[43] P. Lewis, E. Perez, A. Piktus, F. Petroni, V. Karpukhin, N. Goyal, H. Küttler, M. Lewis, W.-t. Yih, T. Rocktäschel, S. Riedel, and D. Kiela, "Retrieval-augmented generation for knowledge-intensive NLP tasks," in *Advances in Neural Information Processing Systems 33 (NeurIPS 2020)*, 2020, pp. 9459–9474.
+[43] P. Lewis, E. Perez, A. Piktus, F. Petroni, V. Karpukhin, N. Goyal, H. Küttler, M. Lewis, W.-t. Yih, T. Rocktäschel, S. Riedel, and D. Kiela, "Retrieval-augmented generation for knowledge-intensive NLP tasks," in *Advances in Neural Information Processing Systems 33 (NeurIPS 2020)*, 2020, pp. 9459–9474. arXiv:2005.11401.
 
-[44] X. Hu, Z. Zhao, S. Wei, Z. Chai, Q. Ma, G. Wang, X. Wang, J. Su, J. Xu, M. Zhu, Y. Cheng, J. Yuan, J. Li, K. Kuang, Y. Yang, H. Yang, and F. Wu, "InfiAgent-DABench: Evaluating agents on data analysis tasks," in *Proc. 41st Int. Conf. on Machine Learning (ICML 2024)*, ser. PMLR, vol. 235, 2024, pp. 19544–19572.
+[44] X. Hu, Z. Zhao, S. Wei, Z. Chai, Q. Ma, G. Wang, X. Wang, J. Su, J. Xu, M. Zhu, Y. Cheng, J. Yuan, J. Li, K. Kuang, Y. Yang, H. Yang, and F. Wu, "InfiAgent-DABench: Evaluating agents on data analysis tasks," in *Proc. 41st Int. Conf. on Machine Learning (ICML 2024)*, ser. PMLR, vol. 235, 2024, pp. 19544–19572. [Online]. Available: https://proceedings.mlr.press/v235/hu24s.html （参照 2026-12-22）
 
 [45] A. Panickssery, S. R. Bowman, and S. Feng, "LLM evaluators recognize and favor their own generations," in *Advances in Neural Information Processing Systems 37 (NeurIPS 2024)*, 2024, pp. 68772–68802. doi: 10.52202/079017-2197.
 
@@ -110,7 +110,7 @@
 
 [54] B. A. Nosek, C. R. Ebersole, A. C. DeHaven, and D. T. Mellor, "The preregistration revolution," *Proceedings of the National Academy of Sciences*, vol. 115, no. 11, pp. 2600–2606, Mar. 2018. doi: 10.1073/pnas.1708274114.
 
-[55] P. W. Koh, S. Sagawa, H. Marklund, S. M. Xie, M. Zhang, A. Balsubramani, W. Hu, M. Yasunaga, R. L. Phillips, I. Gao, T. Lee, E. David, I. Stavness, W. Guo, B. Earnshaw, I. Haque, S. M. Beery, J. Leskovec, A. Kundaje, E. Pierson, S. Levine, C. Finn, and P. Liang, "WILDS: A benchmark of in-the-wild distribution shifts," in *Proc. 38th Int. Conf. on Machine Learning (ICML 2021)*, ser. PMLR, vol. 139, 2021, pp. 5637–5664.
+[55] P. W. Koh, S. Sagawa, H. Marklund, S. M. Xie, M. Zhang, A. Balsubramani, W. Hu, M. Yasunaga, R. L. Phillips, I. Gao, T. Lee, E. David, I. Stavness, W. Guo, B. Earnshaw, I. Haque, S. M. Beery, J. Leskovec, A. Kundaje, E. Pierson, S. Levine, C. Finn, and P. Liang, "WILDS: A benchmark of in-the-wild distribution shifts," in *Proc. 38th Int. Conf. on Machine Learning (ICML 2021)*, ser. PMLR, vol. 139, 2021, pp. 5637–5664. [Online]. Available: https://proceedings.mlr.press/v139/koh21a.html （参照 2026-12-22）
 
 [56] C. Dwork, V. Feldman, M. Hardt, T. Pitassi, O. Reingold, and A. Roth, "The reusable holdout: Preserving validity in adaptive data analysis," *Science*, vol. 349, no. 6248, pp. 636–638, Aug. 2015. doi: 10.1126/science.aaa9375.
 
@@ -146,7 +146,7 @@
 
 [72] Ministerstwo Cyfryzacji, *Standardy otwartości danych — Standard techniczny*, Jun. 2020. [Online]. Available: https://dane.gov.pl/media/ckeditor/2020/06/16/standard-techniczny.pdf （参照 2026-10-19）
 
-[73] ISO and IEC, *ISO/IEC Directives, Part 2 — Principles and rules for the structure and drafting of ISO and IEC documents*, 9th ed., 2021, §5.6. 日本規格協会の英和対訳版. [Online]. Available: https://webdesk.jsa.or.jp/pdf/dev/md_5288.pdf （参照 2026-10-19）
+[73] ISO and IEC, *ISO/IEC Directives, Part 2 — Principles and rules for the structure and drafting of ISO and IEC documents*, 9th ed., 2021, §5.6–5.7. 日本規格協会の英和対訳版. [Online]. Available: https://webdesk.jsa.or.jp/pdf/dev/md_5288.pdf （参照 2026-10-19）
 
 [74] 消防庁, 『消防水利の基準』（昭和39年12月10日 消防庁告示第7号）, 最終改正 令和5年12月25日 消防庁告示第19号. [Online]. Available: https://www.fdma.go.jp/laws/kokuji/post27/ （参照 2026-10-05）
 
@@ -156,20 +156,20 @@
 
 [77] 『法人番号の指定等に関する省令』（平成26年財務省令第70号）. e-Gov 法令検索. [Online]. Available: https://laws.e-gov.go.jp/law/426M60000040070 （参照 2026-10-18）
 
-[78] デジタル庁, 『自治体標準オープンデータセット（正式版）』（頁）, 最終更新 2026-08-10. [Online]. Available: https://www.digital.go.jp/resources/open_data/municipal-standard-data-set-test/ （参照 2026-10-05）
+[78] デジタル庁, 『自治体標準オープンデータセット（正式版）』（頁）, 最終更新 2026-08-10. [Online]. Available: https://www.digital.go.jp/resources/open_data/municipal-standard-data-set-test/ （参照 2026-10-05）. 説明資料「自治体標準オープンデータセットについて」（2025-05-01 時点）は同じページから取れる
 
-[79] デジタル庁, 『デジタル社会推進実践ガイドブック DS-441 コアデータパーツ 日付及び時刻』, 2026年（令和8年）3月17日.（[105] の GIF 2.3 の資料一式 `440_コアデータパーツ/docx/441_コアデータパーツ_日付時刻.docx`）
+[79] デジタル庁, 『デジタル社会推進実践ガイドブック DS-441 コアデータパーツ 日付及び時刻』, 2026年（令和8年）3月17日. 政府相互運用性フレームワーク（GIF）2.3 の資料一式の `440_コアデータパーツ/docx/441_コアデータパーツ_日付時刻.docx`. [Online]. Available: https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/4e06cf86-4403-47a8-bd67-52f8ea5ec66b/8627b40a/GIF-2.3.zip （参照 2026-12-22）
 
-[80] *Ollama*, v0.31.1・v0.40.5, MIT License. [Online]. Available: https://github.com/ollama/ollama （v0.31.1 は2026年9月4日・10月5日・10月16日〈実演〉の記録に残る版で、10月10日の測定〈6.5.2節〉の版は記録に無い。v0.40.5 は本番の評価で版を固定して使う〈4.4.8節〉。参照 2026-10-17〈v0.31.1〉・2026-11-05〈v0.40.5〉）
+[80] Ollama, *Ollama*, v0.40.5 (14 Oct. 2026) and v0.40.21 (4 Dec. 2026), MIT License. [Online]. Available: https://github.com/ollama/ollama/releases/tag/v0.40.5 ・ https://github.com/ollama/ollama/releases/tag/v0.40.21 （参照 2026-12-22）
 
 [81] Gemma Team *et al.*, "Gemma 4 technical report," arXiv preprint arXiv:2607.02770, v2, Jul. 2026.
 
-[82] Google, *Gemma 4*（モデル）, Apache License 2.0. [Online]. Available: https://huggingface.co/google/gemma-4-E4B-it ・ https://huggingface.co/google/gemma-4-26B-A4B-it ・ https://huggingface.co/google/gemma-4-12B-it ・ https://huggingface.co/google/gemma-4-31B-it ; ライセンス https://ai.google.dev/gemma/docs/gemma_4_license （参照 2026-10-22）
+[82] Google, *Gemma 4*（モデル）, Apache License 2.0. [Online]. Available: https://huggingface.co/google/gemma-4-E4B-it ・ https://huggingface.co/google/gemma-4-26B-A4B-it ・ https://huggingface.co/google/gemma-4-12B-it ・ https://huggingface.co/google/gemma-4-31B-it ; 26B-A4B の実行に使った形 https://ollama.com/library/gemma4 （gemma4:26b-a4b-it-qat） ; ライセンス https://ai.google.dev/gemma/docs/gemma_4_license （参照 2026-12-22）
 
 [83] E. J. Hu *et al.*, "LoRA: Low-rank adaptation of large language models," in *Proc. 10th Int. Conf. on Learning Representations (ICLR 2022)*, 2022. arXiv:2106.09685.
 
-[84] Anthropic, "Claude Sonnet 5.5," *Claude Platform Docs*. [Online]. Available: https://platform.claude.com/docs/en/models/sonnet-5-5/overview （参照 2026-10-22）
+[84] Qwen Team, "Qwen4-35B-A3B," Dec. 2026, Apache License 2.0. [Online]. Available: https://huggingface.co/Qwen/Qwen4-35B-A3B ; 実行に使った形 https://ollama.com/library/qwen4 （qwen4:35b-a3b-q4_K_M） （参照 2026-12-22）
 
-[85] A. Yang *et al.*, "Qwen3 technical report," arXiv preprint arXiv:2505.09388, May 2025.
+[85] Anthropic, "Claude Sonnet 5.5," *Claude Platform Docs*. [Online]. Available: https://platform.claude.com/docs/en/models/sonnet-5-5/overview （参照 2026-10-22）
 
-[86] *Qwen3*（モデルとコード）, Apache License 2.0. [Online]. Available: https://github.com/QwenLM/Qwen3 ; モデルの頁 https://huggingface.co/Qwen/Qwen3-4B ・ https://huggingface.co/Qwen/Qwen3-30B-A3B ; 実行に使った形 https://ollama.com/library/qwen3 （qwen3:4b・qwen3:30b-a3b） （参照 2026-10-17）
+[86] Qwen Team, "Qwen3.6-35B-A3B: Agentic coding power, now open to all," Apr. 2026, Apache License 2.0. [Online]. Available: https://huggingface.co/Qwen/Qwen3.6-35B-A3B （参照 2026-12-22）

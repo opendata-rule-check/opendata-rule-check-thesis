@@ -62,9 +62,9 @@ def 形の違う答え(s, new):
     u.sample(1); go(u); chk(stay(u)[0] == "res" and u.js("EZ.picks.filter(p => p.a).length") == 3, f"見本 1 の記録は、今までどおり出る {stay(u)}"); t = main(u); chk("「表のみ・このパソコンの中の AI」は結果を出せなかった（答えが長すぎて途中で切れた）" in t, "見本 1 の、途中で切れたやり方が 1 行で出る"); shot(u, "sample1"); u.g.close()
 @with_srv(["--mode", "length_bad"], {"FAKE_CLAUDE_MODE": "length"})
 def 上限で途切れ(s, new):
-    u = new(); u.own(text=own()); go(u, ["h4q"]); t = main(u); chk(h2(u) == "点検を終えられませんでした" and "AI の答えが長すぎて途中で切れた" in t and "ほかのやり方を選んでください" in t, "訳と、ほかのやり方の勧めが出る"); one(u, "途切れ"); shot(u, "length")
-    go(u, ["h4s"]); t = main(u); chk("AI の答えが長すぎて途中で切れた" in t, "外部の AI が上限で切れた時も、同じ訳"); go(u, ["f0g", "f0q", "h4s"]); t = main(u)
-    chk("どのやり方も、結果を出せませんでした" in t and "「表のみ（Gemma 4 E4B）」は" in t and "「表のみ（Qwen4-35B-A3B）」は" in t and "「表＋ハーネス・外部の AI」は" in t, "3 つとも切れた時は、名を分けて訳を出す"); shot(u, "length3"); u.g.close()
+    u = new(); u.own(text=own()); go(u, ["f0q"]); t = main(u); chk(h2(u) == "点検を終えられませんでした" and "AI の答えが長すぎて途中で切れた" in t and "ほかのやり方を選んでください" in t, "訳と、ほかのやり方の勧めが出る"); one(u, "途切れ"); shot(u, "length")
+    go(u, ["f0s"]); t = main(u); chk("AI の答えが長すぎて途中で切れた" in t, "外部の AI が上限で切れた時も、同じ訳"); go(u, ["f0g", "f0q", "f4s"]); t = main(u)
+    chk("どのやり方も、結果を出せませんでした" in t and "「表のみ（Gemma 4 E4B）」は" in t and "「表のみ（Qwen4-35B-A3B）」は" in t and "「表＋規則・外部の AI」は" in t, "3 つとも切れた時は、名を分けて訳を出す"); shot(u, "length3"); u.g.close()
 @with_srv(SLOW)
 def やめる(s, new):
     u = new(); u.own(text=own()); go(u, ["h4g"], wait=False); u.w(2500); u.g.locator("#ezStop:visible").click(); end(u, 20000); t = main(u)
@@ -89,7 +89,7 @@ def 結果のある時につながらない(s, new):
     u = new(); u.own(text=own()); go(u, ["h4g", "h4s"]); chk(stay(u)[0] == "res" and "結果を出せなかった" not in main(u), "両方出た時は、訳の行を出さない"); s.stop(); u.js("() => EZ48S.rerun()"); u.w(1500)
     if u.g.locator("#ez48sAskGo:visible").count(): u.g.locator("#ez48sAskGo:visible").first.click(); u.w(1500)
     t = main(u); chk("つながりません" in t and h2(u) == "点検を始められませんでした", f"結果の画面から点検し直した時も、つながらない事が見える {h2(u)}"); chk(u.js("[EZ.sel.join(), EZ.picks.length]") == ["h4g,h4s", 2], "選び方と前の結果は残る"); shot(u, "down-rerun"); u.step(3); chk(stay(u)[0] == "res", "前の結果へ戻れる"); chk(not u.errs, f"JS の誤り {u.errs[:2]}"); u.g.close()
-if __name__ == "__main__":
+def run_all():
     import tempfile
     cfg = json.loads((APP / "config.json").read_text(encoding="utf-8")); (cfg["sonnet"] if isinstance(cfg.get("sonnet"), dict) else cfg)["daily_cap"] = 1; cp = Path(tempfile.mkdtemp(prefix="demo_ng_cfg_")) / "cfg.json"; cp.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
     _s = Srv.start
@@ -107,3 +107,4 @@ if __name__ == "__main__":
             except Exception as e: chk(False, f"{n}: 止まった {e!r}"[:400])
         b.close()
     print("NG の数", chk.ng); sys.exit(1 if chk.ng else 0)
+if __name__ == "__main__": run_all()

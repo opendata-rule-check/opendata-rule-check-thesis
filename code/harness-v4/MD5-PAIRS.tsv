@@ -117,7 +117,7 @@ code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy
 code/harness-v4/machine-check/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-3-2_school_district.csv	bed1-f9d7-6ce2-3539	bed1-f9d7-6ce2-3539	替えていない
 code/harness-v4/machine-check/research/opendata-survey/tools/conformance/__init__.py	a285-1558-ea27-2cc8	8181-43aa-8af7-c942	注と docstring を外した
 code/harness-v4/machine-check/research/opendata-survey/tools/conformance/checks.py	68fa-00c2-fcbd-11b5	cc64-35c2-1702-3af9	注と docstring を外した・家の path を repo の根からの相対に替えた
-code/harness-v4/machine-check/research/opendata-survey/tools/conformance/profile_files.py	d473-b862-19df-ee37	cc1a-d5c6-1c95-5fd1	注と docstring を外した
+code/harness-v4/machine-check/research/opendata-survey/tools/conformance/profile_files.py	d473-b862-19df-ee37	e347-176b-a9f4-5953	注と docstring を外した・ロックの file の名を替えた
 code/harness-v4/machine-check/research/opendata-survey/tools/conformance/readers.py	30a7-69fd-6d00-7d1f	454f-ed85-1237-4009	注と docstring を外した
 code/harness-v4/machine-check/research/opendata-survey/tools/conformance/schema_index.py	fcb3-73ed-4f65-7d7b	0dc1-a8a4-a5fb-24c0	注と docstring を外した
 code/harness-v4/parts-v1/bin/rf253_full_v1.py	8503-0f4d-2361-4c40	33df-e9d7-f0ea-9881	注と docstring を外した・家の path を repo の根からの相対に替えた・md5 の照らしの値を公開の写しの値に替えた
@@ -235,7 +235,7 @@ code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-3-1_sc
 code/harness-v4/research/opendata-survey/guidelines/schemas/legacy-v2.1/A-3-2_school_district.csv	bed1-f9d7-6ce2-3539	bed1-f9d7-6ce2-3539	替えていない
 code/harness-v4/research/opendata-survey/tools/conformance/__init__.py	a285-1558-ea27-2cc8	8181-43aa-8af7-c942	注と docstring を外した
 code/harness-v4/research/opendata-survey/tools/conformance/checks.py	68fa-00c2-fcbd-11b5	cc64-35c2-1702-3af9	注と docstring を外した・家の path を repo の根からの相対に替えた
-code/harness-v4/research/opendata-survey/tools/conformance/profile_files.py	d473-b862-19df-ee37	cc1a-d5c6-1c95-5fd1	注と docstring を外した
+code/harness-v4/research/opendata-survey/tools/conformance/profile_files.py	d473-b862-19df-ee37	e347-176b-a9f4-5953	注と docstring を外した・ロックの file の名を替えた
 code/harness-v4/research/opendata-survey/tools/conformance/readers.py	30a7-69fd-6d00-7d1f	454f-ed85-1237-4009	注と docstring を外した
 code/harness-v4/research/opendata-survey/tools/conformance/schema_index.py	fcb3-73ed-4f65-7d7b	0dc1-a8a4-a5fb-24c0	注と docstring を外した
 code/harness-v4/runner-local/syn_qwen4_v1.py	e6e6-01f5-d7ff-17e6	c886-3ab6-cb57-76b0	注と docstring を外した・家の path を repo の根からの相対に替えた・動かなかった path の行を直した

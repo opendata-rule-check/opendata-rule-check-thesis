@@ -32,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ALPHA = 0.05
-MIN_ORGS = 9            # 差の出た団体の数の下限（比較の数から事前に定めた。表5-3 の †）
+MIN_ORGS = 9            # 差の出た団体の数の下限（比較の数から事前に定めた。本論文 4.6.2 節）
 WAYS = [("a", "keep"), ("a", "drop"), ("b", "keep"), ("b", "drop")]
 
 

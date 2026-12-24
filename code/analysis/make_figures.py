@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""本論文の図5-1〜図5-4 を、本論文の表5-1・表5-2・表5-4 の字から描くプログラム。
+"""本論文の図5-1〜図5-3 を、本論文の表5-1・表5-2 の字から描くプログラム。
 
 使い方（repo の根で）:
   python3 code/analysis/make_figures.py thesis/honbun.md <出力の dir>
 標準の python で字の入った SVG を書き、rsvg-convert（librsvg）で字を線に直す。書体は「Hiragino Sans」。
-同じ書体と librsvg 2.63.5 の環境では、figures/ の fig5-1-r3.svg・fig5-2.svg・fig5-3.svg・fig5-4.svg と同じ file ができる。
+同じ書体と librsvg 2.63.5 の環境では、figures/ の同じ名の file と同じ中身になる。
+表と図の番号は tables.py の NUMBER・FIGURE、出力の file の名は本論文の図のリンクから取る。表の列は見出しの名で引く。
 """
 import os
 import re
@@ -12,6 +13,8 @@ import subprocess
 import sys
 import tempfile
 from html import escape
+
+from tables import FIGURE, NUMBER, plain, thesis_table
 
 FONT = "Hiragino Sans"
 INK = "#000"
@@ -28,29 +31,19 @@ def num(s):
     return float(s.replace("−", "-"))
 
 
-def read_table(md, caption_head):
-    """caption_head で始まる行の後の最初の md の表を、行（セルの list）の list で返す。"""
-    lines = md.splitlines()
-    i = next(k for k, l in enumerate(lines) if l.startswith(caption_head))
-    rows = []
-    for l in lines[i + 1:]:
-        if not l.strip():
-            if rows:
-                break
-            continue
-        if not l.startswith("|"):
-            break
-        cells = [c.strip() for c in l.strip().strip("|").split("|")]
-        if set("".join(cells)) <= set("-"):
-            continue
-        rows.append(cells)
-    return rows[0], rows[1:]
+def columns(md, name, want):
+    """表 name（tables.py の NUMBER の名）から、見出しの名で選んだ列の行を返す。"""
+    head, rows = thesis_table(md, NUMBER[name])
+    at = [next((i for i, h in enumerate(head) if h == w or plain(h) == w), None) for w in want]
+    if None in at:
+        raise SystemExit(f"表{NUMBER[name]} に列「{want[at.index(None)]}」が無い（見出し {head}）")
+    return [[r[i] for i in at] for r in rows]
 
 
 def ci(s):
     s = s.strip("[]")
     a, b = s.split(",")
-    return num(a), num(b)
+    return num(a.replace("+", "")), num(b.replace("+", ""))
 
 
 class Svg:
@@ -109,13 +102,12 @@ def groups(rows):
     return g
 
 
-def fig5_1(md):
-    head, rows = read_table(md, "表5-1 確証用データでの総合 F1 値")
-    assert head[:4] == ["モデル", "条件", "総合 F1 値", "95% 信頼区間"], head
+def figure_f1(md):
+    rows = columns(md, "f1", ("モデル", "条件", "総合 F1 値", "95% 信頼区間"))
     gs = groups(rows)
     X0, X1 = 310, 660  # F1 の 0 と 1 の x
     XV = 674  # 値の字の列
-    RH, GH, TOP = 26, 30, 36
+    RH, GH, TOP = 24, 27, 36
     FS = 14  # 字の大きさ（14px 以上）
     h = TOP + sum(GH + RH * len(r) for _, r in gs) + 60
     s = Svg(h)
@@ -128,7 +120,7 @@ def fig5_1(md):
         s.line(fx(t), TOP - 14, fx(t), y_end, 1.0, INK, "4 3")
         s.text(fx(t) + (-3 if t < 0.92 else 3), TOP - 17, lab, FS, "end" if t < 0.92 else "start")
     s.line(X0, y_end, X1, y_end, 1.0)
-    s.text((X0 + X1) / 2, y_end + 42, "総合 F1 値（主の数え方）", FS, "middle")
+    s.text((X0 + X1) / 2, y_end + 42, "総合 F1 値（決定不能セルを誤検出に含める値）", FS, "middle")
     y = TOP
     for model, rs in gs:
         y += GH
@@ -153,10 +145,15 @@ def fig5_1(md):
     return s.out()
 
 
-def fig5_2(md):
-    head, rows = read_table(md, "表5-2 表＋ハーネスのオープンモデル")
-    assert head == ["モデル", "Sonnet の条件", "差（主）", "95% 信頼区間（主）", "差（副）", "95% 信頼区間（副）"], head
-    gs = groups(rows)
+def figure_sonnet(md):
+    full = []
+    for r in columns(md, "sonnet", ("モデル", "Sonnet の条件", "決定不能セルを誤検出に含める値", "決定不能セルを除く値")):   # 「差 [下, 上]」を 2 つの升に分ける
+        c = r[:2]
+        for x in r[2:4]:
+            m = re.fullmatch(r"([+−]?[\d.]+) (\[.*\])", x)
+            c += [m.group(1), m.group(2)]
+        full.append(c)
+    gs = groups(full)
     LO, HI = -0.2, 0.3
     X0, X1 = 300, 735
     RH, GH, TOP = 28, 30, 50
@@ -174,9 +171,9 @@ def fig5_2(md):
     s.text((X0 + X1) / 2, y_end + 42, "差（オープンモデルの表＋ハーネス − Sonnet の条件）", FS, "middle")
     # 凡例
     s.circle(X0 + 10, 18, 4.5, True)
-    s.text(X0 + 22, 23, "主の数え方", FS)
-    s.circle(X0 + 130, 18, 4.5, False)
-    s.text(X0 + 142, 23, "副の数え方", FS)
+    s.text(X0 + 22, 23, "決定不能セルを誤検出に含める", FS)
+    s.circle(X0 + 265, 18, 4.5, False)
+    s.text(X0 + 277, 23, "除く", FS)
     y = TOP
     for model, rs in gs:
         y += GH
@@ -195,72 +192,57 @@ def fig5_2(md):
     return s.out()
 
 
-def fig5_3(md):
-    head, rows = read_table(md, "表5-1 確証用データでの総合 F1 値")
-    val = {(r[0], r[1]): num(r[2]) for r in rows}
+def figure_order(md):
+    val = {(plain(m), c): num(v) for m, c, v in columns(md, "f1", ("モデル", "条件", "総合 F1 値"))}
     conds = ["表のみ", "表＋規則", "表＋ハーネス"]
     series = [
-        ("Gemma 4 E4B", "circle", None),
-        ("Gemma 4 E4B（LoRA 版）", "square", "6 4"),
-        ("Claude Sonnet 5.5", "triangle", "2 3"),
         ("Qwen4-35B-A3B", "diamond", None),
+        ("LoRA 版", "square", "6 4"),
+        ("Sonnet", "triangle", "2 3"),
+        ("Gemma 4 E4B", "circle", None),
     ]
+    base = val[("LLM なし", "検査プログラムだけ")]
     h = 400
     s = Svg(h)
-    X0, X1, Y0, Y1 = 90, 520, 350, 40  # y: 0 → Y0, 1 → Y1
+    X0, X1, Y0, Y1 = 90, 500, 350, 30  # y: 0 → Y0, 1 → Y1
     fy = lambda v: Y0 - (Y0 - Y1) * v
-    xs = [X0 + 60 + (X1 - X0 - 120) * i / 2 for i in range(3)]
+    xs = [X0 + 55 + (X1 - X0 - 110) * i / 2 for i in range(3)]
     for t in [0, 0.2, 0.4, 0.6, 0.8, 1.0]:
         s.line(X0, fy(t), X1, fy(t), 0.5, LIGHT)
         s.text(X0 - 8, fy(t) + 5, f"{t:.1f}", 14, "end")
     s.line(X0, Y0, X1, Y0, 1.0)
     s.line(X0, Y0, X0, Y1, 1.0)
+    s.line(X0, fy(base), X1, fy(base), 1.3, INK, "1 4")
+    # 字は「表＋規則」の真上に置く。左の Sonnet の印と、右の印の集まりのどちらの値にも見えない所
+    s.text(xs[1], fy(base) - 9, f"検査プログラムだけ {base:.3f}", 13, "middle")
     for x, c in zip(xs, conds):
         s.text(x, Y0 + 24, c, 14, "middle")
     s.text(28, (Y0 + Y1) / 2, "総合 F1 値", 14, "middle")
     s.p[-1] = s.p[-1].replace("<text ", f'<text transform="rotate(-90 28 {(Y0 + Y1) / 2:.1f})" ', 1)
-    ly = 70
-    for j, (name, mk, dash) in enumerate(series):
-        dx = (j - 1.5) * 7  # 重なりを避けるための横のずらし
-        pts = [(x + dx, fy(val[(name, c)])) for x, c in zip(xs, conds) if (name, c) in val]
-        assert pts, name
-        if len(pts) > 1:
-            s.poly(pts, dash)
+    order = sorted(series, key=lambda q: -val[(q[0], conds[2])])
+    ly = {q[0]: 44 + 24 * k for k, q in enumerate(order)}   # 右端の字は値の順に縦へ離し、細い線で点と結ぶ
+    off = {"Qwen4-35B-A3B": -10.5, "LoRA 版": -3.5, "Sonnet": 3.5, "Gemma 4 E4B": 10.5}
+    for name, mk, dash in series:
+        pts = [(x + off[name], fy(val[(name, c)])) for x, c in zip(xs, conds)]
+        s.poly(pts, dash)
+        ex, ey = pts[2]
+        s.line(ex + 6, ey, 520, ly[name], 0.6, GRAY)
         for x, yv in pts:
             s.marker(mk, x, yv)
-        # 凡例
-        s.line(545, ly, 585, ly, 1.6, INK, dash) if len(pts) > 1 else None
-        s.marker(mk, 565, ly)
-        s.text(595, ly + 5, name.replace("Gemma 4 E4B（LoRA 版）", "LoRA 版"), 14)
-        ly += 30
+        s.marker(mk, 530, ly[name])
+        s.text(543, ly[name] + 5, f"{name} {val[(name, conds[2])]:.3f}", 14)
+        assert 543 + tw(f"{name} 0.000", 14) < W, name
+    # 表のみ・表＋規則の値の字（8 つの印の全部に付ける。表＋ハーネスの 4 つは右の凡例に在る）
+    put = [("Sonnet", 0, 0, 18, "middle"), ("Qwen4-35B-A3B", 0, 2, -12, "middle"),
+           ("Gemma 4 E4B", 0, 8, -9, "middle"), ("LoRA 版", 0, 0, 20, "middle"),
+           ("Sonnet", 1, 0, 20, "middle"), ("Qwen4-35B-A3B", 1, -18, -8, "end"),
+           ("Gemma 4 E4B", 1, 10, 8, "start"), ("LoRA 版", 1, 0, 20, "middle")]
+    if {(a, b) for a, b, *_ in put} != {(q[0], i) for q in series for i in (0, 1)}:
+        raise SystemExit("図5-3: 値の字の無い印が在る")
+    for name, c, dx, dy, an in put:
+        v = val[(name, conds[c])]
+        s.text(xs[c] + off[name] + dx, fy(v) + dy, f"{v:.3f}", 13, an)
     return s.out()
-
-
-def fig5_4(md):
-    _, rows = read_table(md, "表5-4 探索の比較")
-    rows = [(r[0], num(r[2]), *ci(r[3])) for r in rows if r[1] == "ハーネス − 以前のハーネス"]
-    W4, H4, L, R, T = 760, 300, 230, 720, 40
-    lo, hi = -0.1, 0.7
-    x = lambda v: L + (v - lo) / (hi - lo) * (R - L)
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W4}" height="{H4}" viewBox="0 0 {W4} {H4}" font-family="Hiragino Sans, sans-serif" font-size="13">',
-         f'<rect width="{W4}" height="{H4}" fill="#fff"/>']
-    yb = T + len(rows) * 50
-    for i in range(0, 8):
-        v = round(lo + i * 0.1, 1)
-        s.append(f'<line x1="{x(v):.1f}" y1="{T-10}" x2="{x(v):.1f}" y2="{yb}" stroke="#d9d9d9" stroke-width="0.5"/>')
-        s.append(f'<text x="{x(v):.1f}" y="{yb+18}" text-anchor="middle">{v:.1f}</text>')
-    s.append(f'<line x1="{x(0):.1f}" y1="{T-10}" x2="{x(0):.1f}" y2="{yb}" stroke="#000" stroke-width="1"/>')
-    for i, (m, d, a, b) in enumerate(rows):
-        y = T + 20 + i * 50
-        s.append(f'<text x="{L-10}" y="{y+4}" text-anchor="end">{m}</text>')
-        s.append(f'<line x1="{x(a):.1f}" y1="{y}" x2="{x(b):.1f}" y2="{y}" stroke="#000" stroke-width="1.5"/>')
-        for e in (a, b):
-            s.append(f'<line x1="{x(e):.1f}" y1="{y-5}" x2="{x(e):.1f}" y2="{y+5}" stroke="#000" stroke-width="1.5"/>')
-        s.append(f'<circle cx="{x(d):.1f}" cy="{y}" r="5" fill="#000"/>')
-        s.append(f'<text x="{x(d):.1f}" y="{y-10}" text-anchor="middle" font-size="12">{d:.3f}</text>')
-    s.append(f'<text x="{(L+R)/2:.1f}" y="{yb+40}" text-anchor="middle">総合 F1 値の差（ハーネス − 以前のハーネス）</text>')
-    s.append('</svg>')
-    return "\n".join(s) + "\n"
 
 
 def outline(src, dst, png):
@@ -273,9 +255,11 @@ def main():
     md_path, out = sys.argv[1], sys.argv[2]
     png = "--png" in sys.argv
     os.makedirs(out, exist_ok=True)
-    md = open(md_path, encoding="utf-8").read()
+    with open(md_path, encoding="utf-8") as f:
+        md = f.read()
     with tempfile.TemporaryDirectory() as td:
-        for name, fn in [("fig5-1-r3", fig5_1), ("fig5-2", fig5_2), ("fig5-3", fig5_3), ("fig5-4", fig5_4)]:
+        for key, fn in [("f1", figure_f1), ("sonnet", figure_sonnet), ("order", figure_order)]:
+            name = re.search(rf"^!\[図{FIGURE[key]} [^\]]*\]\([^)]*/([^/)]+)\.svg\)", md, re.M).group(1)
             raw = os.path.join(td, name + "-raw.svg")
             with open(raw, "w", encoding="utf-8") as f:
                 f.write(fn(md))

@@ -109,12 +109,14 @@ def set_prog(a: dict, phase: str | None = None, **kw) -> None:
 def is_test_backend() -> bool:
     ""
     from urllib.parse import urlsplit
-    try:
-        u = urlsplit(ARGS.ollama)
-        port = u.port
-    except ValueError:
-        return False
-    return u.hostname in ("127.0.0.1", "localhost") and port is not None and port != 11434
+    def fake(url: str) -> bool:
+        try:
+            u = urlsplit(url)
+            port = u.port
+        except ValueError:
+            return False
+        return u.hostname in ("127.0.0.1", "localhost") and port is not None and port not in (11434, 11435)
+    return fake(ARGS.ollama) and (not ARGS.ollama_q or fake(ARGS.ollama_q))
 
 def sonnet_fake() -> bool:
     return bool(ARGS.claude_bin)
@@ -556,6 +558,12 @@ def _h4_wait_turn(st: dict, a: dict, key: str, stop) -> str:
         time.sleep(3)
 
 H4_COND_JA = {"h": "表＋ハーネス", "0": "表のみ", "4": "表＋規則"}
+NO_ANSWER = json.dumps({"findings": [], "r_answers": []})
+
+def h4_limit_ja(mm: dict) -> str:
+    ""
+    n = int(mm.get("num_predict") or A.num_predict())
+    return f"文脈の長さの上限 {A.NUM_CTX:,}" if n > A.NUM_CTX else f"出力の上限 {n:,}"
 
 def h4_prompt(cond: str) -> str:
     return H4.CONDS.get(cond, H4.PROMPT)
@@ -624,7 +632,7 @@ def run_h4_arm(st: dict, d: dict, key: str, cond: str = "h") -> None:
         tm["wait_sec"] = round(time.time() - tw, 1)
         if err:
             return end("stopped", err)
-    raws, ios = [], []
+    raws, ios, cuts = [], [], []
     try:
         ok, why = h4_state(key)
         if not ok:
@@ -642,10 +650,13 @@ def run_h4_arm(st: dict, d: dict, key: str, cond: str = "h") -> None:
             a["io"] = {"step": f"{'Sonnet（claude -p' if key == 's' else 'LLM（ollama /api/chat'}・{mm['sym']}・指示 {prompt}）", **ios[0],
                        **({"parts": ios} if n > 1 else {})}
             head = f"{step}で、" if n > 1 else ""
+            if (dr == "length" if raw is not None else bad == "length"):
+                if cond != "h":
+                    return end("length", head + f"途中で切れた（{h4_limit_ja(mm)}）＝結果なし")
+                raw = NO_ANSWER
+                cuts.append(f"{part['rd']['row_nos'][0]}〜{part['rd']['row_nos'][-1]} 行")
             if raw is None:
                 return end(bad, head + why)
-            if dr == "length":
-                return end("length", head + A.LENGTH_MSG.format(n=int(mm.get("num_predict") or A.num_predict())))
             raws.append(raw)
             a["parts"]["done"] = i
     finally:
@@ -661,7 +672,12 @@ def run_h4_arm(st: dict, d: dict, key: str, cond: str = "h") -> None:
             recs, cnt = H4.post(prep, raw, f"H4-{key}")
             a["cells"] = H4.to_cells(d, recs, raw, A.reg_text)
             a["h4_counts"] = cnt
-            a["status"] = "ok"
+            if cuts:
+                a.update(status="length", cut={"n": len(cuts), "of": n, "rows": cuts},
+                         why=f"AI の答えは途中で切れた（{h4_limit_ja(mm)}）。検査プログラムの指摘だけを数える" if n == 1 else
+                             f"AI の答えは、{n} 回のうち {len(cuts)} 回で途中で切れた（{'・'.join(cuts)}・{h4_limit_ja(mm)}）。その行は、検査プログラムの指摘だけを数える")
+            else:
+                a["status"] = "ok"
         else:
             obj = H4.content_obj(raw)
             _set_llm_result(a, A.read_llm_answer(raw if obj is None else obj, "stop", d))
@@ -671,7 +687,7 @@ def run_h4_arm(st: dict, d: dict, key: str, cond: str = "h") -> None:
     tm["post_sec"] = round(time.time() - t0, 2)
     tm["all_sec"] = round(time.time() - t_all, 1)
     a["sec"] = round(tm["all_sec"] - tm.get("wait_sec", 0), 1)
-    a["h4_r4"] = {k: prep.get(k) for k in ("n_fixed", "n_und", "n_sus")}
+    a["h4_r4"] = {k: prep.get(k) for k in ("n_fixed", "n_und", "n_sus", "fixed")}
     set_prog(a, "done")
 
 def run_rule_arm(st: dict, d: dict) -> None:
@@ -687,7 +703,7 @@ def run_rule_arm(st: dict, d: dict) -> None:
     raw = json.dumps({"findings": [], "r_answers": []})
     recs, cnt = H4.post(prep, raw, "H4-n")
     a.update(status="ok", cells=H4.to_cells(d, recs, raw, A.reg_text), h4_counts=cnt, sec=round(prep["sec"] + time.time() - t0, 1) if len(st["arms"]) == 1 else round(time.time() - t0, 1),
-             h4_r4={k: prep.get(k) for k in ("n_fixed", "n_und", "n_sus")})
+             h4_r4={k: prep.get(k) for k in ("n_fixed", "n_und", "n_sus", "fixed")})
     set_prog(a, "done")
 
 def run_h4_safe(st: dict, d: dict, plan: dict) -> None:
@@ -731,7 +747,7 @@ def run_all(st: dict, d: dict, plan: dict) -> None:
         if not checks_on.get("R", True):
             a["hidden"] = True
     if checks_on.get("R+"):
-        a = new_arm(st, "R+", "R+（R＋段2 の検査 10 種）", "check")
+        a = new_arm(st, "R+", "R+（R＋自動検査 10 種）", "check")
         set_prog(a, "check" if getattr(A, "_REFS", None) else "refs", t_start=time.time())
         try:
             if r is None or r["arm"]["status"] != "ok":
@@ -983,6 +999,7 @@ def plan_goes_out(pl: dict) -> bool:
 def start_run(req: dict) -> dict:
     d = A.make_chunk(req.get("csv") or "", req.get("family") or None)
     d["exp_chunk_id"] = sample_exp_id(d)
+    d["lg_code"] = sample_lg_code(d) or d["lg_code"]
     pl = req.get("plan") or {}
     if plan_goes_out(pl) and not d["exp_chunk_id"] and req.get("ext_ok") is not True:
         raise NeedExtOk("この表を外部へ送る前の確かめがありません。")
@@ -1001,6 +1018,7 @@ def start_run(req: dict) -> dict:
     RUNS[st["id"]] = st
 
     rec = sample_record(d)
+    st["t38"] = bool(rec)
     picks, plan_live = FR.split_plan(st["plan"], rec) if rec else ([], st["plan"])
     if picks:
         st["fin_record"] = {"chunk_id": rec.get("chunk_id"), "arms": [n for _k, n in picks],
@@ -1134,7 +1152,7 @@ def _csv_from_table(t: dict) -> str:
 
 def _replay_arm(st: dict, ra: dict, phase: str) -> dict:
     keep = ("key", "label", "kind", "hidden", "model", "prompt", "think", "fake", "done_reason", "via", "version",
-            "model_ids", "effort", "note", "partial")
+            "model_ids", "effort", "note", "partial", "h4_r4")
     a = {k: ra[k] for k in keep if k in ra}
     a.update({"status": "running", "why": "", "sec": None, "cells": [], "dropped": 0, "source": "replay",
               "orig_sec": ra.get("sec"), "match": None, "diff_cells": None, "match_why": ""})
@@ -1150,6 +1168,8 @@ def _as_record(st: dict, ra: dict, why: str) -> dict:
     a = _replay_arm(st, ra, "replay_read")
     a.update(status=ra.get("status"), why=ra.get("why", ""), cells=ra.get("cells") or [], dropped=ra.get("dropped", 0),
              source="record", match=None, match_why=why, sec=0.0)
+    if ra.get("cut"):
+        a["cut"] = ra["cut"]
     set_prog(a, "done")
     return a
 
@@ -1161,6 +1181,58 @@ def _judge(a: dict, ra: dict, extra_ok: bool = True, extra_why: str = "") -> Non
         a["match_why"] = extra_why or (f"指したセルが {a['diff_cells']} つ違う" if a["diff_cells"] else
                                        ("状態が違う（記録 " + str(ra.get("status")) + "）" if a["status"] != ra.get("status")
                                         else "セルは同じ・理由などの字が違う"))
+
+REPLAY_CHECKS = ("R", "R+", "H4|none", "Z")
+
+def _replay_h4(st: dict, d: dict, ra: dict) -> None:
+    ""
+    fin = ra.get("fin") or ""
+    hk, cond = (ra["h4"], "h") if ra.get("h4") else (fin[:1], fin[1:])
+    if hk not in H4_KEYS or (cond != "h" and cond not in H4.CONDS):
+        _as_record(st, ra, "記録にやり方の印が無いので再現できない（記録のまま）")
+        return
+    if ra.get("status") not in ("ok", "length", "bad_shape"):
+        _as_record(st, ra, f"記録に生の答えがそろっていない（記録の時 {ra.get('status')}）")
+        return
+    a = _replay_arm(st, ra, "replay_read")
+    t1 = time.time()
+    prep = _h4_prep(st, d)
+    if prep.get("error"):
+        raise RuntimeError(prep["error"])
+    mm, prompt, aio = H4.MODELS[hk], h4_prompt(cond), ra["io"]
+    parts, ios = H4.split_rows(prep), aio.get("parts") or [aio]
+    in_ok, raw_ok, raws, cuts = len(parts) == len(ios), True, [], []
+    for part, one in zip(parts, ios):
+        text, schema = H4.build(part, prompt)
+        inp, out = one.get("input") or {}, one.get("output")
+        in_ok = in_ok and md5_text(text) == inp.get("text_md5") and md5_text(schema) == inp.get("schema_md5")
+        if out is not None:
+            raw_ok = raw_ok and md5_text(out["raw"]) == out.get("raw_md5")
+        if out is None or out.get("done_reason") == "length":
+            if ra.get("status") != "length":
+                raise RuntimeError("記録に生の答えが無い塊が在る")
+            raws.append(NO_ANSWER)
+            cuts.append(f"{part['rd']['row_nos'][0]}〜{part['rd']['row_nos'][-1]} 行")
+        else:
+            raws.append(out["raw"])
+    raw, bad = (None, "") if cuts and cond != "h" else H4.merge_answers(raws)
+    if cuts and cond != "h":
+        a.update(status="length", why=f"途中で切れた（{h4_limit_ja(mm)}）＝結果なし")
+    elif raw is None:
+        a.update(status="bad_shape", why=bad)
+    elif cond == "h":
+        a["h4_r4"] = {k: prep.get(k) for k in ("n_fixed", "n_und", "n_sus", "fixed")}
+        recs, a["h4_counts"] = H4.post(prep, raw, f"H4-{hk}")
+        a.update(status="length" if cuts else "ok", cells=H4.to_cells(d, recs, raw, A.reg_text))
+        if cuts:
+            a.update(cut={"n": len(cuts), "of": len(parts), "rows": cuts}, why=ra.get("why", ""))
+    else:
+        obj = H4.content_obj(raw)
+        _set_llm_result(a, A.read_llm_answer(raw if obj is None else obj, "stop", d))
+    a["sec"] = round(time.time() - t1, 2)
+    _judge(a, ra, in_ok and raw_ok, "" if (in_ok and raw_ok) else
+           ("指示の文が記録と違う（手順の版を見る）" if not in_ok else "記録の生の答えの md5 が合わない"))
+    set_prog(a, "done")
 
 def replay_run(st: dict, rec: dict) -> None:
     steps = st["steps"]
@@ -1182,6 +1254,8 @@ def replay_run(st: dict, rec: dict) -> None:
     try:
         csv_text = io["csv"] if "csv" in io else _csv_from_table(rec.get("table") or {})
         d = A.make_chunk(csv_text, io.get("family_req") or rec.get("family"))
+        d["exp_chunk_id"] = sample_exp_id(d)
+        d["lg_code"] = sample_lg_code(d) or d["lg_code"]
         rp["table_ok"] = d["table_md5"] == rec.get("table_md5")
     except (ValueError, KeyError, A.rf.Stop) as e:
         d, rp["table_ok"] = None, False
@@ -1200,6 +1274,8 @@ def replay_run(st: dict, rec: dict) -> None:
         try:
             if not rp["table_ok"]:
                 _as_record(st, ra, "表が記録と違う（再現しない）")
+            elif kind == "check" and key not in REPLAY_CHECKS:
+                _as_record(st, ra, "知らない鍵の検査なので再現できない（記録のまま）")["unreplayable"] = True
             elif kind == "check":
                 a = _replay_arm(st, ra, "check" if key != "R+" or getattr(A, "_REFS", None) else "refs")
                 t1 = time.time()
@@ -1210,6 +1286,13 @@ def replay_run(st: dict, rec: dict) -> None:
                     if r is None:
                         raise RuntimeError("R が無い")
                     ans, _ = A.arm_rplus(d, r["view"])
+                elif key == "H4|none":
+                    prep = _h4_prep(st, d)
+                    if prep.get("error"):
+                        raise RuntimeError(prep["error"])
+                    raw = json.dumps({"findings": [], "r_answers": []})
+                    recs, a["h4_counts"] = H4.post(prep, raw, "H4-n")
+                    ans = {"cells": H4.to_cells(d, recs, raw, A.reg_text)}
                 else:
                     ans, _ = A.arm_z(d)
                 a.update(status="ok", cells=ans["cells"], sec=round(time.time() - t1, 2))
@@ -1219,6 +1302,9 @@ def replay_run(st: dict, rec: dict) -> None:
                 aio = ra.get("io") or {}
                 if not aio.get("output"):
                     _as_record(st, ra, "記録に生の答えが無い" + ("（古い記録）" if not aio else f"（記録の時 {ra.get('status')}）"))
+                    continue
+                if key.startswith(("H4|", "FIN|")):
+                    _replay_h4(st, d, ra)
                     continue
                 a = _replay_arm(st, ra, "replay_read")
                 t1 = time.time()
@@ -1338,6 +1424,24 @@ def start_replay(req: dict) -> dict:
     threading.Thread(target=job, daemon=True).start()
     return {"id": st["id"]}
 
+T51_NAME = {"LoRA 版": "Gemma 4 E4B（LoRA 版）", "Sonnet": "Claude Sonnet 5.5"}
+
+def table51() -> list[dict]:
+    ""
+    try:
+        with (HERE / "table5-1.csv").open(encoding="utf-8-sig", newline="") as f:
+            return [{"id": r["condition_id"], "model": T51_NAME.get(r["model"], r["model"]) + ("（探索）" if r["exploratory"] else ""), "condition": r["condition"],
+                     "f1": r["overall_f1"], "lo": r["ci95_low"], "hi": r["ci95_high"], "correct": r["correct"], "false_alarms": r["false_alarms"],
+                     "recall": r["recall"]} for r in csvmod.DictReader(f)]
+    except (OSError, KeyError, ValueError) as e:
+        log(f"表5-1 の csv を読めませんでした: {type(e).__name__}")
+        return []
+
+def table51_n(rows: list[dict]) -> int | None:
+    ""
+    ns = {round(int(r["correct"]) / float(r["recall"])) for r in rows if float(r["recall"])}
+    return ns.pop() if len(ns) == 1 else None
+
 def sample_record(d: dict) -> dict | None:
     ""
     for s in CFG["samples"].values():
@@ -1357,6 +1461,16 @@ def sample_exp_id(d: dict) -> str | None:
         try:
             if s.get("exp_chunk_id") and A.make_chunk((HERE / s["csv"]).read_text(encoding="utf-8"), d["family"])["table_md5"] == d["table_md5"]:
                 return s["exp_chunk_id"]
+        except (OSError, ValueError):
+            continue
+    return None
+
+def sample_lg_code(d: dict) -> str | None:
+    ""
+    for s in CFG["samples"].values():
+        try:
+            if s.get("lg_code") and A.make_chunk((HERE / s["csv"]).read_text(encoding="utf-8"), d["family"])["table_md5"] == d["table_md5"]:
+                return s["lg_code"]
         except (OSError, ValueError):
             continue
     return None
@@ -1494,7 +1608,7 @@ class H(BaseHTTPRequestHandler):
                                                                    "version": SON.get("version"), "effort": SON.get("effort"),
                                                                    "prompts": SON.get("prompts", ["L3P"])},
                              "num_predict": A.num_predict(), "test_backend": is_test_backend(), "sonnet_fake": sonnet_fake(),
-                             "record_version": RECORD_VERSION,
+                             "record_version": RECORD_VERSION, "t51": (t51 := table51()), "t51_n": table51_n(t51),
                              "h4": {"prompt": H4.PROMPT, "models": {k: {"sym": v["sym"], "label": v["label"], "model": v["model"]}
                                                                     for k, v in H4.MODELS.items()}, "versions": H4.versions()},
                              "features": {"stream": not ARGS.no_stream, "replay": True, "warm": bool(ARGS.warm),

@@ -4,8 +4,10 @@ from __future__ import annotations
 import csv
 import io
 import json
+import functools
 import re
 import sys
+import threading
 import time
 from collections import Counter
 from pathlib import Path
@@ -25,8 +27,21 @@ import cell_plan
 import h0_probe as h0
 from conformance import checks
 from conformance.schema_index import norm_exact
+from h4 import PROMPT_LOCK
 
 sc = cb.sc
+
+CHECK_LOCK = threading.Lock()
+
+def _one_by_one(fn):
+    @functools.wraps(fn)
+    def f(*a, **k):
+        with CHECK_LOCK:
+            return fn(*a, **k)
+    return f
+
+rf.profile_rows = _one_by_one(rf.profile_rows)
+tc.inj._profile_rows = _one_by_one(tc.inj._profile_rows)
 NUM_CTX = sp.DEFAULT_NUM_CTX
 SEED = sp.DEFAULT_SEED
 RULES = sp.load_l3p(sp.DEFAULT_L3P)
@@ -80,10 +95,17 @@ def guess_family(hdr: list[str]) -> str | None:
             best, score = f, s
     return best if score >= 3 else None
 
+LG_OLD_COLS = ("市区町村コード", "都道府県コード又は市区町村コード", "都道府県コードまたは市区町村コード")
+
 def guess_lg(hdr: list[str], body: list[list[str]]) -> str:
     if "全国地方公共団体コード" in hdr:
         j = hdr.index("全国地方公共団体コード")
         c = Counter(r[j].strip() for r in body if re.fullmatch(r"\d{6}", r[j].strip()))
+        if c:
+            return c.most_common(1)[0][0]
+    elif col := next((n for n in LG_OLD_COLS if n in hdr), None):
+        j = hdr.index(col)
+        c = Counter(r[j].strip() for r in body if re.fullmatch(r"[0-9]{6}", r[j].strip()))
         if c:
             return c.most_common(1)[0][0]
     return ""
@@ -178,9 +200,10 @@ def l_prompt(d: dict, prompt: str) -> tuple[str, dict]:
     ""
     if prompt not in PROMPTS:
         raise ValueError(f"知らない条件: {prompt}")
-    sp.register(d)
-    c = sp.hb_chunk(d, SEED)
-    return sp.build_prompt(c, prompt, RULES), sp.schema_for(c, prompt, RULES)
+    with PROMPT_LOCK:
+        sp.register(d)
+        c = sp.hb_chunk(d, SEED)
+        return sp.build_prompt(c, prompt, RULES), sp.schema_for(c, prompt, RULES)
 
 def think_value(model: str, think: str, candidates: dict):
     ""
@@ -221,6 +244,8 @@ def read_llm_answer(content, done_reason: str | None, d: dict) -> dict:
                                                          for k in ("value", "rule", "symptom", "cause", "decision")) \
                 or ("candidates" in f and not isinstance(f["candidates"], list)):
             return {"status": "bad_shape", "why": f"{SHAPE_MSG}（指摘の欄の型が違う）", "findings_raw": None, "cells": []}
+    if fs and all(f.get("row") is None for f in fs):
+        return {"status": "bad_shape", "why": f"{SHAPE_MSG}（どの指摘にも行が無い）", "findings_raw": None, "cells": []}
     safe = fs
     try:
         kept, drop, _ = sc.filter_findings(safe, d)

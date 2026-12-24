@@ -1,0 +1,109 @@
+{
+ "_note": "確証用の組（FIN-in）の問題 S-dc02a795a19a-00 の正解（事前登録で封をした正解の行を、公開の束 eval-data/answers/fin-in-A.jsonl から写した・誤り 4・おとり 0）。元の表: 多久市（佐賀県）「多久市　指定緊急避難場所一覧」・Creative Commons Attribution 4.0 International・https://data.bodik.jp/dataset/412040_shiteikinkyuhinanbasho。行と列を選び誤りを差し込む加工をした（元の公開元が作った表ではない）。",
+ "chunk_id": "S-dc02a795a19a-00",
+ "cells": [
+  {
+   "row": 5,
+   "column": "名称_カナ",
+   "what": "名称とカナの不一致",
+   "type_id": "X05",
+   "level": "L3",
+   "fix": "タクシリツトウゲンショウシャチュウオウコウウンドウジョウ",
+   "allowed": [
+    "タクシリツトウゲンショウシャチュウオウコウウンドウジョウ"
+   ]
+  },
+  {
+   "row": 10,
+   "column": "名称_カナ",
+   "what": "名称とカナの不一致",
+   "type_id": "X05",
+   "level": "L3",
+   "fix": "ニシタクタモクテキウンドウヒロバ",
+   "allowed": [
+    "ニシタクタモクテキウンドウヒロバ"
+   ]
+  },
+  {
+   "row": 11,
+   "column": "名称_カナ",
+   "what": "名称とカナの不一致",
+   "type_id": "X05",
+   "level": "L3",
+   "fix": "ノウソコウリュウセンター",
+   "allowed": [
+    "ノウソコウリュウセンター"
+   ]
+  },
+  {
+   "row": 15,
+   "column": "所在地_連結表記",
+   "what": "セル内の改行",
+   "type_id": "S-FIELD-NEWLINE",
+   "level": "L2",
+   "fix": "佐賀県多久市南多久町大字下多久6103番地2",
+   "allowed": [
+    "佐賀県多久市南多久町大字下多久6103番地2"
+   ]
+  }
+ ],
+ "decoys": [],
+ "excluded": [
+  {
+   "row": 4,
+   "column": "名称"
+  },
+  {
+   "row": 5,
+   "column": "名称"
+  },
+  {
+   "row": 9,
+   "column": "名称"
+  },
+  {
+   "row": 11,
+   "column": "名称"
+  },
+  {
+   "row": 11,
+   "column": "所在地_連結表記"
+  },
+  {
+   "row": 12,
+   "column": "名称"
+  },
+  {
+   "row": 13,
+   "column": "名称"
+  },
+  {
+   "row": 14,
+   "column": "名称"
+  },
+  {
+   "row": 15,
+   "column": "名称"
+  },
+  {
+   "row": 16,
+   "column": "名称"
+  },
+  {
+   "row": 17,
+   "column": "名称"
+  },
+  {
+   "row": 18,
+   "column": "名称"
+  },
+  {
+   "row": 19,
+   "column": "名称"
+  },
+  {
+   "row": 20,
+   "column": "名称"
+  }
+ ]
+}

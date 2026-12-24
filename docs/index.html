@@ -147,7 +147,7 @@ caption{text-align:left;font-weight:600;padding:0 .6rem .35rem}
 <body>
 <main class="wide">
 <header>
-<p class="eyebrow">卒業論文 v0.90.3（2026-12-22）</p>
+<p class="eyebrow">卒業論文 v0.91.0（2026-12-25）</p>
 <h1>自治体オープンデータの表の誤りの検出と修正において、オープンな大規模言語モデルは自作のハーネスによってクローズドなモデルにどこまで近づけるか</h1>
 </header>
 
@@ -157,7 +157,7 @@ caption{text-align:left;font-weight:600;padding:0 .6rem .35rem}
 <a class="card" href="dashboard/"><b>結果のダッシュボード</b><span>第5章の値を図と表で見る</span></a>
 <a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/rules/README.md"><b>規則とプロンプト</b><span>国の規則をまとめた規則 v4 と、LLM に渡した文</span></a>
 <a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/code/harness-v4/README.md"><b>ハーネス</b><span>検査プログラムと後処理、実験を実行したプログラム</span></a>
-<a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/eval-data/README.md"><b>評価データ</b><span>公開できる 21 問題の表と正解、送った文と返った答え、38 問題の出典</span></a>
+<a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/eval-data/README.md"><b>評価データ</b><span>公開できる 37 問題の表と正解、送った文と返った答え、38 問題の出典</span></a>
 <a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/results/README.md"><b>結果の値</b><span>表と図の元の値、採点の記録、計算し直す手順</span></a>
 <a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/demo/README.md"><b>デモ</b><span>表の点検から修正と保存までを試す画面</span></a>
 <a class="card" href="https://github.com/opendata-rule-check/opendata-rule-check-thesis/blob/main/appendix/README.md"><b>付録</b><span>本文に入れなかった説明と表</span></a>
@@ -165,24 +165,27 @@ caption{text-align:left;font-weight:600;padding:0 .6rem .35rem}
 
 <section id="purpose">
 <h2>研究の目的</h2>
-<p>本研究の目的は 3 つである。第一は、4 層の国の規則を一つの規則表にまとめ、原文と照合し、文書どうしの食い違いの扱いを確定することである。第二は、オープンモデル（Gemma 4 E4B、その LoRA による追加学習版、Qwen4-35B-A3B）が自治体の表の誤りを見つけて正しい値に直せる程度を測ることである。第三は、検査プログラム・規則の文・LLM を組み合わせた自作の点検の仕組み（以下、ハーネス）を加えたオープンモデルが、同じ課題と指標でクローズドモデル（Claude Sonnet 5.5）にどこまで近づくかを明らかにすることである。</p>
-<p>この目的を、表1-1 の 4 つの研究課題として確かめる。</p>
+<p>本研究の目的は、手元の計算機で動くオープンモデルが、自作の点検の仕組み（以下、ハーネス）によって、クローズドモデルにどこまで近づくかを明らかにすることである。ハーネスは、検査プログラム、規則の文、LLM を組み合わせる。オープンモデルには Gemma 4 E4B、これに LoRA（元の重みを替えず、少数の重みを足して学習する方法）で追加の学習をした版、Qwen4-35B-A3B を、クローズドモデルには Claude Sonnet 5.5（以下、Sonnet）を用い、表の誤りを見つけて正しく直す同じ課題で比べた。成績は、誤りを指して正しく直せたかを数える総合 F1 値（4.5節）で測る。研究課題を表1-1 に示す。</p>
 <div class="scroll"><table>
 <caption>表1-1 研究課題</caption>
 <thead><tr><th scope="col">研究課題</th><th scope="col">問い</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>ハーネスを加えたオープンモデルは、クローズドモデルに表のみを渡した条件（Web で自ら調べさせる条件を含む）と表と規則を渡した条件（計算の道具や自ら調べる道具を併せた条件を含む）の各条件に、修正まで含めた指標でどこまで近づくか。条件によってはより高くなるか</td></tr>
-<tr><td>2</td><td>何も加えない場合・規則の文を加えた場合・ハーネスを加えた場合の順に成績が高くなるか。この順はクローズドモデルでも成り立つか</td></tr>
+<tr><td>1</td><td>ハーネスを加えたオープンモデルは Sonnet の各条件にどこまで近づくか。各条件より高いか</td></tr>
+<tr><td>2</td><td>表のみ、表＋規則、表＋ハーネスの順に総合 F1 値が高くなるか。Sonnet でも成り立つか</td></tr>
 <tr><td>3</td><td>ハーネスのどの部品がどれだけ効くか（探索）</td></tr>
-<tr><td>4</td><td>ハーネスは、決められない値を作ってしまう誤りと誤った修正を減らすか</td></tr>
+<tr><td>4</td><td>ハーネスは、値が決まらない誤りに値を作ることと、誤った値に直すことを減らすか（探索）</td></tr>
 </tbody></table></div>
+<p class="note">注: 「表のみ」は表だけを、「表＋規則」は表と規則の文を、「表＋ハーネス」はさらに検査プログラムの結果を LLM に渡す条件である（3.2節）。「探索」は検定せず値と信頼区間を示す。4 の仮説は判定から外した（4.6.3節）。</p>
 <p class="note">本文 1.3 節から。</p>
 </section>
 
 <section id="result">
 <h2>主な結果</h2>
-<p>ハーネス v4 を組んだときの総合 F1 値は、Gemma 4 E4B で 0.865、その LoRA 版で 0.869、Qwen4-35B-A3B で 0.889 であった。Gemma 4 E4B に表だけを渡したときは 0.210、規則の文を足したときは 0.177 であった。Claude Sonnet 5.5 の 6 つの条件の総合 F1 値は 0.735〜0.868 であった。3 つのオープンモデルの表＋ハーネスと、Sonnet で最も高い表＋ハーネスの条件との差は −0.003〜+0.021 であり、95% 信頼区間はいずれも 0 をまたいだ。事前登録した主要仮説の検定では、オープンモデルが Sonnet の全条件より高いことも、総合 F1 値が 0.95 の基準に届くことも「確か」とは判定されなかった。Sonnet 5.5 の中でも、ハーネス v4 を足すと規則の文だけの場合より総合 F1 値が高く（差 +0.104、95% 信頼区間 +0.041〜+0.170）、副次仮説の検定で「確か」と判定された。これらの結論は、評価データと同じ作り方で入れた誤りの範囲に限られる。あわせて、職員が表を読み込み、モデルを選んで点検から修正と保存までを一つの画面で行うシステムを作った。</p>
-<p class="note">本文の要旨から。総合 F1 値は、誤りのセルを指して正しい値に直した場合と、修正値の決まらない誤りで判断を保留した場合だけを正解とする F1 値です。</p>
+<p>規則で決まる誤りは検査プログラムが直し、残る誤りの一部を LLM が補った。誤り 76 個のうち検査プログラムだけで 63 個を誤検出なしで正しく扱い、LLM を加えると Sonnet は 69 個（誤検出 8）、オープンモデルの Qwen4-35B-A3B は 68 個（同 3）、Gemma 4 E4B は 64 個（同 1）、その追加学習（LoRA）版は 63 個（同 0）になった。ハーネスの無い Sonnet は、表だけで 73 個（同 17）と最も多い。</p>
+<p>総合 F1 値は検査プログラムだけで 0.869、ハーネスを加えた Gemma 4 E4B で 0.865（表だけ 0.210）、LoRA 版で 0.869、Qwen4-35B-A3B で 0.889、Sonnet で 0.868（同 0.864）である。ハーネスの値が表だけの Sonnet に近いのは誤検出が少ないためである。LLM で上がるとはいえない（差の 95% 信頼区間が 0 を含む。事後の探索）。ともにハーネスを加えた 3 モデルと Sonnet の差（−0.003〜+0.021）の区間も 0 を含むが、正誤の決まらない決定不能セルを除くと Gemma 4 E4B と LoRA 版の方が低い（区間 0 未満）。3 モデルの主要仮説（ハーネスの無い Sonnet の全条件より高い、0.95 に届く）に支持されたものは無い。</p>
+<p>ハーネスを加えた Sonnet は、表と規則の文だけより 0.104 高い（95% 信頼区間 +0.041〜+0.170）。表だけとの差は +0.004（同 −0.070〜+0.090）である。</p>
+<p>検査プログラムの値が高い一因は、その部品で評価データを作ったことである。結論は開発用の表と同じ作り方の誤りに限り、違う作り方や実データには広げない。その範囲では、規則で決まる誤りは検査プログラムで直し、LLM の答えは職員が確かめるとよい。</p>
+<p class="note">本文の要旨から。総合 F1 値は、誤りのセルを指して正しい値に直した場合と、修正値の決まらない誤りで判断を保留した場合だけを正解とする F1 値です。判定の語は、本論文では「支持された・支持されなかった・判定できない」、事前登録の文書と results/ では「確か・確かとは言えない・判定できない」です。順に同じ意味です。</p>
 </section>
 
 <section id="data">

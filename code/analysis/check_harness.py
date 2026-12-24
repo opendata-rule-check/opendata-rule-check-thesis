@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ハーネスのプログラム（code/harness-v4/）を公開の 21 問題で実行し、実験の時の記録と照らすプログラム。モデルは呼ばない。
+"""ハーネスのプログラム（code/harness-v4/）を公開の 37 問題で実行し、実験の時の記録と照らすプログラム。モデルは呼ばない。
 
 使い方（repo の根で）:
   python3 -m pip install requests          照合の道具の部品の 1 つが使う
@@ -10,6 +10,7 @@
   2. 21 条件で組んだプロンプトの md5（処理 3）               ↔ eval-data/runs/prompt-md5.csv
   3. 返った文の記録に後処理と採否の判定（処理 4・5）を当てた指摘 ↔ eval-data/runs/harness/<条件>/final/<モデル>.jsonl
   4. 誤りを入れていないセルへの指摘の分け（machine_check.py）   ↔ results/scores/cells.csv の class
+  5. 検査プログラムだけの成績の元の記録（処理 1・2 の指摘と疑い） ↔ results/scores/program-only.csv の pointed・suspect
 
 途中の出力は一時の dir に書き、終わると消える。終わりの値は、全部一致なら 0、1 つでも違うか途中で止まれば 1。
 """
@@ -91,6 +92,11 @@ def main():
             sus = out[k].with_name(f"{k}.suspect.jsonl")
             compare(f"処理 1・2 の疑い {kind}", [(r["chunk_id"], r["row"], r["column"]) for r in jsonl(sus)] if sus.exists() else [],
                     [(ids[r["problem"]], r["row"], r["column"]) for r in jsonl(f"eval-data/runs/harness/{kind}/suspects.jsonl")])
+
+        alone = [r for r in table("results/scores/program-only.csv") if ids[r["problem"]] in columns]
+        for name, key, path in (("指摘", "pointed", out["R4"]), ("疑い", "suspect", out["R4"].with_name("R4.suspect.jsonl"))):
+            compare(f"検査プログラムだけの{name}", [(r["chunk_id"], str(r["row"]), str(columns[r["chunk_id"]].index(r["column"]) + 1)) for r in jsonl(path)],
+                    [(ids[r["problem"]], r["row"], r["column_no"]) for r in alone if r[key] == "1"])
 
         want = {}
         for r in table("eval-data/runs/prompt-md5.csv"):

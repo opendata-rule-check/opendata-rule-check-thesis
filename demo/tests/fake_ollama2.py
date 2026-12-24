@@ -129,6 +129,8 @@ class H(BaseHTTPRequestHandler):
             self._chat(content)
         elif m == "length_bad":
             self._chat('{"findings": [{"row": 3, "column": "名称_カナ", "value": "ｱ', "length")
+        elif m == "length_2nd":
+            self._chat('{"findings": [{"row": 3, "colu', "length") if N["POST " + self.path] == 2 else self._chat(json.dumps({"findings": good_findings(text)}, ensure_ascii=False))
         elif m == "length_ok":
             self._chat(json.dumps({"findings": good_findings(text)}, ensure_ascii=False), "length")
         elif m == "http500":
@@ -141,6 +143,8 @@ class H(BaseHTTPRequestHandler):
             self._chat(json.dumps({"findings": "oops"}))
         elif m == "findings_int":
             self._chat(json.dumps({"findings": [1, 2]}))
+        elif m == "noloc":
+            self._chat(json.dumps({"findings": [{"value": "x", "rule": "C1", "symptom": "（偽の答え）", "candidates": ["y"], "decision": "確定"}]}, ensure_ascii=False))
         elif m == "rule_list":
             self._chat(json.dumps({"findings": [{"row": 1, "column": "名称", "value": "x", "rule": ["R1"]}]},
                                   ensure_ascii=False))

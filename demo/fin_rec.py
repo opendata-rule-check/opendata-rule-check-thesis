@@ -69,7 +69,9 @@ def note_of(ra: dict) -> str:
 def cells_of(ra: dict, d: dict, A, H4) -> tuple[str, str, list, int]:
     ""
     if ra["cond"] == "h4":
-        return "ok", "", H4.to_cells(d, (ra.get("post") or {}).get("records") or [], ra.get("content"), A.reg_text), 0
+        cut = ra.get("outcome") == "length"
+        return ("length" if cut else "ok", "実験の時、AI の答えが途中で切れました（検査プログラムの指摘だけを数える）" if cut else "",
+                H4.to_cells(d, (ra.get("post") or {}).get("records") or [], ra.get("content"), A.reg_text), 0)
     if ra.get("outcome") == "length":
         return "length", "実験の時、AI の答えが出力の上限で切れました（読めない＝指摘 0 と数えた）", [], 0
     obj = parse_obj(ra.get("content"))
@@ -112,6 +114,10 @@ def run(st: dict, d: dict, picks: list[tuple[str, str]], rec: dict, *, new_arm, 
         try:
             status, why, cells, dropped = cells_of(ra, d, A, H4)
             a.update(status=status, why=why, cells=cells, dropped=dropped)
+            if (ra.get("r4") or {}).get("records"):
+                a["h4_r4"] = {"fixed": H4.fixed_of(ra["r4"]["records"])}
+            if status == "length" and ra["cond"] == "h4":
+                a["cut"] = {"n": 1, "of": 1, "rows": []}
         except (Exception, SystemExit) as e:
             log(f"記録の腕で失敗 {type(e).__name__}")
             a.update(status="error", why=f"実験の記録を読めませんでした（{type(e).__name__}）")

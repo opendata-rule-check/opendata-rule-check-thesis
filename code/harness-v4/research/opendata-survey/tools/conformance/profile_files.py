@@ -605,7 +605,7 @@ def profile_zip_members(index: SchemaIndex, e: dict, max_members: int = ZIP_MAX_
                        "error": f"{type(ex).__name__}: {str(ex)[:200]}"}
             yield rec
 
-LOCK = os.path.expanduser("~/.cache/iniad-02-experiment.lock")
+LOCK = os.path.expanduser("~/.cache/opendata-demo-experiment.lock")
 
 def load_gate(a) -> None:
     ""
@@ -622,7 +622,7 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--max-load", type=float, default=0.0, help="load1 がこれ以上なら待つ（0 = 待たない）")
     ap.add_argument("--max-load-locked", type=float, default=0.0,
-                    help="~/.cache/iniad-02-experiment.lock があるときの門（0 = --max-load のまま）")
+                    help="~/.cache/opendata-demo-experiment.lock があるときの門（0 = --max-load のまま）")
     ap.add_argument("--out-dir", default=PROFILES, help="出力のフォルダ（既定 ../profiles。全件は git の外へ）")
     ap.add_argument("--order", choices=["manifest", "tier"], default="manifest",
                     help="corpus の順。tier = 標準あり×表 → その他の表 → 残り、段の中は sha256 の順")

@@ -10,7 +10,7 @@
 | [rule-table-v4/confirmed-rules-v4.csv](rule-table-v4/confirmed-rules-v4.csv) | 確定ルール（38 行）。国の文書どうしが食い違う所などの扱いと、その拠り所 | 3.3.2 節・3.3.5 節 |
 | [rule-table-v4/common-rules-v4.csv](rule-table-v4/common-rules-v4.csv) | 共通の決まり（18 行）。プロンプトの `[C1]` から始まる行。国の文書・版・文書の中の位置つき | 3.3.3 節・3.3.5 節 |
 | [rule-table-v4/item-rules-v4.csv](rule-table-v4/item-rules-v4.csv) | 項目の決まり（1,889 行）。プロンプトの `[R1]` から始まる行。様式ごと | 3.3.3 節・3.3.5 節 |
-| [rule-table-v4/national-rules.csv](rule-table-v4/national-rules.csv) | 国の規則の表（107 件）。規則の番号から、発行元・文書・版・文書の中の位置・水準を引ける | 3.3.3 節 |
+| [rule-table-v4/national-rules.csv](rule-table-v4/national-rules.csv) | 国の規則の一覧（107 件）。規則の番号から、発行元・文書・版・文書の中の位置・水準を引ける | 3.3.3 節 |
 | [harness-v4/harness-v4.md](harness-v4/harness-v4.md) | ハーネス v4 の 5 つの処理の中身・設定・部品のハッシュ値 | 3.4 節 |
 | [harness-v4/r-v1-replacements.csv](harness-v4/r-v1-replacements.csv) | 検査プログラムの、前の版の置き換え 36 個の一覧と根拠（ハーネス v4 での違いは harness-v4.md） | 3.4.2 節 |
 | [prompts/README.md](prompts/README.md) | 表のみ・表＋規則・表＋ハーネスのプロンプトの全文と、架空の見本の表で組んだ例 3 つ | 4.2 節 |
@@ -24,7 +24,7 @@
 - ハーネス v4 のプログラム: [code/harness-v4/](../code/harness-v4/README.md)。`demo/harness-v4/` には、デモが使う部品の写しがあります。
 - Sonnet に Web 検索か計算の道具を渡した 3 条件のプロンプト: [code/harness-v4/prompts-sonnet-tools/](../code/harness-v4/prompts-sonnet-tools/README.md)
 - 規則と原文の照合の結果: [appendix/L-rule-verification.md](../appendix/L-rule-verification.md)
-- 国の規則の表の作り方と、食い違う時の優先の順番: [appendix/K-national-survey.md](../appendix/K-national-survey.md) の K.5
+- 国の規則の一覧の作り方と、食い違う時の優先の順番: [appendix/K-national-survey.md](../appendix/K-national-survey.md) の K.5
 - 評価の問題と正解: [eval-data/](../eval-data/README.md)。この rules/ には入っていません。
 
 ## 作り方

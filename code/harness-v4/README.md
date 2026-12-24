@@ -27,7 +27,7 @@
 
 ## プログラムと設定の中の名前
 
-プログラムと設定には、実験の時の短い名前が残っています。本論文の条件との対応は次のとおりです。
+プログラムと設定には、実験の時の短い名前が残っています（`rx249`・`rx254`・`sn593`・`sc250` は、実行のプログラムと採点のプログラムの版の名です）。本論文の条件との対応は次のとおりです。
 
 | `arms/` の `prompt` | 条件 |
 |---|---|
@@ -74,7 +74,7 @@
 - プログラムの中の path は、この repo の根（`code/` や `eval-data/` のある所）から見た相対の path か、file の場所からの path に書き換えてあります。repo の根で実行してください。
 - 照合の道具の部品の 1 つが `requests` を使います（`python3 -m pip install requests`）。`research/` を読み込むプログラムは、入れていないと `No module named 'requests'` で止まります。
 - `research/` と `machine-check/research/` の中のプログラムは、ほかのプログラムが関数を読み込むための部品です。単独で実行した時に読む入力（見本の表・全国の公開データの目録と表・予備の測定の問題・LoRA の学習データの元など）は入れていません。`scan.py` や `check_month_name_cells.py` をそのまま実行すると、これを探して止まります。
-- この置き場の写しは、元の版から注（`#` の行と説明の字）と内部の記録の字を外し、path を書き換えた物なので、md5 は元の版と違います（`MD5-PAIRS.tsv`）。プログラムが部品の md5 を確かめる所（`parts-v4/r4_pre.py` の `V3_POST_MD5_HEAD`・`gate/post_v4.py` の `PINS`・`parts-v1/full_v1.py` の `FROZEN`・`parts-v1/bin/rf253_full_v1.py` の `R1_MD5`・`score/c0_score.py` の `V1_MD5`）は、写しの md5 に替えてあります。計算・規則・プロンプトの字は替えていません。
+- この置き場の写しは、元の版から注（`#` の行と説明の字）と内部の記録の字を外し、path（`profile_files.py` はロックの file の名も）を書き換えた物なので、md5 は元の版と違います（`MD5-PAIRS.tsv`）。プログラムが部品の md5 を確かめる所（`parts-v4/r4_pre.py` の `V3_POST_MD5_HEAD`・`gate/post_v4.py` の `PINS`・`parts-v1/full_v1.py` の `FROZEN`・`parts-v1/bin/rf253_full_v1.py` の `R1_MD5`・`score/c0_score.py` の `V1_MD5`）は、写しの md5 に替えてあります。計算・規則・プロンプトの字は替えていません。
 - 実行のプログラム（`runner/x_run.py`）は、`arms/` の設定から実行の計画を作る所（`plan`）までは動きます。実行（`run`）は、元の版の部品の md5 の一覧を読む所で止まります（終わりの値 33）。一覧の file を入れていないためです。1 つの問題を 1 つの条件で実行する命令は、設定の `argv` にあります（オープンモデルは `runner/x_exec_syn.py`、Sonnet は `runner-sonnet-fin/c/x_exec_sonnet_fin1.py`）。この写しで動くことを確かめたのは、モデルを呼ばない所（下の「モデルを呼ばずに確かめる」）と、オープンモデルの代わりに決まった文を返すプログラムへ送る所までです。
 - 次の物は入れていません: モデルの重み（下の「オープンモデルを呼ぶ時に要る物」）・Anthropic の API の鍵・評価データ（`eval-data/`）以外の入力・設定が `not-bundled/` で指す物（実行した機械の中の記録など）、`arms/` の設定が指す `CLOSURE-*.tsv`（部品の md5 の一覧）・`go-*.env`・`fin-s-account-*.txt`（Sonnet を呼ぶ前の確認の記録）と、`machine-check/map/mc-v1-frozen`、Sonnet の道具の制限を試す見本の file（`runner/agent/canary/`）。
 - `02-thesis/municipal-opendata/` で始まる path は、作業していた時の置き場の名です。`02-thesis/municipal-opendata/investigations/` は、この置き場の `research/investigations/` に当たります。`check_month_name_cells.py` の 2 か所と、`rules.csv` の `DA-MRR-01` の行に残っています。指している file は入れていません。
@@ -126,14 +126,14 @@ python3 code/harness-v4/machine-check/machine_check.py controls --chunks eval-da
 python3 code/analysis/check_harness.py
 ```
 
-公開した 21 問題では、次の全部が一致します。
+公開した 37 問題では、次の全部が一致します。
 
 | 確かめる物 | 照らす記録 |
 |---|---|
 | 処理 1・2 の指摘と疑い（ハーネスの 3 つの版） | `eval-data/runs/harness/<条件>/` の `program.jsonl`・`suspects.jsonl` |
 | 処理 3 で組むプロンプト（オープンモデルの 15 条件・Sonnet の 6 条件） | `eval-data/runs/prompt-md5.csv` の md5 |
 | 返った文の記録に処理 4・5 を当てた後の指摘（10 条件） | `eval-data/runs/harness/<条件>/final/` |
-| `machine_check.py` の分け（指摘のあった 17 問題の 324 セル） | `results/scores/cells.csv` の `class` |
+| `machine_check.py` の分け（指摘のあった 31 問題の 481 セル） | `results/scores/cells.csv` の `class` |
 
 ## 本論文との対応
 

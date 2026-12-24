@@ -1,0 +1,22 @@
+model,condition,condition_id,in_thesis,first_day,last_day,first_attempt_truncated,counted_as_no_answer,median_seconds,attempts,truncated_attempts
+Gemma 4 E4B,表のみ,gemma4-e4b/table-only,yes,2026-12-11,2026-12-13,0,0,54.340000,38,0
+Gemma 4 E4B,表＋規則,gemma4-e4b/table-rules,yes,2026-12-11,2026-12-13,0,0,94.080000,38,0
+Gemma 4 E4B,表＋ハーネス,gemma4-e4b/table-harness,yes,2026-12-12,2026-12-13,0,0,81.270000,38,0
+Gemma 4 E4B,表＋改善の前のハーネス,gemma4-e4b/table-previous-harness,,2026-12-18,2026-12-18,2,2,79.860000,40,4
+Gemma 4 E4B,表＋改善の前のハーネスと最終版の間の版,gemma4-e4b/table-intermediate-harness,,2026-12-20,2026-12-20,0,0,91.340000,38,0
+LoRA 版,表のみ,gemma4-e4b-lora/table-only,yes,2026-12-12,2026-12-13,0,2,4.380000,40,0
+LoRA 版,表＋規則,gemma4-e4b-lora/table-rules,yes,2026-12-12,2026-12-13,1,1,9.720000,39,2
+LoRA 版,表＋ハーネス,gemma4-e4b-lora/table-harness,yes,2026-12-12,2026-12-13,0,0,8.260000,38,0
+LoRA 版,表＋改善の前のハーネス,gemma4-e4b-lora/table-previous-harness,,2026-12-18,2026-12-18,0,0,7.010000,38,0
+Qwen4-35B-A3B,表のみ,qwen4-35b-a3b/table-only,yes,2026-12-13,2026-12-15,28,28,854.140000,66,56
+Qwen4-35B-A3B,表＋規則,qwen4-35b-a3b/table-rules,yes,2026-12-14,2026-12-16,21,21,715.430000,59,42
+Qwen4-35B-A3B,表＋ハーネス,qwen4-35b-a3b/table-harness,yes,2026-12-14,2026-12-16,18,18,443.630000,56,36
+Qwen4-35B-A3B,表＋改善の前のハーネス,qwen4-35b-a3b/table-previous-harness,,2026-12-17,2026-12-18,8,8,272.040000,46,16
+Gemma 4 26B-A4B,表＋ハーネス,gemma4-26b-a4b/table-harness,yes,2026-12-18,2026-12-19,18,18,357.750000,56,36
+Gemma 4 26B-A4B,表＋改善の前のハーネス,gemma4-26b-a4b/table-previous-harness,,2026-12-19,2026-12-19,17,17,375.810000,55,34
+Sonnet,表のみ,claude-sonnet-5-5/table-only,yes,2026-12-12,2026-12-12,0,0,19.000000,38,0
+Sonnet,表のみ＋Web 検索,claude-sonnet-5-5/table-only-web,yes,2026-12-12,2026-12-12,0,0,21.600000,38,0
+Sonnet,表＋規則,claude-sonnet-5-5/table-rules,yes,2026-12-12,2026-12-12,0,0,13.910000,38,0
+Sonnet,表＋規則＋計算の道具,claude-sonnet-5-5/table-rules-tools,yes,2026-12-12,2026-12-12,0,0,13.150000,38,0
+Sonnet,表＋規則＋Web 検索,claude-sonnet-5-5/table-rules-web,yes,2026-12-12,2026-12-12,0,0,13.600000,38,0
+Sonnet,表＋ハーネス,claude-sonnet-5-5/table-harness,yes,2026-12-21,2026-12-21,1,0,13.830000,39,1
